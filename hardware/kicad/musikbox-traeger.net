@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "musikbox-traeger (erzeugt von gen_netlist.py)")
-    (date "2026-11-27")
+    (date "2026-11-28")
     (tool "gen_netlist.py")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block (title "Musikbox Traegerplatine") (company "") (rev "1.0") (date "") (source "")

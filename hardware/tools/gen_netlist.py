@@ -218,15 +218,17 @@ def write_devkit_fp(path):
              '  (layer "F.Cu")',
              '  (descr "ESP32-S3-DevKitC-1 auf zwei Buchsenleisten 1x22, Reihenabstand 25,4 mm. Pad 1-22 = J1, Pad 23-44 = J3. Antenne zeigt nach oben (Pin 1).")',
              '  (tags "ESP32-S3 DevKitC")', '  (attr through_hole)',
-             '  (fp_text reference "REF**" (at 12.7 -7) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text reference "REF**" (at 12.7 52.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
              '  (fp_text value "ESP32-S3-DevKitC-1" (at 12.7 60.5) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
-             '  (fp_text user "ANTENNE" (at 12.7 -4.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text user "ANTENNE" (at 12.7 -4.5) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
              '  (fp_text user "USB" (at 12.7 56.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
              '  (fp_text user "J1" (at -3 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
              '  (fp_text user "J3" (at 28.4 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
              # Umriss Board ca. 62,7 x 28 mm (Fab), Bestueckungsrahmen der Leisten (Silk)
              '  (fp_rect (start -1.3 -6.5) (end 26.7 56.24) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))',
-             '  (fp_rect (start -1.8 -7.0) (end 27.2 56.74) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
+             # Sperrflaeche nur fuer die Buchsenleisten: zwischen den Reihen liegen flache THT-Teile unter dem Modul
+             '  (fp_rect (start -1.8 -1.8) (end 1.8 55.14) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
+             '  (fp_rect (start 23.6 -1.8) (end 27.2 55.14) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
              '  (fp_rect (start -1.4 -1.4) (end 1.4 54.74) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))',
              '  (fp_rect (start 24.0 -1.4) (end 26.8 54.74) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))']
     for i, name in enumerate(DEVKIT_J1):

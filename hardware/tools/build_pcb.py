@@ -21,6 +21,7 @@ import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gen_netlist as G  # noqa: E402
+import gen_kicad as K  # noqa: E402
 
 KICAD_DIR = os.path.join(os.path.dirname(HERE), "kicad")
 PCB = os.path.join(KICAD_DIR, "musikbox-traeger.kicad_pcb")
@@ -46,18 +47,18 @@ PLACE = {
     # Stromversorgung oben rechts
     "U2": (46.0, 18.0, 90), "U3": (61.0, 18.0, 90),
     "C5": (46.0, 23.0, 0), "C6": (46.0, 26.0, 0),
-    "C3": (66.0, 23.0, 0), "C2": (74.0, 12.0, 0),
+    "C3": (63.5, 24.0, 0), "C2": (74.0, 12.0, 0),
     "J1": (78.0, 4.0, 0), "J2": (86.0, 4.0, 90),
-    "TP1": (88.0, 20.0, 0), "TP2": (91.0, 20.0, 0), "TP3": (94.0, 20.0, 0), "TP4": (97.0, 20.0, 0),
+    "TP1": (85.0, 20.0, 0), "TP2": (88.7, 20.0, 0), "TP3": (92.4, 20.0, 0), "TP4": (96.1, 20.0, 0),
     # Verstaerker (Modul ragt nach oben bis y = 30)
-    "U4": (44.0, 50.0, 90), "C1": (62.0, 54.0, 0), "JP2": (50.0, 55.0, 90),
+    "U4": (44.0, 50.0, 90), "C1": (64.5, 56.5, 0), "JP2": (50.0, 55.0, 90),
     # LED-Pegelwandler
-    "U5": (74.0, 28.0, 0), "C4": (77.0, 24.5, 0), "R4": (82.5, 47.0, 0),
+    "U5": (74.0, 28.0, 0), "C4": (77.0, 24.5, 0), "R4": (81.5, 47.0, 0),
     # Stecker rechter Rand (Pins nach unten)
-    "J5": (96.0, 30.0, 270), "J8": (96.0, 41.0, 270), "J9": (96.0, 59.0, 270),
-    "R14": (82.0, 64.0, 0), "R15": (82.0, 67.0, 0),
+    "J5": (96.0, 30.0, 270), "J8": (96.0, 41.0, 270), "J9": (96.0, 60.0, 270),
+    "R14": (81.0, 64.0, 0), "R15": (81.0, 67.0, 0),
     # Stecker unterer Rand
-    "J6": (11.0, 74.0, 0), "J7": (25.0, 74.0, 0), "J3": (44.0, 76.0, 90), "JP1": (40.0, 64.0, 90),
+    "J6": (11.0, 74.0, 0), "J7": (25.0, 74.0, 0), "J3": (44.0, 74.0, 90), "JP1": (40.0, 64.0, 90),
     "J4": (64.0, 74.0, 0), "J10": (80.0, 74.0, 0),
     # Befestigung
     "H1": (4.0, 4.0, 0), "H2": (96.0, 4.0, 0), "H3": (4.0, 76.0, 0), "H4": (96.0, 76.0, 0),
@@ -65,28 +66,31 @@ PLACE = {
 
 # Platz fuer aufgesteckte Module (Bestueckungsdruck): Ref -> (x0, y0, x1, y1, Text)
 MODULE_OUTLINES = {
-    "U2": (43.0, 4.5, 56.6, 19.6, "S7V8F3 3,3 V"),
-    "U3": (58.0, 4.5, 71.6, 19.6, "U1V11F5 5 V"),
-    "U4": (42.0, 30.5, 61.2, 51.6, "MAX98357A"),
+    "U2": (43.0, 4.5, 56.6, 19.6, "U2 S7V8F3 3,3 V"),
+    "U3": (58.0, 4.5, 71.6, 19.6, "U3 U1V11F5 5 V"),
+    "U4": (42.0, 30.5, 61.2, 51.6, "U4 MAX98357A"),
 }
 
-LABELS = [  # (Text, x, y, Groesse)
-    ("Musikbox Traeger v1.0", 46.0, 61.0, 1.5),
-    ("github.com/matteotrachsel/Einot", 46.0, 63.5, 1.0),
-    ("AKKU P+ P-", 79.2, 9.6, 0.8),
-    ("SCHALTER", 87.3, 7.0, 0.8),
-    ("RFID", 49.0, 69.0, 1.0),
-    ("SD 3V3 GND CLK CMD D0", 69.0, 69.6, 0.8),
-    ("LED 5V DIN GND", 92.0, 26.0, 0.8),
-    ("DAC 5V G BCK DIN LCK SCK", 90.0, 38.5, 0.7),
-    ("L G R", 92.0, 57.0, 0.8),
-    ("KOPFH L R G DET", 84.0, 69.6, 0.8),
-    ("TASTEN PLAY NEXT PREV G", 15.0, 69.6, 0.8),
-    ("DREH A C B", 27.5, 69.6, 0.8),
-    ("JP1 3V3 RFID", 41.3, 61.4, 0.7),
-    ("JP2 12dB", 51.3, 57.6, 0.7),
-    ("VSYS 3V3 5V GND", 92.5, 23.0, 0.7),
-    ("ANTENNE: kein Kupfer", 23.0, 0.9, 0.7),
+LABELS = [  # (Text, x, y, Groesse[, Drehung])  Steckerbeschriftung enthaelt die Referenz
+    ("J1 AKKU P+ P-", 79.2, 9.6, 0.8),
+    ("J2 SCHALTER", 87.3, 7.0, 0.8),
+    ("J3 RFID", 49.0, 66.9, 1.0),
+    ("J4 SD 3V3 G CLK CMD D0", 69.0, 69.6, 0.8),
+    ("J5 LED 5V DIN G", 91.0, 32.5, 0.8, 90),
+    ("J8 5V G BCK DIN LCK SCK", 91.0, 47.25, 0.8, 90),
+    ("J9 L G R", 91.0, 62.5, 0.8, 90),
+    ("J10 KOPFH L R G DET", 83.75, 69.6, 0.8),
+    ("J6 PLAY NEXT PREV G", 14.75, 69.6, 0.8),
+    ("J7 DREH A C B", 27.5, 69.6, 0.8),
+    ("JP1 3V3 RFID", 41.3, 61.4, 0.8),
+    ("JP2 12dB", 51.3, 57.6, 0.8),
+    ("VSYS 3V3 5V GND", 90.55, 23.0, 0.8),
+    ("ANTENNE: kein Kupfer", 23.0, 0.9, 0.8),
+]
+# Rueckseite (gespiegelt), dort ist Platz
+LABELS_BACK = [
+    ("Musikbox Traeger v1.0", 66.0, 61.5, 1.5),
+    ("github.com/matteotrachsel/Einot", 66.0, 64.0, 1.0),
 ]
 
 
@@ -147,11 +151,15 @@ def add_arc(board, layer, center, start, angle_deg, width):
     board.Add(s)
 
 
-def add_text(board, text, x, y, size, layer=pcbnew.F_SilkS):
+def add_text(board, text, x, y, size, rot=0, layer=pcbnew.F_SilkS):
     t = pcbnew.PCB_TEXT(board)
     t.SetText(text)
     t.SetPosition(pt(x, y))
     t.SetLayer(layer)
+    if layer == pcbnew.B_SilkS:
+        t.SetMirrored(True)
+    if rot:
+        t.SetTextAngle(pcbnew.EDA_ANGLE(rot, pcbnew.DEGREES_T))
     t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
     t.SetTextThickness(mm(max(0.12, size * 0.15)))
     board.Add(t)
@@ -176,9 +184,20 @@ def zone_points(zone, pts):
         poly.Append(mm(OX + x), mm(OY + y))
 
 
+def rounded_rect(m, r, steps=6):
+    """Rechteck mit Abstand m zum Rand, Ecken mit Radius r - m (folgt dem Platinenumriss)."""
+    import math
+    rr = r - m
+    pts = []
+    for cx, cy, a0 in ((W - r, r, 270), (W - r, H - r, 0), (r, H - r, 90), (r, r, 180)):
+        for i in range(steps + 1):
+            a = math.radians(a0 + 90 * i / steps)
+            pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    return pts
+
+
 def add_gnd_zones(board, gnd):
-    m = 0.5
-    rect = [(m, m), (W - m, m), (W - m, H - m), (m, H - m)]
+    rect = rounded_rect(0.5, R_CORNER)
     for layer, prio in ((pcbnew.B_Cu, 0), (pcbnew.F_Cu, 1)):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
@@ -218,6 +237,28 @@ def add_keepout(board):
     board.Add(z)
 
 
+def place_reference(fp, ref, x, y, rot):
+    """Referenz auf den Bauteilkoerper legen, damit sie weder Pads noch Nachbarn ueberdeckt.
+    Stecker, Jumper, Module und Bohrungen sind in LABELS/MODULE_OUTLINES beschriftet."""
+    t = fp.Reference()
+    t.SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
+    t.SetTextThickness(mm(0.15))
+    if ref.startswith(("J", "H", "U2", "U3", "U4")):
+        t.SetVisible(False)
+        return
+    import math
+    pads = list(fp.Pads())
+    cx = sum(pcbnew.ToMM(p.GetPosition().x) for p in pads) / len(pads) - OX
+    cy = sum(pcbnew.ToMM(p.GetPosition().y) for p in pads) / len(pads) - OY
+    if ref.startswith("TP"):
+        cy -= 2.3                      # ueber dem Messpunkt
+    elif str(fp.GetFPID().GetLibItemName()).startswith("CP_Radial"):
+        d = float(str(fp.GetFPID().GetLibItemName()).split("_D")[1].split("mm")[0])
+        cy += d / 2 + 0.9              # unter dem Kreis (im Kreis liegt die Polaritaetsschraffur)
+    t.SetPosition(pt(cx, cy))
+    t.SetTextAngle(pcbnew.EDA_ANGLE(90 if ref == "U5" else 0, pcbnew.DEGREES_T))
+
+
 def place(board):
     parts = {p[0]: p for p in G.PARTS}
     used = G.check()
@@ -229,6 +270,15 @@ def place(board):
         ni = pcbnew.NETINFO_ITEM(board, name)
         board.Add(ni)
         nets[name] = ni
+
+    # Offene Pins bekommen wie beim Abgleich aus dem Schaltplan ein eigenes Netz
+    def nc_net(ref, num):
+        left, right = K.SYMBOLS[K.symbol_for(ref, parts[ref][1])]
+        pname = dict(left + right)[num]
+        name = f"unconnected-({ref}-{pname}-Pad{num})"
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        return ni
 
     import uuid
     for ref, (x, y, rot) in PLACE.items():
@@ -250,23 +300,35 @@ def place(board):
             key = (ref, pad.GetNumber())
             if key in used:
                 pad.SetNet(nets[used[key]])
+            elif key in G.UNCONNECTED:
+                pad.SetNet(nc_net(*key))
         # Referenz klein und lesbar halten
-        fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
-        fp.Reference().SetTextThickness(mm(0.15))
+        place_reference(fp, ref, x, y, rot)
         fp.Value().SetVisible(False)
+        # Felder wie im Schaltplan, sonst meldet der Abgleich Abweichungen
+        for key, text in (("Description", descr), ("Bezug", note)):
+            fp.SetField(key, text)
+            fld = fp.GetField(key)
+            if fld is not None:
+                fld.SetVisible(False)
+                fld.SetLayer(pcbnew.F_Fab)
+        fp.SetExcludedFromBOM(ref.startswith(("H", "TP")))
 
     outline(board)
     for ref, (x0, y0, x1, y1, text) in MODULE_OUTLINES.items():
         for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
             add_segment(board, pcbnew.F_SilkS, a, b, 0.12)
         add_text(board, text, (x0 + x1) / 2, y0 + 2.0, 1.0)
-    for text, x, y, size in LABELS:
-        add_text(board, text, x, y, size)
+    for text, x, y, size, *rot in LABELS:
+        add_text(board, text, x, y, size, *rot)
+    for text, x, y, size in LABELS_BACK:
+        add_text(board, text, x, y, size, layer=pcbnew.B_SilkS)
     add_keepout(board)
     add_gnd_zones(board, nets["GND"])
 
 
 def fill_and_save(board, path):
+    board.BuildConnectivity()
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
     pcbnew.SaveBoard(path, board)

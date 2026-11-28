@@ -41,15 +41,17 @@ Single source of truth: `hardware/tools/gen_netlist.py` (PARTS, NETS). Everythin
 - `build_all.ps1` (Windows) runs all of the above, optional `-Route` with Freerouting, then
   `kicad-cli` ERC/DRC (`hardware/kicad/reports/`) and Gerber + drill zip (`hardware/kicad/fertigung/`)
 
-Status: the KiCad generators were written without access to KiCad and are **untested**.
-Next steps, in order:
-1. Run `hardware\tools\build_all.ps1` with the installed KiCad; fix pcbnew/kicad-cli API errors.
-2. Open the schematic/board in KiCad, check ERC, courtyard overlaps and placement; adjust `PLACE`.
-3. Route (Freerouting via `-Route`, needs Java 21 + `freerouting.jar` in `hardware/tools/`, or by hand).
-   `build_pcb.py place` overwrites the board, so don't rerun it after hand routing.
-4. DRC must be clean (incl. `--schematic-parity`), then export Gerbers and drill files for JLCPCB.
-5. Before ordering: confirm module pin order against the real boards (assumed: Pololu SHDN VIN GND VOUT,
-   MAX98357A LRC BCLK DIN GAIN SD GND VIN). If different, change `NETS` and regenerate.
+Status (2026-11-28): tested with KiCad 10.0.8. `build_all.ps1 -Route` runs end to end: ERC 0,
+DRC 0 violations / 0 unconnected / 0 schematic-parity issues, Gerbers + drill in `fertigung/`.
+- Freerouting 2.6 needs **Java 25**; the build uses a portable JRE in `hardware/tools/jre/`
+  (git-ignored) if present, else `java` from PATH. `freerouting.jar` also lives in `hardware/tools/`.
+- Schematic uses global labels so net names match the board (no `/` prefix); unused pins get
+  `unconnected-(Ref-Pin-PadN)` nets on the board; footprints carry the `Description`/`Bezug` fields.
+- Python zone fill ignores project rules, so DRC runs with `--refill-zones --save-board`.
+- DevKit courtyard covers only the two socket strips: the flat THT parts between the rows sit under the module.
+- `build_pcb.py place` overwrites the board: after hand routing in KiCad, don't rerun `place` or `-Route`.
+Before ordering: confirm module pin order against the real boards (assumed: Pololu SHDN VIN GND VOUT,
+MAX98357A LRC BCLK DIN GAIN SD GND VIN). If different, change `NETS` and regenerate.
 
 Pin map firmware <-> board (must stay in sync with `main/Kconfig.projbuild`):
 I2S BCLK 4, LRCK 5, DOUT 6, AMP_EN 7; PN5180 RST 8, BUSY 9, NSS 10, MOSI 11, SCK 12, MISO 13;

@@ -314,8 +314,11 @@ def place_symbol(items, ref, part, name, sx, sy, net_of, unconnected):
             else:
                 eff = '(effects (font (size 1.27 1.27)) (justify left bottom))'
                 ang = 0
-            items.append(f'(label {q(net)} (at {f(ax + dx)} {f(ay)} {ang}) (fields_autoplaced yes) {eff} '
-                         f'(uuid {q(uid(ref, num, "l"))}))')
+            # Globale Labels: Netznamen ohne "/"-Praefix, passend zu den Netzen der Platine
+            items.append(f'(global_label {q(net)} (shape passive) (at {f(ax + dx)} {f(ay)} {ang}) '
+                         f'(fields_autoplaced yes) {eff} (uuid {q(uid(ref, num, "l"))}) '
+                         f'(property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {f(ax + dx)} {f(ay)} 0) '
+                         '(effects (font (size 1.27 1.27)) (hide yes))))')
         elif key in unconnected:
             items.append(f'(no_connect (at {f(ax)} {f(ay)}) (uuid {q(uid(ref, num, "nc"))}))')
         else:

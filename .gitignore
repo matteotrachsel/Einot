@@ -16,3 +16,4 @@ hardware/kicad/*-backups/
 hardware/kicad/*.kicad_prl
 hardware/kicad/fp-info-cache
 hardware/kicad/~*
+hardware/tools/jre/

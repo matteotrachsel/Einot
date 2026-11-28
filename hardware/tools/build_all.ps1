@@ -43,7 +43,11 @@ try {
         & $Py build_pcb.py dsn; if ($LASTEXITCODE) { throw "DSN-Export fehlgeschlagen" }
         $dsn = Join-Path $KiCadDir "musikbox-traeger.dsn"
         $ses = Join-Path $KiCadDir "musikbox-traeger.ses"
-        & java -jar $jar -de $dsn -do $ses -mp 30 --gui.enabled=false
+        # Java: portable JRE in tools\jre (git-ignoriert) bevorzugen, sonst java aus dem PATH
+        $java = Join-Path $Tools "jre\bin\java.exe"
+        if (-not (Test-Path $java)) { $java = "java" }
+        if (Test-Path $ses) { Remove-Item $ses }
+        & $java -jar $jar -de $dsn -do $ses -mp 30 --gui.enabled=false
         if (-not (Test-Path $ses)) { throw "Freerouting hat keine SES-Datei erzeugt" }
         & $Py build_pcb.py ses; if ($LASTEXITCODE) { throw "SES-Import fehlgeschlagen" }
     }
@@ -54,7 +58,7 @@ New-Item -ItemType Directory -Force $Reports | Out-Null
 $sch = Join-Path $KiCadDir "musikbox-traeger.kicad_sch"
 $pcb = Join-Path $KiCadDir "musikbox-traeger.kicad_pcb"
 & $Cli sch erc -o (Join-Path $Reports "erc.rpt") $sch
-& $Cli pcb drc --schematic-parity -o (Join-Path $Reports "drc.rpt") $pcb
+& $Cli pcb drc --schematic-parity --refill-zones --save-board -o (Join-Path $Reports "drc.rpt") $pcb
 & $Cli sch export pdf -o (Join-Path $Reports "schaltplan.pdf") $sch
 & $Cli pcb export pdf --layers "F.Cu,B.Cu,F.SilkS,Edge.Cuts" -o (Join-Path $Reports "platine.pdf") $pcb
 
