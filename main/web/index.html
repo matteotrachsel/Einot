@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musikbox</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#222; --muted:#6b6b6b; --line:#e3dfd6; --accent:#2f7d5b; --warn:#b5651d; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1b1a; --card:#262624; --ink:#eee; --muted:#a3a3a0; --line:#3a3a37; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 20px 8px; }
+  h1 { margin:0; font-size:22px; }
+  h2 { margin:0 0 12px; font-size:17px; }
+  main { max-width:760px; margin:0 auto; padding:0 12px 40px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:12px 0; }
+  .pills span { display:inline-block; margin:6px 6px 0 0; padding:2px 10px; border-radius:99px; border:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .pills .ok { color:var(--accent); border-color:var(--accent); }
+  .pills .bad { color:var(--err); border-color:var(--err); }
+  label { display:block; margin:10px 0 4px; font-size:13px; color:var(--muted); }
+  input, select, textarea { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:transparent; color:inherit; font:inherit; }
+  textarea { min-height:70px; }
+  button { padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:transparent; color:inherit; font:inherit; cursor:pointer; margin:8px 6px 0 0; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.danger { color:var(--err); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .row > * { flex:1 1 160px; }
+  .uid { font-family:ui-monospace,monospace; font-size:16px; }
+  .hint { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  .msg { margin-top:8px; font-size:14px; }
+  .msg.err { color:var(--err); } .msg.ok { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.actions button { margin:0 4px 4px 0; padding:4px 8px; font-size:13px; }
+  .target { word-break:break-all; color:var(--muted); }
+  ol { padding-left:20px; margin:6px 0; }
+  .controls button { min-width:56px; font-size:18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Musikbox</h1>
+  <div class="pills" id="pills"></div>
+</header>
+<main>
+
+<section>
+  <h2>Jetzt</h2>
+  <div id="now">Nichts aktiv</div>
+  <div class="controls">
+    <button onclick="ctl('prev')" title="Zurueck">&#9198;</button>
+    <button onclick="ctl('playpause')" title="Play/Pause">&#9199;</button>
+    <button onclick="ctl('stop')" title="Stopp">&#9209;</button>
+    <button onclick="ctl('next')" title="Vor">&#9197;</button>
+  </div>
+  <label for="vol">Lautstaerke <span id="volval"></span></label>
+  <input type="range" id="vol" min="0" max="20" step="1" onchange="ctl('volume', this.value)">
+</section>
+
+<section>
+  <h2>Figur zuordnen</h2>
+  <p class="hint">Figur auf die Box legen. Die Tag-ID erscheint hier automatisch.</p>
+  <div>Zuletzt gelesen: <span class="uid" id="lastuid">-</span></div>
+  <div class="row">
+    <div><label for="f_name">Name</label><input id="f_name" placeholder="z. B. Globi am Zoo"></div>
+    <div><label for="f_uid">Tag-ID</label><input id="f_uid" class="uid"></div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="f_type">Inhalt</label>
+      <select id="f_type" onchange="typeChanged()">
+        <option value="folder">Ordner auf der SD-Karte</option>
+        <option value="stream">Webradio / MP3-Stream</option>
+        <option value="spotify">Spotify (Album, Playlist, Titel, Hoerbuch)</option>
+        <option value="command">Steuerkarte</option>
+      </select>
+    </div>
+    <div>
+      <label for="f_mode">Wiedergabe</label>
+      <select id="f_mode">
+        <option value="audiobook">Hoerbuch: Position merken</option>
+        <option value="playlist">Immer von vorne</option>
+        <option value="shuffle">Zufall</option>
+      </select>
+    </div>
+  </div>
+  <div id="t_folder"><label for="f_folder">Ordner in /audio</label><select id="f_folder"></select></div>
+  <div id="t_text" hidden><label for="f_target" id="l_target">Adresse</label><input id="f_target"></div>
+  <div id="t_cmd" hidden>
+    <label for="f_cmd">Befehl</label>
+    <select id="f_cmd">
+      <option value="sleep:15">Schlaf-Timer 15 Minuten</option>
+      <option value="sleep:30">Schlaf-Timer 30 Minuten</option>
+      <option value="sleep:60">Schlaf-Timer 60 Minuten</option>
+      <option value="stop">Stopp</option>
+      <option value="battery">Akkustand zeigen</option>
+    </select>
+  </div>
+  <button class="primary" onclick="saveTag()">Speichern</button>
+  <button onclick="clearForm()">Leeren</button>
+  <div class="msg" id="tagmsg"></div>
+</section>
+
+<section>
+  <h2>Figuren</h2>
+  <table><thead><tr><th>Name</th><th>Inhalt</th><th></th></tr></thead><tbody id="taglist"></tbody></table>
+</section>
+
+<section>
+  <h2>Spotify</h2>
+  <div id="spstatus" class="hint"></div>
+  <ol>
+    <li>Auf <b>developer.spotify.com/dashboard</b> eine App anlegen (Web API). Als Redirect URI genau
+      <span class="uid" id="redir"></span> eintragen. Die Client-ID hier speichern.</li>
+    <li>"Mit Spotify verbinden" klicken und anmelden.</li>
+    <li>Danach zeigt der Browser eine Fehlerseite auf 127.0.0.1. Das ist richtig: die ganze Adresse aus der
+      Adresszeile kopieren und unten einfuegen.</li>
+    <li>Einmal in der Spotify-App (gleiches WLAN) die Box als Lautsprecher waehlen. Danach braucht es das Handy nicht mehr.</li>
+  </ol>
+  <label for="s_client">Client-ID</label>
+  <input id="s_client" class="uid">
+  <button onclick="saveClientId()">Client-ID speichern</button>
+  <button class="primary" onclick="spLogin()">Mit Spotify verbinden</button>
+  <label for="s_cb">Adresse nach der Anmeldung (beginnt mit http://127.0.0.1:8888/callback?code=...)</label>
+  <textarea id="s_cb"></textarea>
+  <button class="primary" onclick="spCallback()">Bestaetigen</button>
+  <button class="danger" onclick="spUnlink()">Verbindung trennen</button>
+  <div class="msg" id="spmsg"></div>
+</section>
+
+<section>
+  <h2>Einstellungen</h2>
+  <div class="row">
+    <div><label for="c_ssid">WLAN-Name</label><input id="c_ssid"></div>
+    <div><label for="c_pass">WLAN-Passwort (leer = unveraendert)</label><input id="c_pass" type="password"></div>
+  </div>
+  <div class="row">
+    <div><label for="c_name">Name der Box (auch in Spotify)</label><input id="c_name" maxlength="32"></div>
+    <div><label for="c_idle">Schlafen nach Minuten ohne Wiedergabe</label><input id="c_idle" type="number" min="0" max="600"></div>
+  </div>
+  <div class="row">
+    <div><label for="c_vstart">Startlautstaerke (0-20)</label><input id="c_vstart" type="number" min="0" max="20"></div>
+    <div><label for="c_vsp">Max. Lautsprecher</label><input id="c_vsp" type="number" min="1" max="20"></div>
+    <div><label for="c_vhp">Max. Kopfhoerer</label><input id="c_vhp" type="number" min="1" max="20"></div>
+  </div>
+  <button class="primary" onclick="saveSettings()">Speichern</button>
+  <button onclick="restartBox()">Neu starten</button>
+  <div class="msg" id="cfgmsg"></div>
+</section>
+
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let lastSeenUid = '';
+let tagsCache = [];
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts));
+  let data = {};
+  try { data = await r.json(); } catch (e) {}
+  if (!r.ok && !data.error) data.error = 'HTTP ' + r.status;
+  return data;
+}
+function post(path, body) { return api(path, { method: 'POST', body: JSON.stringify(body || {}) }); }
+function msg(id, text, ok) { const el = $(id); el.textContent = text || ''; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+
+function pill(text, cls) { return '<span class="' + (cls || '') + '">' + esc(text) + '</span>'; }
+
+async function refreshStatus() {
+  const s = await api('/api/status');
+  if (!s.device) return;
+  $('title').textContent = s.device;
+  let p = '';
+  p += pill(s.wifi ? 'WLAN ' + s.ip : (s.setup_ap ? 'Einrichtungs-WLAN' : 'kein WLAN'), s.wifi ? 'ok' : 'bad');
+  if (s.battery >= 0) p += pill('Akku ' + s.battery + ' %', s.battery < 15 ? 'bad' : 'ok');
+  p += pill(s.sd ? 'SD-Karte' : 'keine SD-Karte', s.sd ? 'ok' : 'bad');
+  p += pill('Spotify: ' + (s.spotify.linked ? 'verbunden' : 'nicht verbunden'), s.spotify.linked ? 'ok' : '');
+  if (s.headphone) p += pill('Kopfhoerer');
+  if (s.sleep_timer_min) p += pill('Schlaf in ' + s.sleep_timer_min + ' min');
+  $('pills').innerHTML = p;
+
+  let now = 'Nichts aktiv';
+  const tag = tagsCache.find(t => t.uid === s.active_uid);
+  const name = tag ? tag.name : (s.active_uid || '');
+  if (s.active === 'local') now = (s.paused ? 'Pausiert: ' : 'Spielt: ') + esc(name) + (s.title ? ' - ' + esc(s.title) + (s.track_count ? ' (' + s.track + '/' + s.track_count + ')' : '') : '');
+  if (s.active === 'spotify') now = (s.paused ? 'Pausiert (Spotify): ' : 'Spotify: ') + esc(name || 'aus der Spotify-App');
+  $('now').innerHTML = now;
+
+  $('vol').max = s.volume_max;
+  if (document.activeElement !== $('vol')) $('vol').value = s.volume;
+  $('volval').textContent = s.volume + ' / ' + s.volume_max;
+
+  $('lastuid').textContent = s.last_uid || '-';
+  if (s.last_uid && s.last_uid !== lastSeenUid) {
+    lastSeenUid = s.last_uid;
+    const known = tagsCache.find(t => t.uid === s.last_uid);
+    if (known) editTag(known.uid); else { clearForm(); $('f_uid').value = s.last_uid; $('f_name').focus(); }
+  }
+
+  const sp = s.spotify;
+  $('redir').textContent = sp.redirect_uri;
+  let st = 'Empfaenger: ' + sp.receiver + '. ';
+  st += sp.linked ? 'Konto verbunden.' : (sp.client_id_set ? 'Konto noch nicht verbunden.' : 'Client-ID fehlt.');
+  if (sp.error) st += ' Letzter Fehler: ' + sp.error;
+  $('spstatus').textContent = st;
+}
+
+async function loadTags() {
+  const d = await api('/api/tags');
+  tagsCache = d.tags || [];
+  const typeName = { folder: 'Ordner', stream: 'Stream', spotify: 'Spotify', command: 'Befehl' };
+  $('taglist').innerHTML = tagsCache.map(t =>
+    '<tr><td>' + esc(t.name || '(ohne Name)') + '<div class="hint uid">' + esc(t.uid) + '</div></td>' +
+    '<td>' + typeName[t.type] + (t.has_resume ? ' (Position gemerkt)' : '') + '<div class="target">' + esc(t.target) + '</div></td>' +
+    '<td class="actions"><button onclick="playTag(\'' + t.uid + '\')">Abspielen</button>' +
+    '<button onclick="editTag(\'' + t.uid + '\')">Bearbeiten</button>' +
+    '<button class="danger" onclick="deleteTag(\'' + t.uid + '\')">Loeschen</button></td></tr>').join('') ||
+    '<tr><td colspan="3" class="hint">Noch keine Figuren zugeordnet.</td></tr>';
+}
+
+async function loadFolders() {
+  const d = await api('/api/folders');
+  const f = d.folders || [];
+  $('f_folder').innerHTML = f.map(n => '<option>' + esc(n) + '</option>').join('') || '<option value="">(keine Ordner in /audio)</option>';
+}
+
+function typeChanged() {
+  const t = $('f_type').value;
+  $('t_folder').hidden = t !== 'folder';
+  $('t_text').hidden = !(t === 'stream' || t === 'spotify');
+  $('t_cmd').hidden = t !== 'command';
+  $('f_mode').disabled = t === 'command' || t === 'stream';
+  $('l_target').textContent = t === 'spotify' ? 'Spotify-Link (in der App: Teilen > Link kopieren)' : 'Stream-Adresse (MP3, .m3u oder .pls)';
+}
+
+function clearForm() {
+  $('f_name').value = ''; $('f_uid').value = ''; $('f_target').value = '';
+  $('f_type').value = 'folder'; $('f_mode').value = 'audiobook'; typeChanged(); msg('tagmsg', '');
+}
+
+function editTag(uid) {
+  const t = tagsCache.find(x => x.uid === uid); if (!t) return;
+  $('f_uid').value = t.uid; $('f_name').value = t.name; $('f_type').value = t.type; $('f_mode').value = t.mode;
+  typeChanged();
+  if (t.type === 'folder') $('f_folder').value = t.target;
+  else if (t.type === 'command') $('f_cmd').value = t.target;
+  else $('f_target').value = t.target;
+  msg('tagmsg', 'Bearbeite bestehende Figur', true);
+}
+
+async function saveTag() {
+  const type = $('f_type').value;
+  const target = type === 'folder' ? $('f_folder').value : (type === 'command' ? $('f_cmd').value : $('f_target').value.trim());
+  const r = await post('/api/tags', { uid: $('f_uid').value.trim(), name: $('f_name').value.trim(), type, target, mode: $('f_mode').value });
+  msg('tagmsg', r.ok ? 'Gespeichert' : r.error, r.ok);
+  if (r.ok) loadTags();
+}
+
+async function deleteTag(uid) {
+  if (!confirm('Zuordnung loeschen?')) return;
+  await api('/api/tags?uid=' + encodeURIComponent(uid), { method: 'DELETE' });
+  loadTags();
+}
+
+function playTag(uid) { post('/api/control', { cmd: 'playtag', uid }); }
+function ctl(cmd, value) { post('/api/control', { cmd, value: Number(value || 0) }).then(refreshStatus); }
+
+async function loadSettings() {
+  const c = await api('/api/settings');
+  $('c_ssid').value = c.wifi_ssid || ''; $('c_name').value = c.device_name || '';
+  $('c_idle').value = c.idle_sleep_min; $('c_vstart').value = c.volume_start;
+  $('c_vsp').value = c.volume_max_speaker; $('c_vhp').value = c.volume_max_headphone;
+  $('s_client').value = c.spotify_client_id || '';
+}
+
+async function saveSettings() {
+  const r = await post('/api/settings', {
+    wifi_ssid: $('c_ssid').value.trim(), wifi_pass: $('c_pass').value, device_name: $('c_name').value.trim(),
+    idle_sleep_min: Number($('c_idle').value), volume_start: Number($('c_vstart').value),
+    volume_max_speaker: Number($('c_vsp').value), volume_max_headphone: Number($('c_vhp').value)
+  });
+  msg('cfgmsg', r.ok ? (r.restart ? 'Gespeichert, die Box startet neu ...' : 'Gespeichert') : r.error, r.ok);
+  $('c_pass').value = '';
+}
+
+async function saveClientId() {
+  const r = await post('/api/settings', { spotify_client_id: $('s_client').value.trim() });
+  msg('spmsg', r.ok ? 'Client-ID gespeichert' : r.error, r.ok);
+}
+
+async function spLogin() {
+  const r = await api('/api/spotify/login');
+  if (!r.ok) return msg('spmsg', r.error);
+  window.open(r.url, '_blank');
+  msg('spmsg', 'Anmeldefenster geoeffnet. Danach die Adresse hier einfuegen.', true);
+}
+
+async function spCallback() {
+  const r = await post('/api/spotify/callback', { url: $('s_cb').value.trim() });
+  msg('spmsg', r.ok ? 'Spotify ist verbunden' : r.error, r.ok);
+  if (r.ok) $('s_cb').value = '';
+  refreshStatus();
+}
+
+async function spUnlink() {
+  if (!confirm('Spotify-Verbindung trennen?')) return;
+  await post('/api/spotify/unlink'); refreshStatus();
+}
+
+async function restartBox() { await post('/api/restart'); msg('cfgmsg', 'Die Box startet neu ...', true); }
+
+(async () => {
+  typeChanged();
+  await Promise.all([loadTags(), loadFolders(), loadSettings()]);
+  await refreshStatus();
+  setInterval(refreshStatus, 2000);
+})();
+</script>
+</body>
+</html>

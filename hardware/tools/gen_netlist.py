@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Erzeugt Netzliste, Stueckliste und Verdrahtungstabellen der Musikbox-Traegerplatine.
+
+Eine Quelle fuer alles: Bauteile und Netze stehen unten in PARTS und NETS.
+Ausgabe (relativ zu hardware/):
+  kicad/musikbox-traeger.net      KiCad-Netzliste (Import im Leiterplatten-Editor)
+  kicad/Musikbox.pretty/...       Footprint fuer das ESP32-S3-DevKitC-1
+  kicad/fp-lib-table              bindet Musikbox.pretty ins Projekt ein
+  stueckliste.csv                 Bauteile der Traegerplatine plus externe Module
+  verdrahtung.csv                 Steckverbinder: Pin -> Signal -> Gegenstelle
+
+Aufruf: python3 hardware/tools/gen_netlist.py
+"""
+import csv
+import os
+import uuid
+from datetime import date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HW = os.path.dirname(HERE)
+KICAD = os.path.join(HW, "kicad")
+NS = uuid.UUID("6f1d2c1e-3b0a-4c39-9a51-6d8a3e2b7c10")  # feste UUIDs: Re-Import bleibt stabil
+
+FP_DEVKIT = "Musikbox:ESP32-S3-DevKitC-1_Socket"
+FP_R = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+FP_C = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+FP_CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+FP_CP63 = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+def sock(n): return f"Connector_PinSocket_2.54mm:PinSocket_1x{n:02d}_P2.54mm_Vertical"
+def hdr(n): return f"Connector_PinHeader_2.54mm:PinHeader_1x{n:02d}_P2.54mm_Vertical"
+def xh(n): return f"Connector_JST:JST_XH_B{n}B-XH-A_1x{n:02d}_P2.50mm_Vertical"
+
+# Ref, Wert, Footprint, Beschreibung, Bezug/Hinweis
+PARTS = [
+    ("U1", "ESP32-S3-DevKitC-1 N16R8", FP_DEVKIT, "Mikrocontroller-Board, auf 2x Buchsenleiste 1x22 (Reihenabstand 25,4 mm)", "Waveshare ESP32-S3-DEV-KIT-N16R8 oder DevKitC-1-Nachbau mit WROOM-1-N16R8"),
+    ("U2", "Pololu S7V8F3", sock(4), "Abwaerts-/Aufwaertswandler 3,3 V, 1 A (Pinfolge pruefen: SHDN VIN GND VOUT)", "Pololu #2122"),
+    ("U3", "Pololu U1V11F5", sock(4), "Aufwaertswandler 5 V mit echter Abschaltung (Pinfolge pruefen: SHDN VIN GND VOUT)", "Pololu #2562"),
+    ("U4", "MAX98357A Breakout", sock(7), "I2S-Verstaerker 3 W (Pinfolge pruefen: LRC BCLK DIN GAIN SD GND VIN)", "Adafruit #3006"),
+    ("U5", "74AHCT125", "Package_DIP:DIP-14_W7.62mm", "Pegelwandler 3,3 V -> 5 V fuer LED-Daten (DIP, gerne im Sockel)", "SN74AHCT125N"),
+    ("J1", "AKKU", xh(2), "Akku nach Schutzplatine: 1 = P+, 2 = P-", "JST-XH 2-pol."),
+    ("J2", "SCHALTER", hdr(2), "Ein/Aus-Schalter (oder Jumper) zwischen Akku und Box", "Schiebe-/Kippschalter >= 2 A"),
+    ("J3", "RFID", "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical", "PN5180 ueber Flachbandkabel", "Wannenstecker 2x5"),
+    ("J4", "SD", xh(5), "microSD-Breakout (SDIO, 3 V)", "Adafruit #4682"),
+    ("J5", "LED", xh(3), "WS2812-Ring", "24 LEDs"),
+    ("J6", "TASTEN", xh(4), "Play / Vor / Zurueck gegen GND", "3 Taster"),
+    ("J7", "DREHGEBER", xh(3), "EC11: A, C (GND), B", "EC11"),
+    ("J8", "DAC", xh(6), "PCM5102A-Modul fuer Kopfhoerer (optional)", "GY-PCM5102"),
+    ("J9", "DAC-AUSGANG", xh(3), "L / GND / R vom DAC-Modul (optional)", ""),
+    ("J10", "KOPFHOERER", xh(4), "3,5-mm-Buchse mit Schaltkontakt (optional)", ""),
+    ("JP1", "RFID-3V3", hdr(2), "Jumper: 3,3 V zum PN5180 (offen bei Modulen mit eigenem 3,3-V-Regler)", "Jumper gesteckt"),
+    ("JP2", "GAIN-12dB", hdr(2), "Jumper: GAIN an GND = 12 dB (offen = 9 dB)", "offen"),
+    ("R1", "470k", FP_R, "Akku-Teiler oben", "1 %"),
+    ("R2", "470k", FP_R, "Akku-Teiler unten", "1 %"),
+    ("R3", "4k7", FP_R, "Pull-down 5-V-Freigabe (haelt U3 beim Start aus)", ""),
+    ("R4", "330", FP_R, "Serienwiderstand LED-Daten", ""),
+    ("R5", "33", FP_R, "Serienwiderstand SD-Takt", ""),
+    ("R6", "10k", FP_R, "Pull-up SD CMD", ""),
+    ("R7", "10k", FP_R, "Pull-up SD D0", ""),
+    ("R8", "10k", FP_R, "Pull-up Taste Play", ""),
+    ("R9", "10k", FP_R, "Pull-up Taste Vor", ""),
+    ("R10", "10k", FP_R, "Pull-up Taste Zurueck", ""),
+    ("R11", "10k", FP_R, "Pull-up Drehgeber A", ""),
+    ("R12", "10k", FP_R, "Pull-up Drehgeber B", ""),
+    ("R13", "10k", FP_R, "Pull-up Kopfhoerer-Erkennung", "optional"),
+    ("R14", "100", FP_R, "Kopfhoerer links: begrenzt den Pegel", "optional"),
+    ("R15", "100", FP_R, "Kopfhoerer rechts: begrenzt den Pegel", "optional"),
+    ("C1", "470u 10V", FP_CP8, "Pufferelko Akkuschiene (Verstaerker)", "Low-ESR"),
+    ("C2", "10u", FP_C, "Akkuschiene keramisch", "X5R/X7R, 10 V"),
+    ("C3", "100u 10V", FP_CP63, "Puffer 5-V-Schiene (LED-Ring, PN5180)", ""),
+    ("C4", "100n", FP_C, "5-V-Schiene / U5", ""),
+    ("C5", "10u", FP_C, "3,3-V-Schiene", "X5R/X7R, 10 V"),
+    ("C6", "100n", FP_C, "3,3-V-Schiene", ""),
+    ("C7", "100n", FP_C, "Akku-Messung (ADC-Puffer)", ""),
+    ("C8", "10n", FP_C, "Entprellung Play", ""),
+    ("C9", "10n", FP_C, "Entprellung Vor", ""),
+    ("C10", "10n", FP_C, "Entprellung Zurueck", ""),
+    ("C11", "10n", FP_C, "Entprellung Drehgeber A", ""),
+    ("C12", "10n", FP_C, "Entprellung Drehgeber B", ""),
+    ("TP1", "VSYS", hdr(1), "Messpunkt Akkuschiene", ""),
+    ("TP2", "+3V3", hdr(1), "Messpunkt 3,3 V", ""),
+    ("TP3", "+5V", hdr(1), "Messpunkt 5 V (geschaltet)", ""),
+    ("TP4", "GND", hdr(1), "Messpunkt Masse", ""),
+    ("H1", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
+    ("H2", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
+    ("H3", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
+    ("H4", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
+]
+
+# DevKit: Pad 1-22 = J1 Pin 1-22, Pad 23-44 = J3 Pin 1-22 (Espressif-Nummerierung)
+def j1(p): return ("U1", str(p))
+def j3(p): return ("U1", str(22 + p))
+
+NETS = {
+    "GND": [j1(22), j3(1), j3(21), j3(22), ("U2", "3"), ("U3", "3"), ("U4", "6"), ("U5", "7"), ("U5", "1"),
+            ("U5", "5"), ("U5", "9"), ("U5", "12"), ("J1", "2"), ("J3", "2"), ("J3", "4"), ("J4", "2"),
+            ("J5", "3"), ("J6", "4"), ("J7", "2"), ("J8", "2"), ("J8", "6"), ("J9", "2"), ("J10", "3"),
+            ("JP2", "2"), ("R2", "2"), ("R3", "2"), ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"),
+            ("C5", "2"), ("C6", "2"), ("C7", "2"), ("C8", "2"), ("C9", "2"), ("C10", "2"), ("C11", "2"),
+            ("C12", "2"), ("TP4", "1")],
+    "VBAT_IN": [("J1", "1"), ("J2", "1")],
+    "VSYS": [("J2", "2"), ("U2", "1"), ("U2", "2"), ("U3", "2"), ("U4", "7"), ("R1", "1"), ("C1", "1"),
+             ("C2", "1"), ("TP1", "1")],
+    "+3V3": [j1(1), j1(2), ("U2", "4"), ("J4", "1"), ("JP1", "1"), ("R6", "1"), ("R7", "1"), ("R8", "1"),
+             ("R9", "1"), ("R10", "1"), ("R11", "1"), ("R12", "1"), ("R13", "1"), ("C5", "1"), ("C6", "1"),
+             ("TP2", "1")],
+    "+3V3_RFID": [("JP1", "2"), ("J3", "3")],
+    "+5V_SW": [("U3", "4"), ("J3", "1"), ("J5", "1"), ("J8", "1"), ("U5", "14"), ("U5", "4"), ("U5", "10"),
+               ("U5", "13"), ("C3", "1"), ("C4", "1"), ("TP3", "1")],
+    "PWR5V_EN": [j3(6), ("U3", "1"), ("R3", "1")],
+    "BAT_SENSE": [j3(4), ("R1", "2"), ("R2", "1"), ("C7", "1")],
+    "I2S_BCLK": [j1(4), ("U4", "2"), ("J8", "3")],
+    "I2S_LRCK": [j1(5), ("U4", "1"), ("J8", "5")],
+    "I2S_DOUT": [j1(6), ("U4", "3"), ("J8", "4")],
+    "AMP_EN": [j1(7), ("U4", "5")],
+    "AMP_GAIN": [("U4", "4"), ("JP2", "1")],
+    "ENC_A": [j1(8), ("J7", "1"), ("R11", "2"), ("C11", "1")],
+    "ENC_B": [j1(9), ("J7", "3"), ("R12", "2"), ("C12", "1")],
+    "BTN_NEXT": [j1(10), ("J6", "2"), ("R9", "2"), ("C9", "1")],
+    "BTN_PREV": [j1(11), ("J6", "3"), ("R10", "2"), ("C10", "1")],
+    "BTN_PLAY": [j1(20), ("J6", "1"), ("R8", "2"), ("C8", "1")],
+    "RFID_RST": [j1(12), ("J3", "10")],
+    "RFID_BUSY": [j1(15), ("J3", "9")],
+    "RFID_NSS": [j1(16), ("J3", "8")],
+    "RFID_MOSI": [j1(17), ("J3", "6")],
+    "RFID_SCK": [j1(18), ("J3", "5")],
+    "RFID_MISO": [j1(19), ("J3", "7")],
+    "SD_CLK": [j3(9), ("R5", "1")],
+    "SD_CLK_R": [("R5", "2"), ("J4", "3")],
+    "SD_CMD": [j3(7), ("J4", "4"), ("R6", "2")],
+    "SD_D0": [j3(8), ("J4", "5"), ("R7", "2")],
+    "HP_DET": [j3(5), ("J10", "4"), ("R13", "2")],
+    "LED_DATA_3V3": [j3(18), ("U5", "2")],
+    "LED_DATA_5V": [("U5", "3"), ("R4", "1")],
+    "LED_DIN": [("R4", "2"), ("J5", "2")],
+    "DAC_L": [("J9", "1"), ("R14", "1")],
+    "DAC_R": [("J9", "3"), ("R15", "1")],
+    "HP_L": [("R14", "2"), ("J10", "1")],
+    "HP_R": [("R15", "2"), ("J10", "2")],
+}
+
+# Bewusst offene Pads (fuer die Pruefung unten)
+UNCONNECTED = {("U1", str(p)) for p in (3, 13, 14, 21)} | {j3(p) for p in (2, 3, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20)} \
+    | {("U5", "6"), ("U5", "8"), ("U5", "11")}
+
+PAD_COUNT = {}
+for ref, val, fp, *_ in PARTS:
+    name = fp.split(":")[1]
+    if ref == "U1": n = 44
+    elif name.startswith("MountingHole"): n = 0
+    elif "DIP-14" in name: n = 14
+    elif "2x05" in name: n = 10
+    elif name.startswith(("R_", "C_", "CP_")): n = 2
+    else: n = int(name.split("_1x")[1][:2])
+    PAD_COUNT[ref] = n
+
+
+def check():
+    refs = {p[0] for p in PARTS}
+    used = {}
+    for net, nodes in NETS.items():
+        assert len(nodes) >= 2, f"Netz {net} hat nur {len(nodes)} Anschluss"
+        for ref, pin in nodes:
+            assert ref in refs, f"{net}: unbekanntes Bauteil {ref}"
+            assert 1 <= int(pin) <= PAD_COUNT[ref], f"{net}: {ref} hat kein Pad {pin}"
+            assert (ref, pin) not in used, f"{ref}.{pin} in {used.get((ref, pin))} und {net}"
+            used[(ref, pin)] = net
+    for ref, n in PAD_COUNT.items():
+        for p in range(1, n + 1):
+            key = (ref, str(p))
+            if key not in used and key not in UNCONNECTED:
+                raise AssertionError(f"{ref}.{p} ist weder verbunden noch als offen markiert")
+    return used
+
+
+def q(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+
+def write_netlist(path):
+    out = ['(export (version "E")',
+           '  (design',
+           f'    (source "musikbox-traeger (erzeugt von gen_netlist.py)")',
+           f'    (date {q(date.today().isoformat())})',
+           '    (tool "gen_netlist.py")',
+           '    (sheet (number "1") (name "/") (tstamps "/")',
+           '      (title_block (title "Musikbox Traegerplatine") (company "") (rev "1.0") (date "") (source "")',
+           '        (comment (number "1") (value "Module: ESP32-S3-DevKitC-1, Pololu S7V8F3/U1V11F5, MAX98357A")))))',
+           '  (components']
+    for ref, val, fp, descr, note in PARTS:
+        ts = uuid.uuid5(NS, ref)
+        out += [f'    (comp (ref {q(ref)})',
+                f'      (value {q(val)})',
+                f'      (footprint {q(fp)})',
+                f'      (description {q(descr)})',
+                f'      (fields (field (name "Bezug") {q(note)}))',
+                f'      (libsource (lib "musikbox") (part {q(ref.rstrip("0123456789"))}) (description {q(descr)}))',
+                '      (sheetpath (names "/") (tstamps "/"))',
+                f'      (tstamps {q(str(ts))}))']
+    out += ['  )', '  (nets']
+    for code, (net, nodes) in enumerate(NETS.items(), start=1):
+        out.append(f'    (net (code {q(str(code))}) (name {q(net)})')
+        for ref, pin in nodes:
+            out.append(f'      (node (ref {q(ref)}) (pin {q(pin)}))')
+        out.append('    )')
+    out += ['  )', ')']
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+
+
+DEVKIT_J1 = ["3V3", "3V3", "RST", "4", "5", "6", "7", "15", "16", "17", "18", "8", "3", "46", "9", "10",
+             "11", "12", "13", "14", "5V", "G"]
+DEVKIT_J3 = ["G", "TX", "RX", "1", "2", "42", "41", "40", "39", "38", "37", "36", "35", "0", "45", "48",
+             "47", "21", "20", "19", "G", "G"]
+
+
+def write_devkit_fp(path):
+    pitch, row = 2.54, 25.4
+    lines = ['(footprint "ESP32-S3-DevKitC-1_Socket"', '  (version 20221018) (generator "gen_netlist.py")',
+             '  (layer "F.Cu")',
+             '  (descr "ESP32-S3-DevKitC-1 auf zwei Buchsenleisten 1x22, Reihenabstand 25,4 mm. Pad 1-22 = J1, Pad 23-44 = J3. Antenne zeigt nach oben (Pin 1).")',
+             '  (tags "ESP32-S3 DevKitC")', '  (attr through_hole)',
+             '  (fp_text reference "REF**" (at 12.7 -7) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text value "ESP32-S3-DevKitC-1" (at 12.7 60.5) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text user "ANTENNE" (at 12.7 -4.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text user "USB" (at 12.7 56.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text user "J1" (at -3 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text user "J3" (at 28.4 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             # Umriss Board ca. 62,7 x 28 mm (Fab), Bestueckungsrahmen der Leisten (Silk)
+             '  (fp_rect (start -1.3 -6.5) (end 26.7 56.24) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))',
+             '  (fp_rect (start -1.8 -7.0) (end 27.2 56.74) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
+             '  (fp_rect (start -1.4 -1.4) (end 1.4 54.74) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))',
+             '  (fp_rect (start 24.0 -1.4) (end 26.8 54.74) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))']
+    for i, name in enumerate(DEVKIT_J1):
+        shape = "rect" if i == 0 else "circle"
+        lines.append(f'  (pad "{i + 1}" thru_hole {shape} (at 0 {i * pitch:.2f}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask") (pinfunction "{name}"))')
+    for i, name in enumerate(DEVKIT_J3):
+        shape = "rect" if i == 0 else "circle"
+        lines.append(f'  (pad "{i + 23}" thru_hole {shape} (at {row} {i * pitch:.2f}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask") (pinfunction "{name}"))')
+    lines.append(')')
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+# Gegenstellen der Steckverbinder fuer die Kabeltabelle
+CABLE_FAR = {
+    ("J1", "1"): "Schutzplatine P+ (Lader TP5000 B+ ebenfalls an P+)", ("J1", "2"): "Schutzplatine P-",
+    ("J2", "1"): "Schalter", ("J2", "2"): "Schalter",
+    ("J3", "1"): "PN5180 5V", ("J3", "2"): "PN5180 GND", ("J3", "3"): "PN5180 3.3V (Elechouse-Modul: offen lassen, JP1 ziehen)",
+    ("J3", "4"): "-", ("J3", "5"): "PN5180 SCK", ("J3", "6"): "PN5180 MOSI", ("J3", "7"): "PN5180 MISO",
+    ("J3", "8"): "PN5180 NSS", ("J3", "9"): "PN5180 BUSY", ("J3", "10"): "PN5180 RST",
+    ("J4", "1"): "SD-Breakout 3V", ("J4", "2"): "SD-Breakout GND", ("J4", "3"): "SD-Breakout CLK",
+    ("J4", "4"): "SD-Breakout CMD (SPI: SI)", ("J4", "5"): "SD-Breakout DAT0 (SPI: SO)",
+    ("J5", "1"): "LED-Ring 5V/VCC", ("J5", "2"): "LED-Ring DIN (Eingang, nicht DOUT)", ("J5", "3"): "LED-Ring GND",
+    ("J6", "1"): "Taster Play (andere Seite an J6.4)", ("J6", "2"): "Taster Vor", ("J6", "3"): "Taster Zurueck", ("J6", "4"): "gemeinsame Masse der Taster",
+    ("J7", "1"): "EC11 A", ("J7", "2"): "EC11 C (Mitte)", ("J7", "3"): "EC11 B",
+    ("J8", "1"): "PCM5102 VIN", ("J8", "2"): "PCM5102 GND", ("J8", "3"): "PCM5102 BCK", ("J8", "4"): "PCM5102 DIN",
+    ("J8", "5"): "PCM5102 LCK", ("J8", "6"): "PCM5102 SCK (an GND: interne PLL)",
+    ("J9", "1"): "PCM5102 Ausgang L", ("J9", "2"): "PCM5102 Ausgang G", ("J9", "3"): "PCM5102 Ausgang R",
+    ("J10", "1"): "Buchse Spitze (L)", ("J10", "2"): "Buchse Ring (R)", ("J10", "3"): "Buchse Schaft (GND) und eine Seite des Schaltkontakts",
+    ("J10", "4"): "Buchse Schaltkontakt (andere Seite)",
+}
+
+
+def write_csvs(used):
+    with open(os.path.join(HW, "stueckliste.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["Ref", "Wert", "Footprint", "Funktion", "Bezug/Hinweis"])
+        for ref, val, fp, descr, note in PARTS:
+            w.writerow([ref, val, fp, descr, note])
+    with open(os.path.join(HW, "verdrahtung.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["Stecker", "Pin", "Signal", "Gegenstelle"])
+        for ref, val, *_ in PARTS:
+            if not ref.startswith("J") or ref.startswith("JP"):
+                continue
+            for p in range(1, PAD_COUNT[ref] + 1):
+                w.writerow([f"{ref} {val}", p, used.get((ref, str(p)), "-"), CABLE_FAR.get((ref, str(p)), "")])
+    # Pinbelegung des DevKits
+    with open(os.path.join(HW, "pinbelegung-devkit.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["Leiste", "Pin", "Name", "Netz"])
+        for i, n in enumerate(DEVKIT_J1):
+            w.writerow(["J1", i + 1, n, used.get(("U1", str(i + 1)), "offen")])
+        for i, n in enumerate(DEVKIT_J3):
+            w.writerow(["J3", i + 1, n, used.get(("U1", str(i + 23)), "offen")])
+
+
+if __name__ == "__main__":
+    used = check()
+    os.makedirs(os.path.join(KICAD, "Musikbox.pretty"), exist_ok=True)
+    write_netlist(os.path.join(KICAD, "musikbox-traeger.net"))
+    write_devkit_fp(os.path.join(KICAD, "Musikbox.pretty", "ESP32-S3-DevKitC-1_Socket.kicad_mod"))
+    with open(os.path.join(KICAD, "fp-lib-table"), "w") as f:
+        f.write('(fp_lib_table\n  (version 7)\n  (lib (name "Musikbox")(type "KiCad")(uri "${KIPRJMOD}/Musikbox.pretty")(options "")(descr "Musikbox-Footprints"))\n)\n')
+    write_csvs(used)
+    print(f"{len(PARTS)} Bauteile, {len(NETS)} Netze, {len(used)} verbundene Pads - Pruefung ok")

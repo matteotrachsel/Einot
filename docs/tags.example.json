@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "tags": [
+    {
+      "uid": "E0040150A1B2C3D4",
+      "name": "Globi am Zoo",
+      "type": "folder",
+      "target": "Globi am Zoo",
+      "mode": "audiobook"
+    },
+    {
+      "uid": "E0040150A1B2C3D5",
+      "name": "Kinderradio",
+      "type": "stream",
+      "target": "https://example.org/kinderradio.mp3",
+      "mode": "playlist"
+    },
+    {
+      "uid": "E0040150A1B2C3D6",
+      "name": "Schlaflieder (Spotify)",
+      "type": "spotify",
+      "target": "spotify:playlist:BeispielPlaylistId123",
+      "mode": "shuffle"
+    },
+    {
+      "uid": "E0040150A1B2C3D7",
+      "name": "Schlaf-Timer 30 min",
+      "type": "command",
+      "target": "sleep:30",
+      "mode": "audiobook"
+    }
+  ]
+}

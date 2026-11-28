@@ -1,0 +1,6 @@
+## Abhaengigkeiten aus der ESP Component Registry (werden beim ersten Build geladen)
+dependencies:
+  idf: ">=5.3"
+  chmorgan/esp-libhelix-mp3: "^1.0.3"   # MP3-Decoder
+  espressif/led_strip: "~2.5.0"         # WS2812-LED-Ring
+  espressif/mdns: "^1.4.0"              # musikbox.local + Spotify-Connect-Discovery

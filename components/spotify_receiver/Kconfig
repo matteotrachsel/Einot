@@ -1,0 +1,9 @@
+menu "Musikbox Spotify"
+    config MB_SPOTIFY_RECEIVER
+        bool "Spotify-Connect-Empfaenger einbauen (benoetigt third_party/cspot)"
+        default y
+        help
+            Baut cspot ein, damit die Box bei Spotify als Lautsprecher erscheint.
+            Ausschalten, um die Box zuerst ohne Spotify (nur SD-Karte und Webradio)
+            in Betrieb zu nehmen oder wenn cspot nicht baut.
+endmenu

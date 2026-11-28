@@ -1,0 +1,11 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+test/host/test_util
+build-sim/
+sim_data/
+mock_spotify.log
+__pycache__/
+*.pyc

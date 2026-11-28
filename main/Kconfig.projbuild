@@ -1,0 +1,137 @@
+menu "Musikbox Hardware"
+
+    comment "Pin-Vorgaben passen zu einem ESP32-S3-DevKitC-1 (N16R8)"
+
+    menu "RFID-Leser PN5180 (SPI)"
+        config MB_PN5180_SCK
+            int "SCK"
+            default 12
+        config MB_PN5180_MOSI
+            int "MOSI"
+            default 11
+        config MB_PN5180_MISO
+            int "MISO"
+            default 13
+        config MB_PN5180_NSS
+            int "NSS (Chip Select)"
+            default 10
+        config MB_PN5180_BUSY
+            int "BUSY"
+            default 9
+        config MB_PN5180_RST
+            int "RST"
+            default 8
+        config MB_RFID_POLL_MS
+            int "Abfrageintervall im Betrieb (ms)"
+            default 250
+        config MB_RFID_REMOVE_MISSES
+            int "Fehlende Lesungen, bis eine Figur als entfernt gilt"
+            default 3
+    endmenu
+
+    menu "Audio (I2S, z. B. MAX98357A)"
+        config MB_I2S_BCLK
+            int "BCLK"
+            default 4
+        config MB_I2S_LRCK
+            int "LRCK / WS"
+            default 5
+        config MB_I2S_DOUT
+            int "DOUT"
+            default 6
+        config MB_AMP_ENABLE
+            int "Verstaerker-Enable (SD-Pin MAX98357A), -1 = keiner"
+            default 7
+        config MB_HEADPHONE_DETECT
+            int "Kopfhoerer-Erkennung, -1 = keine"
+            default 2
+        config MB_HEADPHONE_DETECT_ACTIVE_HIGH
+            bool "Eingesteckt = HIGH (Buchse mit Oeffner-Kontakt gegen GND)"
+            default y
+            depends on MB_HEADPHONE_DETECT >= 0
+            help
+                Aus: Schaltkontakt schliesst beim Einstecken gegen GND (LOW = eingesteckt).
+                Ein: Schaltkontakt ist ohne Stecker gegen GND geschlossen und oeffnet
+                beim Einstecken (HIGH = eingesteckt). Das ist bei den meisten
+                3,5-mm-Buchsen mit isoliertem Schaltkontakt der Fall.
+    endmenu
+
+    menu "SD-Karte (SDMMC 1-Bit)"
+        config MB_SD_CLK
+            int "CLK"
+            default 39
+        config MB_SD_CMD
+            int "CMD (nicht 38: dort sitzt die RGB-LED des DevKitC-1 v1.1)"
+            default 41
+        config MB_SD_D0
+            int "D0"
+            default 40
+    endmenu
+
+    menu "Bedienelemente"
+        config MB_BTN_PLAY
+            int "Taste Play/Pause (muss RTC-GPIO 0-21 sein, weckt die Box)"
+            default 14
+        config MB_BTN_NEXT
+            int "Taste Vor"
+            default 17
+        config MB_BTN_PREV
+            int "Taste Zurueck"
+            default 18
+        config MB_ENC_A
+            int "Drehgeber A"
+            default 15
+        config MB_ENC_B
+            int "Drehgeber B"
+            default 16
+        config MB_ENC_STEPS_PER_DETENT
+            int "Zaehlschritte pro Rastung"
+            default 4
+    endmenu
+
+    menu "LED-Ring (WS2812)"
+        config MB_LED_PIN
+            int "Datenpin"
+            default 21
+        config MB_LED_COUNT
+            int "Anzahl LEDs"
+            default 24
+        config MB_LED_BRIGHTNESS
+            int "Helligkeit (0-255)"
+            default 40
+    endmenu
+
+    menu "Akku"
+        config MB_BAT_ADC_GPIO
+            int "ADC-Pin fuer Akkuspannung (ADC1), -1 = keiner"
+            default 1
+        config MB_BAT_DIVIDER_X100
+            int "Spannungsteiler x100 (200 = 1:2)"
+            default 200
+        choice MB_BAT_TYPE
+            prompt "Akkutyp"
+            default MB_BAT_LIFEPO4
+            config MB_BAT_LIFEPO4
+                bool "LiFePO4 (empfohlen)"
+            config MB_BAT_LIPO
+                bool "LiPo / Li-Ion"
+        endchoice
+    endmenu
+
+    menu "Energiesparen"
+        config MB_PWR_5V_ENABLE
+            int "Freigabe 5-V-Schiene (PN5180-Sender, LED-Ring, Kopfhoerer-DAC), -1 = keine"
+            default 42
+            help
+                HIGH schaltet den 5-V-Aufwaertswandler der Traegerplatine ein.
+                Im Tiefschlaf wird der Pin LOW gehalten; ein Pull-down auf der
+                Platine sorgt zusaetzlich dafuer, dass die Schiene aus bleibt.
+        config MB_STANDBY_POLL_MS
+            int "Im Schlaf: alle X ms kurz nach einer Figur schauen"
+            default 1500
+        config MB_STANDBY_POLL_HOURS
+            int "Nach X Stunden Schlaf nur noch per Taste aufwachen"
+            default 12
+    endmenu
+
+endmenu

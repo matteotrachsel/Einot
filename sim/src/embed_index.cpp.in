@@ -1,0 +1,11 @@
+// Von CMake erzeugt: bettet die Weboberflaeche ein, mit denselben Symbolnamen wie
+// EMBED_TXTFILES in ESP-IDF (inklusive abschliessendem Nullbyte).
+__asm__(
+    ".data\n"
+    ".globl _binary_index_html_start\n"
+    "_binary_index_html_start:\n"
+    ".incbin \"@MB_INDEX_HTML@\"\n"
+    ".byte 0\n"
+    ".globl _binary_index_html_end\n"
+    "_binary_index_html_end:\n"
+    ".text\n");
