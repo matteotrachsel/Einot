@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Musikbox")(type "KiCad")(uri "${KIPRJMOD}/Musikbox.kicad_sym")(options "")(descr "Musikbox-Symbole"))
+)

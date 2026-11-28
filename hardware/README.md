@@ -41,6 +41,36 @@ Modul (Beschriftung auf der Platine) bestätigt werden:
 Weicht ein Modul ab, die Pin-Nummern in `NETS` anpassen und neu erzeugen. Die DevKit-Pins
 folgen der Tabelle J1/J3 von Espressif; Nachbauten vorher damit vergleichen.
 
+## Alles auf einmal bauen (Windows, KiCad 9)
+
+Im Repo-Ordner in PowerShell:
+
+```
+powershell -ExecutionPolicy Bypass -File hardware\tools\build_all.ps1
+```
+
+Das Skript nutzt das Python und `kicad-cli` aus der KiCad-Installation und erzeugt:
+
+| Ergebnis | Datei |
+|---|---|
+| Schaltplan mit eigener Symbolbibliothek | `kicad/musikbox-traeger.kicad_sch`, `kicad/Musikbox.kicad_sym` |
+| Projekt mit Netzklassen und Fertigungsregeln (0,2 mm, Vias 0,6/0,3) | `kicad/musikbox-traeger.kicad_pro` |
+| Platine 100 × 80 mm: platziert, Umriss, M3-Löcher, GND-Flächen, Antennen-Sperrfläche | `kicad/musikbox-traeger.kicad_pcb` |
+| ERC, DRC, Schaltplan- und Platinen-PDF | `kicad/reports/` |
+| Gerber und Bohrdaten als ZIP | `kicad/fertigung/musikbox-traeger-gerber.zip` |
+
+Ohne Leiterbahnen ist die Platine noch nicht bestellbar. Zwei Wege:
+
+- **Autorouter:** Java 21 installieren, `freerouting.jar` von
+  https://github.com/freerouting/freerouting/releases nach `hardware/tools/` legen und
+  das Skript mit `-Route` starten.
+- **Von Hand:** Platine in KiCad öffnen und die Luftlinien routen (Netzklasse Power 0,8 mm,
+  Signale 0,3 mm), danach das Skript ohne `-Route` erneut laufen lassen, damit DRC und
+  Gerber neu entstehen. Achtung: `build_pcb.py place` überschreibt die Platine; nach dem
+  Routen von Hand nur noch DRC und Export aus KiCad selbst starten.
+
+Vor dem Bestellen muss der DRC ohne Fehler durchlaufen.
+
 ## In KiCad öffnen (KiCad 8 oder 9)
 
 1. In KiCad ein neues Projekt `musikbox-traeger` im Ordner `hardware/kicad` anlegen. Die

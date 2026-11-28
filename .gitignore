@@ -9,3 +9,10 @@ sim_data/
 mock_spotify.log
 __pycache__/
 *.pyc
+hardware/tools/freerouting.jar
+hardware/kicad/*.dsn
+hardware/kicad/*.ses
+hardware/kicad/*-backups/
+hardware/kicad/*.kicad_prl
+hardware/kicad/fp-info-cache
+hardware/kicad/~*
