@@ -67,10 +67,12 @@ $Gerb = Join-Path $Fab "gerber"
 if (Test-Path $Gerb) { Remove-Item -Recurse -Force $Gerb }
 New-Item -ItemType Directory -Force $Gerb | Out-Null
 & $Cli pcb export gerbers --layers "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" -o "$Gerb\" $pcb
-& $Cli pcb export drill --format excellon --generate-map --map-format pdf -o "$Gerb\" $pcb
+# PTH und NPTH in getrennten Dateien (JLCPCB); Bohrplan nur als Bericht, nicht im Upload-ZIP
+& $Cli pcb export drill --format excellon --excellon-units mm --excellon-separate-th --generate-map --map-format pdf -o "$Gerb\" $pcb
+Get-ChildItem $Gerb -Filter "*-drl_map.pdf" | Move-Item -Destination $Reports -Force
 $zip = Join-Path $Fab "musikbox-traeger-gerber.zip"
 if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path (Join-Path $Gerb "*") -DestinationPath $zip
+Compress-Archive -Path (Get-ChildItem $Gerb -File | Where-Object { $_.Name -notlike "*-drl_map.pdf" }).FullName -DestinationPath $zip
 Write-Host ""
 Write-Host "Fertig. Berichte: $Reports"
 Write-Host "Fertigungsdaten: $zip"

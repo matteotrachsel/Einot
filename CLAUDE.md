@@ -48,6 +48,11 @@ DRC 0 violations / 0 unconnected / 0 schematic-parity issues, Gerbers + drill in
 - Schematic uses global labels so net names match the board (no `/` prefix); unused pins get
   `unconnected-(Ref-Pin-PadN)` nets on the board; footprints carry the `Description`/`Bezug` fields.
 - Python zone fill ignores project rules, so DRC runs with `--refill-zones --save-board`.
+- JLCPCB tuning: outline 99.5 x 80 mm, all vias 0.4/0.8 mm, net class `PowerTrunk` 1.2 mm for
+  VBAT_IN/VSYS/+5V_SW (Power 0.8 mm for +3V3/GND), silk >= 0.15 mm. GND is exported to the DSN without
+  pours, so Freerouting gives it real tracks (as a "plane" net it left boxed-in GND pads unconnected).
+  `ses` adds GND stitching vias (perimeter + around U1-U5, J3, J4); `build_pcb.py stitch` redoes only them.
+  Drill files: PTH and NPTH separate; drill maps go to `reports/`, not into the upload zip.
 - DevKit courtyard covers only the two socket strips: the flat THT parts between the rows sit under the module.
 - `build_pcb.py place` overwrites the board: after hand routing in KiCad, don't rerun `place` or `-Route`.
 Before ordering: confirm module pin order against the real boards (assumed: Pololu SHDN VIN GND VOUT,

@@ -28,7 +28,8 @@ PCB = os.path.join(KICAD_DIR, "musikbox-traeger.kicad_pcb")
 DSN = os.path.join(KICAD_DIR, "musikbox-traeger.dsn")
 SES = os.path.join(KICAD_DIR, "musikbox-traeger.ses")
 OX, OY = 50.0, 50.0          # Lage der Platinenecke auf dem Blatt
-W, H, R_CORNER = 100.0, 80.0, 2.0
+W, H, R_CORNER = 99.5, 80.0, 2.0     # unter 100 x 100 mm (JLCPCB-Aktionspreis)
+SILK_W = 0.15                 # JLCPCB: Bestueckungsdruck mindestens 6 mil
 
 # Ref: (x, y, Drehung in Grad gegen den Uhrzeigersinn)
 PLACE = {
@@ -130,7 +131,7 @@ def load_fp(fpid):
     return fp
 
 
-def add_segment(board, layer, a, b, width=0.12):
+def add_segment(board, layer, a, b, width=SILK_W):
     s = pcbnew.PCB_SHAPE(board)
     s.SetShape(pcbnew.SHAPE_T_SEGMENT)
     s.SetStart(pt(*a))
@@ -161,7 +162,7 @@ def add_text(board, text, x, y, size, rot=0, layer=pcbnew.F_SilkS):
     if rot:
         t.SetTextAngle(pcbnew.EDA_ANGLE(rot, pcbnew.DEGREES_T))
     t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
-    t.SetTextThickness(mm(max(0.12, size * 0.15)))
+    t.SetTextThickness(mm(max(SILK_W, size * 0.15)))
     board.Add(t)
 
 
@@ -216,8 +217,15 @@ def add_gnd_zones(board, gnd):
         board.Add(z)
 
 
+# Antenne des WROOM-1 (18 mm breit, mittig auf dem DevKit bei x = 22,7): die Modul-Oberkante liegt
+# 6,5 mm ueber Pin 1, also bei y = -4,5. Die Antenne ragt damit ueber den Platinenrand, ihr unteres
+# Ende (~6 mm Antennenlaenge -> y ~ 1,5) liegt aber noch ueber der Platine. Sperrflaeche mit Reserve
+# bis y = 3, seitlich zwischen den Buchsenleisten (deren Pads bleiben ausserhalb).
+ANTENNA_KEEPOUT = (12.5, 0.0, 33.0, 3.0)
+
+
 def add_keepout(board):
-    """Kein Kupfer unter der Antenne des DevKits (ragt ueber den oberen Rand)."""
+    """Kein Kupfer (Flaechen, Bahnen, Vias) unter dem Teil der Antenne, der ueber der Platine liegt."""
     z = pcbnew.ZONE(board)
     z.SetIsRuleArea(True)
     for setter in ("SetDoNotAllowZoneFills", "SetDoNotAllowCopperPour"):
@@ -233,7 +241,8 @@ def add_keepout(board):
     ls.AddLayer(pcbnew.B_Cu)
     z.SetLayerSet(ls)
     z.SetZoneName("Antenne")
-    zone_points(z, [(8.0, 0.0), (38.0, 0.0), (38.0, 0.8), (8.0, 0.8)])
+    x0, y0, x1, y1 = ANTENNA_KEEPOUT
+    zone_points(z, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
     board.Add(z)
 
 
@@ -257,6 +266,23 @@ def place_reference(fp, ref, x, y, rot):
         cy += d / 2 + 0.9              # unter dem Kreis (im Kreis liegt die Polaritaetsschraffur)
     t.SetPosition(pt(cx, cy))
     t.SetTextAngle(pcbnew.EDA_ANGLE(90 if ref == "U5" else 0, pcbnew.DEGREES_T))
+
+
+def widen_silk(fp):
+    """Bibliotheks-Footprints zeichnen den Bestueckungsdruck mit 0,12 mm; JLCPCB braucht >= 0,15 mm."""
+    silk = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+    w = mm(SILK_W)
+    for item in fp.GraphicalItems():
+        if item.GetLayer() not in silk:
+            continue
+        if isinstance(item, pcbnew.PCB_TEXT):
+            if item.GetTextThickness() < w:
+                item.SetTextThickness(w)
+        elif item.GetWidth() < w:
+            item.SetWidth(w)
+    for fld in fp.GetFields():
+        if fld.GetLayer() in silk and fld.GetTextThickness() < w:
+            fld.SetTextThickness(w)
 
 
 def place(board):
@@ -313,11 +339,12 @@ def place(board):
                 fld.SetVisible(False)
                 fld.SetLayer(pcbnew.F_Fab)
         fp.SetExcludedFromBOM(ref.startswith(("H", "TP")))
+        widen_silk(fp)
 
     outline(board)
     for ref, (x0, y0, x1, y1, text) in MODULE_OUTLINES.items():
         for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-            add_segment(board, pcbnew.F_SilkS, a, b, 0.12)
+            add_segment(board, pcbnew.F_SilkS, a, b, SILK_W)
         add_text(board, text, (x0 + x1) / 2, y0 + 2.0, 1.0)
     for text, x, y, size, *rot in LABELS:
         add_text(board, text, x, y, size, *rot)
@@ -327,11 +354,120 @@ def place(board):
     add_gnd_zones(board, nets["GND"])
 
 
-def fill_and_save(board, path):
+def fill(board):
     board.BuildConnectivity()
-    filler = pcbnew.ZONE_FILLER(board)
-    filler.Fill(board.Zones())
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+
+
+def fill_and_save(board, path):
+    fill(board)
     pcbnew.SaveBoard(path, board)
+
+
+# GND-Stitching: verbindet die GND-Flaechen oben und unten am Rand und bei den Modulen
+VIA_D, VIA_DRILL = 0.8, 0.4
+STITCH_NEAR = ("U1", "U2", "U3", "U4", "U5", "J3", "J4")
+STITCH_CLEAR = 0.35      # Kupferabstand zu fremden Netzen (Regel 0,25 mm + Reserve)
+STITCH_SPACING = 4.0     # Mindestabstand zwischen zwei Stitching-Vias
+EDGE_INSET = 1.4         # Via-Mitte zum Platinenrand (Rand-Regel 0,3 mm + Radius + Reserve)
+
+
+def stitch_candidates(board):
+    pts = []
+
+    def ring(x0, y0, x1, y1, step):
+        n = max(1, int(round((x1 - x0) / step)))
+        m = max(1, int(round((y1 - y0) / step)))
+        for i in range(n + 1):
+            x = x0 + (x1 - x0) * i / n
+            pts.extend([(x, y0), (x, y1)])
+        for j in range(1, m):
+            y = y0 + (y1 - y0) * j / m
+            pts.extend([(x0, y), (x1, y)])
+
+    e = EDGE_INSET
+    ring(e + 2.0, e, W - e - 2.0, H - e, 5.0)            # Platinenrand
+    for fp in board.GetFootprints():
+        if fp.GetReference() not in STITCH_NEAR:
+            continue
+        bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        if fp.GetReference() in MODULE_OUTLINES:     # aufgestecktes Modul: um dessen Umriss herum
+            x0, y0, x1, y1, _ = MODULE_OUTLINES[fp.GetReference()]
+        else:
+            x0, y0 = pcbnew.ToMM(bb.GetLeft()) - OX, pcbnew.ToMM(bb.GetTop()) - OY
+            x1, y1 = pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY
+        for d in (1.5,):
+            ring(x0 - d, y0 - d, x1 + d, y1 + d, 4.0)
+    return pts
+
+
+def add_stitching(board):
+    gnd = board.FindNet("GND")
+    r = mm(VIA_D / 2)
+    clear = mm(STITCH_CLEAR)
+    ka = ANTENNA_KEEPOUT
+    obstacles = []   # (Form, Abstand)
+    for t in board.GetTracks():
+        layers = (pcbnew.F_Cu, pcbnew.B_Cu) if t.GetClass() == "PCB_VIA" else (t.GetLayer(),)
+        for layer in layers:
+            obstacles.append((t.GetEffectiveShape(layer), clear))
+        if t.GetClass() == "PCB_VIA":
+            obstacles.append((t.GetEffectiveHoleShape(), mm(0.6)))
+    for pad in board.GetPads():
+        if pad.HasHole():
+            obstacles.append((pad.GetEffectiveHoleShape(), mm(0.6)))     # Loch-zu-Loch >= 0,5 mm
+        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+            if pad.IsOnLayer(layer):
+                obstacles.append((pad.GetEffectiveShape(layer), clear))
+    # nicht unter Steckergehaeuse, DIP-Sockel und Bestueckungsdruck
+    for fp in board.GetFootprints():
+        if fp.GetReference().startswith(("J", "U5")):
+            obstacles.append((fp.GetCourtyard(pcbnew.F_CrtYd), mm(0.2)))
+        for item in fp.GraphicalItems():
+            if item.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                obstacles.append((item.GetEffectiveShape(item.GetLayer()), mm(0.2)))
+    for d in board.GetDrawings():
+        if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            obstacles.append((d.GetEffectiveShape(d.GetLayer()), mm(0.2)))
+
+    placed = []
+    for x, y in stitch_candidates(board):
+        if not (EDGE_INSET <= x <= W - EDGE_INSET and EDGE_INSET <= y <= H - EDGE_INSET):
+            continue
+        # abgerundete Ecken
+        cx, cy = min(max(x, R_CORNER), W - R_CORNER), min(max(y, R_CORNER), H - R_CORNER)
+        if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 > R_CORNER - EDGE_INSET:
+            continue
+        if ka[0] - 1.0 <= x <= ka[2] + 1.0 and y <= ka[3] + 1.0:
+            continue
+        if any((x - px) ** 2 + (y - py) ** 2 < STITCH_SPACING ** 2 for px, py in placed):
+            continue
+        circle = pcbnew.SHAPE_CIRCLE(pt(x, y), r)
+        if any(shape.Collide(circle, c) for shape, c in obstacles):
+            continue
+        placed.append((x, y))
+
+    vias = []
+    for x, y in placed:
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pt(x, y))
+        v.SetWidth(mm(VIA_D))
+        v.SetDrill(mm(VIA_DRILL))
+        v.SetNet(gnd)
+        board.Add(v)
+        vias.append(v)
+    # nur Vias behalten, die oben und unten in gefuellter GND-Flaeche sitzen
+    fill(board)
+    zones = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND"]
+    removed = 0
+    for v in vias:
+        pos = v.GetPosition()
+        ok = all(any(z.IsOnLayer(layer) and z.HitTestFilledArea(layer, pos) for z in zones)
+                 for layer in (pcbnew.F_Cu, pcbnew.B_Cu))
+        if not ok:
+            board.Remove(v)
+            removed += 1
+    print(f"GND-Stitching: {len(vias) - removed} Vias ({removed} ohne Flaeche auf beiden Seiten verworfen)")
 
 
 def main():
@@ -343,6 +479,12 @@ def main():
         print(f"Platine geschrieben: {PCB}")
     elif step == "dsn":
         board = pcbnew.LoadBoard(PCB)
+        # GND-Flaechen nicht exportieren: sonst behandelt Freerouting GND als Ebene und laesst GND-Pads
+        # unverbunden, die spaeter von Signalbahnen eingeschlossen sind. So bekommt GND echte Bahnen,
+        # die Flaechen kommen beim SES-Import dazu. (Board wird hier nicht gespeichert.)
+        for z in list(board.Zones()):
+            if not z.GetIsRuleArea():
+                board.Remove(z)
         ok = pcbnew.ExportSpecctraDSN(board, DSN)
         print("DSN exportiert" if ok else "DSN-Export fehlgeschlagen", DSN)
     elif step == "ses":
@@ -352,12 +494,21 @@ def main():
         except TypeError:
             raise SystemExit("Diese KiCad-Version importiert SES nur in der Oberflaeche: "
                              "Leiterplatten-Editor -> Datei -> Importieren -> Specctra-Sitzung")
-        if not ok:
-            raise SystemExit("SES-Import fehlgeschlagen")
+        if not ok or not any(t.GetClass() != "PCB_VIA" for t in board.GetTracks()):
+            raise SystemExit("SES-Import fehlgeschlagen (keine Leiterbahnen importiert)")
+        add_stitching(board)
         fill_and_save(board, PCB)
-        print(f"Leiterbahnen importiert, Flaechen gefuellt: {PCB}")
+        print(f"Leiterbahnen importiert, GND-Stitching gesetzt, Flaechen gefuellt: {PCB}")
+    elif step == "stitch":   # nur Stitching-Vias neu setzen (z. B. nach Handrouting)
+        board = pcbnew.LoadBoard(PCB)
+        gnd = board.FindNet("GND").GetNetCode()
+        for t in list(board.GetTracks()):
+            if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd:
+                board.Remove(t)
+        add_stitching(board)
+        fill_and_save(board, PCB)
     else:
-        raise SystemExit("Schritt: place | dsn | ses")
+        raise SystemExit("Schritt: place | dsn | ses | stitch")
 
 
 if __name__ == "__main__":

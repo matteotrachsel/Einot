@@ -229,8 +229,8 @@ def write_devkit_fp(path):
              # Sperrflaeche nur fuer die Buchsenleisten: zwischen den Reihen liegen flache THT-Teile unter dem Modul
              '  (fp_rect (start -1.8 -1.8) (end 1.8 55.14) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
              '  (fp_rect (start 23.6 -1.8) (end 27.2 55.14) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
-             '  (fp_rect (start -1.4 -1.4) (end 1.4 54.74) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))',
-             '  (fp_rect (start 24.0 -1.4) (end 26.8 54.74) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))']
+             '  (fp_rect (start -1.4 -1.4) (end 1.4 54.74) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS"))',
+             '  (fp_rect (start 24.0 -1.4) (end 26.8 54.74) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS"))']
     for i, name in enumerate(DEVKIT_J1):
         shape = "rect" if i == 0 else "circle"
         lines.append(f'  (pad "{i + 1}" thru_hole {shape} (at 0 {i * pitch:.2f}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask") (pinfunction "{name}"))')
