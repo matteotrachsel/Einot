@@ -20,7 +20,8 @@ $KiCadDir = Join-Path (Split-Path -Parent $Tools) "kicad"
 
 if (-not $KiCadBin) {
     $cand = Get-ChildItem "C:\Program Files\KiCad" -Directory -ErrorAction SilentlyContinue |
-        Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName "bin" } |
+        Sort-Object { $v = $null; if ([version]::TryParse($_.Name, [ref]$v)) { $v } else { [version]"0.0" } } -Descending |
+        ForEach-Object { Join-Path $_.FullName "bin" } |
         Where-Object { Test-Path (Join-Path $_ "kicad-cli.exe") } | Select-Object -First 1
     if (-not $cand) { throw "KiCad nicht gefunden. Pfad mit -KiCadBin angeben." }
     $KiCadBin = $cand
