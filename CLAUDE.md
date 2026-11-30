@@ -57,6 +57,9 @@ GND zones use min width 0.3 mm: with 0.25 the fill left necks < 0.2 mm near R8/C
   0.2 mm of pads / near vias (after place, ses, stitch); stitching avoids reference texts; mounting holes are
   plated `MountingHole_3.2mm_M3_Pad` on GND (no NPTH). `tools/check_silk.py` checks this (`reports/silk.rpt`,
   run by `build_all.ps1`). `lib_footprint_mismatch` is ignored on purpose (clipped footprint silk).
+- JLC assembly files: `tools/gen_jlc_assembly.py` -> `fertigung/*-bom-jlc.csv` + `*-cpl-jlc.csv` (from the board,
+  Gerber coordinates, H* omitted, LCSC numbers in its `LCSC` dict, checked on LCSC/JLCPCB pages 2026-11-30; U1/U6 left
+  empty because each footprint holds two header strips). All parts are THT.
 - Freerouting 2.6 needs **Java 25**; the build uses a portable JRE in `hardware/tools/jre/`
   (git-ignored) if present, else `java` from PATH. `freerouting.jar` also lives in `hardware/tools/`.
 - Schematic uses global labels so net names match the board (no `/` prefix); unused pins get

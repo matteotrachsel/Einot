@@ -17,6 +17,7 @@ Seine Antenne ragt über den rechten Rand. Firmware: `bt_bridge/`.
 | `kicad/Musikbox.pretty/ESP32-DevKitC-V4_Socket.kicad_mod` | Footprint Bluetooth-Modul: zwei Buchsenleisten 1x19, 25,4 mm (am Board nachmessen) |
 | `kicad/fp-lib-table` | bindet `Musikbox.pretty` ins Projekt ein |
 | `stueckliste.csv` | alle Bauteile der Trägerplatine mit Footprint |
+| `kicad/fertigung/musikbox-traeger-bom-jlc.csv`, `-cpl-jlc.csv` | BOM und Bestückungsliste im JLCPCB-Format für die Bestückungs-DFM bzw. Bestellung mit Bestückung (`tools/gen_jlc_assembly.py`). LCSC-Nummern eingetragen (in `gen_jlc_assembly.py` gepflegt), ausser U1/U6: zwei Buchsenleisten in einem Footprint, die von Hand einlöten |
 | `stueckliste-box.md`, `.csv` | komplette Einkaufsliste der ganzen Box mit Preisschätzung (`tools/gen_bom.py`) |
 | `gehaeuse/` | Holzgehäuse: 3D-Ansicht, OpenSCAD, Zuschnitt, Bohrschablonen (`gehaeuse/gen_gehaeuse.py`) |
 | `verdrahtung.csv` | jeder Stecker: Pin → Netz → Gegenstelle am Kabel |

@@ -73,6 +73,8 @@ New-Item -ItemType Directory -Force $Gerb | Out-Null
 # PTH und NPTH in getrennten Dateien (JLCPCB); Bohrplan nur als Bericht, nicht im Upload-ZIP
 & $Cli pcb export drill --format excellon --excellon-units mm --excellon-separate-th --generate-map --map-format pdf -o "$Gerb\" $pcb
 Get-ChildItem $Gerb -Filter "*-drl_map.pdf" | Move-Item -Destination $Reports -Force
+# Bestueckung bei JLCPCB (SMT/THT-DFM): BOM und CPL im JLC-Format, neben dem ZIP (nicht darin)
+& $Py (Join-Path $Tools "gen_jlc_assembly.py") $pcb; if ($LASTEXITCODE) { throw "gen_jlc_assembly fehlgeschlagen" }
 $zip = Join-Path $Fab "musikbox-traeger-gerber.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path (Get-ChildItem $Gerb -File | Where-Object { $_.Name -notlike "*-drl_map.pdf" }).FullName -DestinationPath $zip
