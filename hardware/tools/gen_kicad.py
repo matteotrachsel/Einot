@@ -70,7 +70,7 @@ SYMBOLS = {
     "Conn_DREHGEBER": ([("1", "A"), ("2", "C"), ("3", "B")], []),
     "Jumper_2": ([("1", "1"), ("2", "2")], []),
     "TestPoint": ([("1", "TP")], []),
-    "MountingHole": ([], []),
+    "MountingHole": ([("1", "1")], []),
 }
 TWO_PIN = {"R", "C", "CP"}
 
@@ -348,14 +348,17 @@ def write_project(path):
             "3dviewports": [],
             "design_settings": {
                 "defaults": {"board_outline_line_width": 0.1, "copper_line_width": 0.2, "copper_text_size_h": 1.5,
-                             "copper_text_size_v": 1.5, "copper_text_thickness": 0.3, "silk_line_width": 0.15,
-                             "silk_text_size_h": 1.0, "silk_text_size_v": 1.0, "silk_text_thickness": 0.15},
+                             "copper_text_size_v": 1.5, "copper_text_thickness": 0.3, "silk_line_width": 0.2,
+                             "silk_text_size_h": 1.0, "silk_text_size_v": 1.0, "silk_text_thickness": 0.2},
                 "rules": {"min_clearance": 0.2, "min_connection": 0.2, "min_copper_edge_clearance": 0.3,
                           "min_hole_clearance": 0.25, "min_hole_to_hole": 0.5, "min_microvia_diameter": 0.2,
                           "min_microvia_drill": 0.1, "min_resolved_spokes": 1, "min_silk_clearance": 0.0,
-                          "min_text_height": 0.8, "min_text_thickness": 0.15, "min_through_hole_diameter": 0.3,
+                          "min_text_height": 0.8, "min_text_thickness": 0.2, "min_through_hole_diameter": 0.3,
                           "min_track_width": 0.2, "min_via_annular_width": 0.13, "min_via_diameter": 0.6,
                           "solder_mask_to_copper_clearance": 0.0, "use_height_for_length_calcs": True},
+                # build_pcb.py kuerzt den Bestueckungsdruck der Footprints an Pads/Vias (JLCPCB-DFM) und
+                # verbreitert ihn auf 0,2 mm: Abweichung von der Bibliothek ist gewollt
+                "rule_severities": {"lib_footprint_mismatch": "ignore"},
                 "track_widths": [0.0, 0.3, 0.5, 0.8, 1.2, 1.5],
                 "via_dimensions": [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.8, "drill": 0.4}],
             },

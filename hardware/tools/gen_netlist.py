@@ -77,10 +77,10 @@ PARTS = [
     ("TP2", "+3V3", hdr(1), "Messpunkt 3,3 V", ""),
     ("TP3", "+5V", hdr(1), "Messpunkt 5 V (geschaltet)", ""),
     ("TP4", "GND", hdr(1), "Messpunkt Masse", ""),
-    ("H1", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
-    ("H2", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
-    ("H3", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
-    ("H4", "M3", "MountingHole:MountingHole_3.2mm_M3", "Befestigung", ""),
+    ("H1", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad", "Befestigung, durchkontaktiert auf GND", ""),
+    ("H2", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad", "Befestigung, durchkontaktiert auf GND", ""),
+    ("H3", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad", "Befestigung, durchkontaktiert auf GND", ""),
+    ("H4", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad", "Befestigung, durchkontaktiert auf GND", ""),
 ]
 
 # ESP32-DevKitC V4 (Espressif), Draufsicht, Antenne oben. GND-Pins durchnummeriert, damit die Namen eindeutig sind.
@@ -103,7 +103,8 @@ NETS = {
             ("J5", "3"), ("J6", "4"), ("J7", "2"), bt("GND"), bt("GND2"), bt("GND3"), ("C13", "2"),
             ("JP2", "2"), ("R2", "2"), ("R3", "2"), ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"),
             ("C5", "2"), ("C6", "2"), ("C7", "2"), ("C8", "2"), ("C9", "2"), ("C10", "2"), ("C11", "2"),
-            ("C12", "2"), ("TP4", "1")],
+            ("C12", "2"), ("TP4", "1"),
+            ("H1", "1"), ("H2", "1"), ("H3", "1"), ("H4", "1")],   # Befestigung durchkontaktiert (JLCPCB-DFM: kein NPTH ohne Pad)
     "VBAT_IN": [("J1", "1"), ("J2", "1")],
     "VSYS": [("J2", "2"), ("U2", "1"), ("U2", "2"), ("U3", "2"), ("U4", "7"), ("R1", "1"), ("C1", "1"),
              ("C2", "1"), ("TP1", "1")],
@@ -154,7 +155,7 @@ for ref, val, fp, *_ in PARTS:
     name = fp.split(":")[1]
     if ref == "U1": n = 44
     elif ref == "U6": n = 38
-    elif name.startswith("MountingHole"): n = 0
+    elif name.startswith("MountingHole"): n = 1
     elif "DIP-14" in name: n = 14
     elif "2x05" in name: n = 10
     elif name.startswith(("R_", "C_", "CP_")): n = 2
@@ -226,19 +227,19 @@ def write_devkit_fp(path):
              '  (layer "F.Cu")',
              '  (descr "ESP32-S3-DevKitC-1 auf zwei Buchsenleisten 1x22, Reihenabstand 25,4 mm. Pad 1-22 = J1, Pad 23-44 = J3. Antenne zeigt nach oben (Pin 1).")',
              '  (tags "ESP32-S3 DevKitC")', '  (attr through_hole)',
-             '  (fp_text reference "REF**" (at 12.7 52.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text reference "REF**" (at 12.7 52.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.2))))',
              '  (fp_text value "ESP32-S3-DevKitC-1" (at 12.7 60.5) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
              '  (fp_text user "ANTENNE" (at 12.7 -4.5) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
-             '  (fp_text user "USB" (at 12.7 56.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
-             '  (fp_text user "J1" (at -3 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
-             '  (fp_text user "J3" (at 28.4 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+             '  (fp_text user "USB" (at 12.7 56.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.2))))',
+             '  (fp_text user "J1" (at -3 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.2))))',
+             '  (fp_text user "J3" (at 28.4 26.67 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.2))))',
              # Umriss Board ca. 62,7 x 28 mm (Fab), Bestueckungsrahmen der Leisten (Silk)
              '  (fp_rect (start -1.3 -6.5) (end 26.7 56.24) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))',
              # Sperrflaeche nur fuer die Buchsenleisten: zwischen den Reihen liegen flache THT-Teile unter dem Modul
              '  (fp_rect (start -1.8 -1.8) (end 1.8 55.14) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
              '  (fp_rect (start 23.6 -1.8) (end 27.2 55.14) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
-             '  (fp_rect (start -1.4 -1.4) (end 1.4 54.74) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS"))',
-             '  (fp_rect (start 24.0 -1.4) (end 26.8 54.74) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS"))']
+             '  (fp_rect (start -1.4 -1.4) (end 1.4 54.74) (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS"))',
+             '  (fp_rect (start 24.0 -1.4) (end 26.8 54.74) (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS"))']
     for i, name in enumerate(DEVKIT_J1):
         shape = "rect" if i == 0 else "circle"
         lines.append(f'  (pad "{i + 1}" thru_hole {shape} (at 0 {i * pitch:.2f}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask") (pinfunction "{name}"))')
@@ -254,7 +255,7 @@ def write_devkit32_fp(path):
     """ESP32-DevKitC V4 auf 2 x 1x19 Buchsenleisten. Masse vor dem Bestellen am echten Board pruefen."""
     pitch, row, n = 2.54, 25.4, len(DEVKIT32_L)
     end = (n - 1) * pitch
-    font = '(effects (font (size 1 1) (thickness 0.15)))'
+    font = '(effects (font (size 1 1) (thickness 0.2)))'
     lines = ['(footprint "ESP32-DevKitC-V4_Socket"', '  (version 20221018) (generator "gen_netlist.py")',
              '  (layer "F.Cu")',
              f'  (descr "ESP32-DevKitC V4 (WROOM-32E) auf zwei Buchsenleisten 1x{n}, Reihenabstand 25,4 mm. '
@@ -268,8 +269,8 @@ def write_devkit32_fp(path):
              f'  (fp_rect (start -1.3 -7.0) (end 26.7 {end + 3.3:.2f}) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))',
              f'  (fp_rect (start -1.8 -1.8) (end 1.8 {end + 1.8:.2f}) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
              f'  (fp_rect (start 23.6 -1.8) (end 27.2 {end + 1.8:.2f}) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))',
-             f'  (fp_rect (start -1.4 -1.4) (end 1.4 {end + 1.4:.2f}) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS"))',
-             f'  (fp_rect (start 24.0 -1.4) (end 26.8 {end + 1.4:.2f}) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS"))']
+             f'  (fp_rect (start -1.4 -1.4) (end 1.4 {end + 1.4:.2f}) (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS"))',
+             f'  (fp_rect (start 24.0 -1.4) (end 26.8 {end + 1.4:.2f}) (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS"))']
     for col, names, x in ((0, DEVKIT32_L, 0.0), (1, DEVKIT32_R, row)):
         for i, name in enumerate(names):
             shape = "rect" if i == 0 and col == 0 else "circle"

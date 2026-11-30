@@ -29,7 +29,9 @@ DSN = os.path.join(KICAD_DIR, "musikbox-traeger.dsn")
 SES = os.path.join(KICAD_DIR, "musikbox-traeger.ses")
 OX, OY = 50.0, 50.0          # Lage der Platinenecke auf dem Blatt
 W, H, R_CORNER = 99.5, 99.5, 2.0     # unter 100 x 100 mm (JLCPCB-Aktionspreis)
-SILK_W = 0.15                 # JLCPCB: Bestueckungsdruck mindestens 6 mil
+SILK_W = 0.2                  # JLCPCB-DFM warnt unter 0,2 mm Strichstaerke
+SILK_PAD_CLEAR = 0.2          # Bestueckungsdruck -> Pad-Kupfer (JLCPCB-DFM)
+SILK_VIA_CLEAR = 0.15         # Bestueckungsdruck -> Via-Kupfer, also >= 0,35 mm zur Bohrung
 
 # Ref: (x, y, Drehung in Grad gegen den Uhrzeigersinn)
 PLACE = {
@@ -259,7 +261,7 @@ def place_reference(fp, ref, x, y, rot):
     Stecker, Jumper, Module und Bohrungen sind in LABELS/MODULE_OUTLINES beschriftet."""
     t = fp.Reference()
     t.SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
-    t.SetTextThickness(mm(0.15))
+    t.SetTextThickness(mm(SILK_W))
     if ref.startswith(("J", "H", "U2", "U3", "U4")):
         t.SetVisible(False)
         return
@@ -277,7 +279,7 @@ def place_reference(fp, ref, x, y, rot):
 
 
 def widen_silk(fp):
-    """Bibliotheks-Footprints zeichnen den Bestueckungsdruck mit 0,12 mm; JLCPCB braucht >= 0,15 mm."""
+    """Bibliotheks-Footprints zeichnen den Bestueckungsdruck mit 0,12 mm; JLCPCB-DFM will >= 0,2 mm."""
     silk = (pcbnew.F_SilkS, pcbnew.B_SilkS)
     w = mm(SILK_W)
     for item in fp.GraphicalItems():
@@ -430,12 +432,12 @@ def add_stitching(board):
     for fp in board.GetFootprints():
         if fp.GetReference().startswith(("J", "U5")):
             obstacles.append((fp.GetCourtyard(pcbnew.F_CrtYd), mm(0.2)))
-        for item in fp.GraphicalItems():
+        for item in list(fp.GraphicalItems()) + [f for f in fp.GetFields() if f.IsVisible()]:
             if item.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
-                obstacles.append((item.GetEffectiveShape(item.GetLayer()), mm(0.2)))
+                obstacles.append((item.GetEffectiveShape(item.GetLayer()), mm(0.4)))
     for d in board.GetDrawings():
         if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
-            obstacles.append((d.GetEffectiveShape(d.GetLayer()), mm(0.2)))
+            obstacles.append((d.GetEffectiveShape(d.GetLayer()), mm(0.4)))
 
     placed = []
     for x, y in stitch_candidates(board):
@@ -477,11 +479,113 @@ def add_stitching(board):
     print(f"GND-Stitching: {len(vias) - removed} Vias ({removed} ohne Flaeche auf beiden Seiten verworfen)")
 
 
+def clip_silk(board):
+    """Bestueckungsdruck-Linien dort wegschneiden, wo sie Pads oder Vias zu nahe kommen.
+
+    JLCPCB-DFM: Druck ueber einer Bohrung ist ein Fehler, Druck < 0,2 mm am Pad eine Warnung. Die
+    Bibliotheks-Footprints halten nur ~0,12 mm Abstand, und Freerouting setzt Vias auch unter Rahmen.
+    Linien und Rechtecke werden abgetastet und in freie Stuecke zerlegt; Texte bleiben (siehe check_silk.py).
+    """
+    import math
+    silk_to_cu = {pcbnew.F_SilkS: pcbnew.F_Cu, pcbnew.B_SilkS: pcbnew.B_Cu}
+    obstacles = {pcbnew.F_Cu: [], pcbnew.B_Cu: []}     # (Form, Abstand, BBox)
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            for layer in obstacles:
+                obstacles[layer].append((t.GetEffectiveShape(layer), mm(SILK_VIA_CLEAR), t.GetBoundingBox()))
+    for pad in board.GetPads():
+        for layer in obstacles:
+            if pad.IsOnLayer(layer):
+                obstacles[layer].append((pad.GetEffectiveShape(layer), mm(SILK_PAD_CLEAR), pad.GetBoundingBox()))
+            elif pad.HasHole():
+                obstacles[layer].append((pad.GetEffectiveHoleShape(), mm(0.3), pad.GetBoundingBox()))
+
+    step = 0.05
+    min_len = 0.3
+
+    def free_runs(a, b, half_w, obs):
+        ax, ay = pcbnew.ToMM(a.x), pcbnew.ToMM(a.y)
+        bx, by = pcbnew.ToMM(b.x), pcbnew.ToMM(b.y)
+        length = math.hypot(bx - ax, by - ay)
+        n = max(2, int(math.ceil(length / step)) + 1)
+        reach = mm(half_w + SILK_PAD_CLEAR + 0.5)
+        box = pcbnew.BOX2I(pcbnew.VECTOR2I(min(a.x, b.x) - reach, min(a.y, b.y) - reach),
+                           pcbnew.VECTOR2I(abs(b.x - a.x) + 2 * reach, abs(b.y - a.y) + 2 * reach))
+        near = [(s, c) for s, c, bb in obs if box.Intersects(bb)]
+        if not near:
+            return None
+        pts = [(ax + (bx - ax) * i / (n - 1), ay + (by - ay) * i / (n - 1)) for i in range(n)]
+        ok = []
+        for x, y in pts:
+            circle = pcbnew.SHAPE_CIRCLE(pcbnew.VECTOR2I(mm(x), mm(y)), mm(half_w))
+            ok.append(not any(s.Collide(circle, c) for s, c in near))
+        if all(ok):
+            return None
+        runs, i = [], 0
+        while i < n:
+            if ok[i]:
+                j = i
+                while j + 1 < n and ok[j + 1]:
+                    j += 1
+                (x0, y0), (x1, y1) = pts[i], pts[j]
+                if math.hypot(x1 - x0, y1 - y0) >= min_len:
+                    runs.append(((x0, y0), (x1, y1)))
+                i = j + 1
+            else:
+                i += 1
+        return runs
+
+    def edges(item):
+        if item.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+            return [(item.GetStart(), item.GetEnd())]
+        filled = getattr(item, "IsSolidFill", None) or getattr(item, "IsFilled", lambda: False)   # KiCad 10 / aelter
+        if item.GetShape() == pcbnew.SHAPE_T_RECT and not filled():
+            s, e = item.GetStart(), item.GetEnd()
+            c = [s, pcbnew.VECTOR2I(e.x, s.y), e, pcbnew.VECTOR2I(s.x, e.y)]
+            return [(c[i], c[(i + 1) % 4]) for i in range(4)]
+        return None
+
+    clipped = 0
+    owners = [(board, list(board.GetDrawings()))] + [(fp, list(fp.GraphicalItems())) for fp in board.GetFootprints()]
+    for owner, items in owners:
+        for item in items:
+            if not isinstance(item, pcbnew.PCB_SHAPE) or item.GetLayer() not in silk_to_cu:
+                continue
+            segs = edges(item)
+            if not segs:
+                continue
+            obs = obstacles[silk_to_cu[item.GetLayer()]]
+            half_w = pcbnew.ToMM(item.GetWidth()) / 2
+            result, changed = [], False
+            for a, b in segs:
+                runs = free_runs(a, b, half_w, obs)
+                if runs is None:
+                    result.append(((pcbnew.ToMM(a.x), pcbnew.ToMM(a.y)), (pcbnew.ToMM(b.x), pcbnew.ToMM(b.y))))
+                else:
+                    result.extend(runs)
+                    changed = True
+            if not changed:
+                continue
+            layer, width = item.GetLayer(), item.GetWidth()
+            owner.Remove(item)
+            for (x0, y0), (x1, y1) in result:
+                s = pcbnew.PCB_SHAPE(owner)
+                s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+                s.SetStart(pcbnew.VECTOR2I(mm(x0), mm(y0)))
+                s.SetEnd(pcbnew.VECTOR2I(mm(x1), mm(y1)))
+                s.SetLayer(layer)
+                s.SetWidth(width)
+                owner.Add(s)
+            clipped += 1
+    print(f"Bestueckungsdruck: {clipped} Linien an Pads/Vias gekuerzt")
+
+
 def main():
     step = sys.argv[1] if len(sys.argv) > 1 else "place"
     if step == "place":
         board = pcbnew.NewBoard(PCB)
         place(board)
+        clip_silk(board)
         fill_and_save(board, PCB)
         print(f"Platine geschrieben: {PCB}")
     elif step == "dsn":
@@ -504,6 +608,7 @@ def main():
         if not ok or not any(t.GetClass() != "PCB_VIA" for t in board.GetTracks()):
             raise SystemExit("SES-Import fehlgeschlagen (keine Leiterbahnen importiert)")
         add_stitching(board)
+        clip_silk(board)
         fill_and_save(board, PCB)
         print(f"Leiterbahnen importiert, GND-Stitching gesetzt, Flaechen gefuellt: {PCB}")
     elif step == "stitch":   # nur Stitching-Vias neu setzen (z. B. nach Handrouting)
@@ -513,6 +618,7 @@ def main():
             if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd:
                 board.Remove(t)
         add_stitching(board)
+        clip_silk(board)
         fill_and_save(board, PCB)
     else:
         raise SystemExit("Schritt: place | dsn | ses | stitch")

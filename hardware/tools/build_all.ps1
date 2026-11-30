@@ -8,7 +8,7 @@
 #   1. Netzliste, Schaltplan, Symbole, Projektdatei erzeugen (gen_netlist.py, gen_kicad.py)
 #   2. Platine platzieren (build_pcb.py place)
 #   3. Mit -Route: Freerouting (Java 21+) zieht die Leiterbahnen, Import, Flaechen fuellen
-#   4. ERC und DRC als Berichte in hardware\kicad\reports\
+#   4. ERC, DRC und Bestueckungsdruck-Pruefung (check_silk.py) als Berichte in hardware\kicad\reports\
 #   5. Gerber und Bohrdaten als ZIP in hardware\kicad\fertigung\
 param(
     [switch]$Route,
@@ -59,6 +59,9 @@ $sch = Join-Path $KiCadDir "musikbox-traeger.kicad_sch"
 $pcb = Join-Path $KiCadDir "musikbox-traeger.kicad_pcb"
 & $Cli sch erc -o (Join-Path $Reports "erc.rpt") $sch
 & $Cli pcb drc --schematic-parity --refill-zones --save-board -o (Join-Path $Reports "drc.rpt") $pcb
+# Bestueckungsdruck wie der JLCPCB-DFM-Check (Strichstaerke, Abstand zu Bohrungen und Pads)
+& $Py (Join-Path $Tools "check_silk.py") $pcb | Tee-Object -FilePath (Join-Path $Reports "silk.rpt")
+if ($LASTEXITCODE) { Write-Warning "Bestueckungsdruck: Befunde in reports\silk.rpt" }
 & $Cli sch export pdf -o (Join-Path $Reports "schaltplan.pdf") $sch
 & $Cli pcb export pdf --layers "F.Cu,B.Cu,F.SilkS,Edge.Cuts" -o (Join-Path $Reports "platine.pdf") $pcb
 

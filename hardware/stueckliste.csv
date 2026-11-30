@@ -43,7 +43,7 @@ TP1;VSYS;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt Ak
 TP2;+3V3;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt 3,3 V;
 TP3;+5V;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt 5 V (geschaltet);
 TP4;GND;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt Masse;
-H1;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
-H2;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
-H3;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
-H4;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
+H1;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;
+H2;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;
+H3;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;
+H4;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;

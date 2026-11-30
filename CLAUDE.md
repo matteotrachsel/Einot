@@ -53,6 +53,10 @@ Single source of truth: `hardware/tools/gen_netlist.py` (PARTS, NETS). Everythin
 Status (2026-11-29): tested with KiCad 10.0.8. `build_all.ps1 -Route` runs end to end: ERC 0,
 DRC 0 violations / 0 unconnected / 0 schematic-parity issues, Gerbers + drill in `fertigung/`.
 GND zones use min width 0.3 mm: with 0.25 the fill left necks < 0.2 mm near R8/C8 (connection_width).
+- JLCDFM (2026-11-30): silkscreen 0.2 mm everywhere; `build_pcb.py` `clip_silk` cuts silk lines within
+  0.2 mm of pads / near vias (after place, ses, stitch); stitching avoids reference texts; mounting holes are
+  plated `MountingHole_3.2mm_M3_Pad` on GND (no NPTH). `tools/check_silk.py` checks this (`reports/silk.rpt`,
+  run by `build_all.ps1`). `lib_footprint_mismatch` is ignored on purpose (clipped footprint silk).
 - Freerouting 2.6 needs **Java 25**; the build uses a portable JRE in `hardware/tools/jre/`
   (git-ignored) if present, else `java` from PATH. `freerouting.jar` also lives in `hardware/tools/`.
 - Schematic uses global labels so net names match the board (no `/` prefix); unused pins get

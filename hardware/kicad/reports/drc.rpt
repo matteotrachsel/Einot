@@ -1,5 +1,5 @@
 ** Drc report for musikbox-traeger.kicad_pcb **
-** Created on 2026-11-29T16:21:49 **
+** Created on 2026-11-30T14:11:56 **
 ** Report includes: Errors, Warnings **
 
 ** Found 0 DRC violations **
@@ -14,5 +14,6 @@
     - Tuning profile track geometries
     - Footprint doesn't match symbol's footprint filters
     - Footprint component type doesn't match footprint pads
+    - Footprint doesn't match copy in library
 
 ** End of Report **
