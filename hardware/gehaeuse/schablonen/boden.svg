@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176mm" height="198mm" viewBox="0 0 176 198" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12.0" y="7" font-size="4.2" font-weight="bold">Musikbox – Boden 152 x 152 mm, Ansicht von AUSSEN</text>
+<text x="12.0" y="12" font-size="2.8">In Originalgroesse drucken (100 %, nicht anpassen). Kontrollmass: Balken unten = 50 mm.</text>
+<rect x="12.0" y="26.0" width="152" height="152" fill="none" stroke="#000" stroke-width="0.35"/>
+<circle cx="18" cy="32" r="2" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M16 32H20M18 30V34" stroke="#000" stroke-width="0.15"/>
+<text x="21.5" y="33" font-size="2.6">Schraube 3,5x25 versenkt <tspan fill="#555">(x 6 / y 146)</tspan></text>
+<circle cx="18" cy="172" r="2" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M16 172H20M18 170V174" stroke="#000" stroke-width="0.15"/>
+<circle cx="158" cy="32" r="2" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M156 32H160M158 30V34" stroke="#000" stroke-width="0.15"/>
+<circle cx="158" cy="172" r="2" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M156 172H160M158 170V174" stroke="#000" stroke-width="0.15"/>
+<circle cx="22" cy="161.5" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M20 161.5H24M22 159.5V163.5" stroke="#000" stroke-width="0.15"/>
+<text x="25.2" y="162.5" font-size="2.6">M3 Senkkopf fuer Platinenbolzen <tspan fill="#555">(x 10 / y 16.5)</tspan></text>
+<circle cx="114" cy="161.5" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M112 161.5H116M114 159.5V163.5" stroke="#000" stroke-width="0.15"/>
+<circle cx="22" cy="70" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M20 70H24M22 68V72" stroke="#000" stroke-width="0.15"/>
+<circle cx="114" cy="70" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M112 70H116M114 68V72" stroke="#000" stroke-width="0.15"/>
+<path d="M12.0 193h50" stroke="#000" stroke-width="0.5"/><text x="64.0" y="194" font-size="2.8">50 mm</text>
+<text x="87" y="194" font-size="2.6" fill="#c0392b">gestrichelt rot = Tasche/Absenkung, nicht durchbohren</text>
+</svg>

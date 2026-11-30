@@ -68,12 +68,28 @@ static const char PANEL_HTML[] = R"HTML(<!DOCTYPE html>
       <h2>Hardware</h2>
       <div class="row">
         <button class="plain" id="sound" onclick="toggleSound()">Ton im Browser einschalten</button>
+        <button class="plain" onclick="act('testtone')" title="Prueft, ob der Ton am PC ankommt">Testton</button>
         <span class="meter"><span id="meter"></span></span><span id="level" style="color:var(--muted);font-size:12px"></span>
       </div>
-      <div class="row">
-        <label><input type="checkbox" id="hp" onchange="act('headphone','on='+(this.checked?1:0))"> Kopfhoerer eingesteckt</label>
-        <span id="amp" class="pill"></span><span id="audio" class="pill"></span>
+      <div class="row" id="nomp3" style="display:none;color:#a0522d;font-size:13px">
+        Keine MP3s auf der virtuellen SD-Karte, deshalb spielt die Box nichts. Dateien nach
+        <code>build-sim/sim_data/sd/audio/&lt;Ordner&gt;/</code> legen und die Figur in der Weboberflaeche diesem Ordner zuordnen.
       </div>
+      <div class="row"><span id="amp" class="pill"></span><span id="audio" class="pill"></span></div>
+    </section>
+    <section>
+      <h2>Bluetooth-Kopfhoerer</h2>
+      <div class="row" style="color:var(--muted);font-size:13px">Modul: <span id="btstate"></span></div>
+      <div id="headsets"></div>
+      <div class="row">Taste am Kopfhoerer:
+        <button class="plain" onclick="act('hskey','key=playpause')">&#9199;</button>
+        <button class="plain" onclick="act('hskey','key=prev')">&#9198;</button>
+        <button class="plain" onclick="act('hskey','key=next')">&#9197;</button>
+        <button class="plain" onclick="act('hskey','key=volup')">Vol +</button>
+        <button class="plain" onclick="act('hskey','key=voldown')">Vol &minus;</button>
+      </div>
+      <div class="hint" style="color:var(--muted);font-size:13px">Koppeln in der Weboberflaeche der Box unter
+        "Bluetooth-Kopfhoerer". Der Ton kommt in der Simulation weiter aus dem PC.</div>
       <div class="row">
         <label for="bat">Akku <span id="batv"></span> mV</label>
         <input type="range" id="bat" min="2700" max="3500" step="10" onchange="act('battery','mv='+this.value)">
@@ -123,11 +139,17 @@ async function refresh() {
   document.getElementById('figs').innerHTML = s.figures.map(f =>
     '<button class="fig' + (f.uid === s.tag ? ' on' : '') + '" onclick="toggleFig(\'' + f.uid + '\')">' + esc(f.label) + '<small>' + f.uid + '</small></button>').join('');
   document.getElementById('status').textContent = s.sleeping ? 'Box schlaeft (Play-Taste oder Figur weckt sie)' : '';
-  document.getElementById('hp').checked = s.headphone;
+  document.getElementById('btstate').textContent = s.bt_state;
+  document.getElementById('headsets').innerHTML = s.headsets.map(h =>
+    '<div class="row"><label><input type="checkbox" ' + (h.on ? 'checked' : '') + ' onchange="act(\'headset\',\'mac=' + h.mac +
+    '&on=\'+(this.checked?1:0))"> ' + esc(h.name) + ' eingeschaltet</label><small style="color:var(--muted)">' + h.mac + '</small>' +
+    (h.connected ? '<span class="pill" style="color:var(--accent);border-color:var(--accent)">verbunden</span>' : '') + '</div>').join('');
   if (document.activeElement !== document.getElementById('bat')) document.getElementById('bat').value = s.battery_mv;
   document.getElementById('batv').textContent = s.battery_mv;
+  document.getElementById('nomp3').style.display = s.mp3_count === 0 ? '' : 'none';
   document.getElementById('amp').textContent = 'Verstaerker ' + (s.amp ? 'an' : 'aus');
-  document.getElementById('audio').textContent = 'Audio: ' + (s.browser_audio ? 'Browser' : s.audio);
+  document.getElementById('audio').textContent = 'Audio: ' + (s.browser_audio ? 'Browser' : s.audio) +
+    (s.headsets.some(h => h.connected) ? ' (spielt fuer die Kopfhoerer)' : '');
   const pct = Math.min(100, Math.round(Math.sqrt(s.audio_peak / 32767) * 100));
   document.getElementById('meter').style.width = (s.audio_active ? pct : 0) + '%';
   document.getElementById('level').textContent = s.audio_active ? (s.audio_peak > 0 ? 'Ton wird erzeugt' : 'still') : 'keine Wiedergabe';

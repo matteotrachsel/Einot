@@ -268,6 +268,13 @@ void handle(const Event& ev) {
             break;
         case EvType::HeadphoneChanged:
             audio_out::set_headphone(ev.value != 0);
+            if (ev.value) {
+                leds::flash(leds::Flash::Ok);
+            } else if (s_active != Active::None && !s_paused) {
+                // Kopfhoerer weg (Akku leer, ausser Reichweite): nicht ploetzlich laut ueber den Lautsprecher
+                ESP_LOGI(TAG, "Kopfhoerer getrennt: Pause");
+                pause_current();
+            }
             leds::show_level(audio_out::volume(), audio_out::VOLUME_STEPS);
             break;
         case EvType::PlayerFinished:

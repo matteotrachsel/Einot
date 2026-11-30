@@ -1,19 +1,26 @@
 # Musikbox – Hardware (Trägerplatine für Module)
 
-Fertige Module (ESP32-S3-DevKitC-1, Pololu-Wandler, MAX98357A) stecken auf einer eigenen,
-zweilagigen Trägerplatine. PN5180, microSD, LED-Ring, Tasten, Drehgeber und Kopfhörer
-hängen an beschrifteten Steckern. Alle Bauteile sind Durchsteckbauteile.
+Fertige Module (ESP32-S3-DevKitC-1, ESP32-DevKitC V4 für Bluetooth, Pololu-Wandler, MAX98357A)
+stecken auf einer eigenen, zweilagigen Trägerplatine (99,5 x 99,5 mm). PN5180, microSD, LED-Ring,
+Tasten und Drehgeber hängen an beschrifteten Steckern. Alle Bauteile sind Durchsteckbauteile.
+
+Kopfhörer laufen über Bluetooth: Der ESP32-DevKitC (U6) hört am I2S-Bus mit und sendet per A2DP.
+Er hängt an +5V_SW (im Tiefschlaf aus), UART an S3 GPIO47/GPIO2, Reset (EN) an GPIO48.
+Seine Antenne ragt über den rechten Rand. Firmware: `bt_bridge/`.
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| `kicad/musikbox-traeger.net` | KiCad-Netzliste (52 Bauteile, 36 Netze) |
+| `kicad/musikbox-traeger.net` | KiCad-Netzliste (48 Bauteile, 34 Netze) |
 | `kicad/Musikbox.pretty/ESP32-S3-DevKitC-1_Socket.kicad_mod` | Footprint: zwei Buchsenleisten 1x22, 25,4 mm Reihenabstand |
+| `kicad/Musikbox.pretty/ESP32-DevKitC-V4_Socket.kicad_mod` | Footprint Bluetooth-Modul: zwei Buchsenleisten 1x19, 25,4 mm (am Board nachmessen) |
 | `kicad/fp-lib-table` | bindet `Musikbox.pretty` ins Projekt ein |
 | `stueckliste.csv` | alle Bauteile der Trägerplatine mit Footprint |
+| `stueckliste-box.md`, `.csv` | komplette Einkaufsliste der ganzen Box mit Preisschätzung (`tools/gen_bom.py`) |
+| `gehaeuse/` | Holzgehäuse: 3D-Ansicht, OpenSCAD, Zuschnitt, Bohrschablonen (`gehaeuse/gen_gehaeuse.py`) |
 | `verdrahtung.csv` | jeder Stecker: Pin → Netz → Gegenstelle am Kabel |
-| `pinbelegung-devkit.csv` | alle 44 DevKit-Pins mit Netz |
+| `pinbelegung-devkit.csv` | alle Pins beider DevKits mit Netz |
 | `tools/gen_netlist.py` | einzige Quelle: Bauteile und Netze, erzeugt alles oben |
 
 Die Netzliste ist die Quelle der Wahrheit; einen Schaltplan gibt es nicht. Änderungen in
@@ -99,4 +106,4 @@ KiCad selbst getestet; meldet KiCad einen fehlenden Footprint, den Namen in
 ## Firmware-Bezug
 
 `main/Kconfig.projbuild` passt zu dieser Platine: `MB_PWR_5V_ENABLE` = 42,
-`MB_SD_CMD` = 41, `MB_HEADPHONE_DETECT_ACTIVE_HIGH` = an.
+`MB_SD_CMD` = 41, `MB_BT_EN` = 48, `MB_BT_UART_TX` = 47, `MB_BT_UART_RX` = 2.

@@ -10,27 +10,36 @@ German (Swiss spelling: "ss", never "ß"); the user writes German or English.
 |---|---|
 | `main/` | ESP32-S3 firmware (ESP-IDF >= 5.3, C++20). Pin defaults in `main/Kconfig.projbuild` |
 | `components/spotify_receiver/` | Spotify Connect behind an interface; cspot adapter + stub |
+| `bt_bridge/` | firmware for the classic ESP32 co-processor (A2DP source for Bluetooth headphones), target esp32 |
 | `sim/` | PC simulation of the unmodified firmware (shims for ESP-IDF, browser panel on :8081) |
 | `test/host/test_util.cpp` | host tests for `main/util.cpp` (61 tests) |
 | `hardware/` | carrier PCB for modules: KiCad project, generators, BOM, wiring |
+| `hardware/gehaeuse/` | wooden enclosure 170x170x140, 9 mm birch plywood: `gen_gehaeuse.py` -> 3D viewer HTML, OpenSCAD, cut list, 1:1 drill templates |
 | `docs/` | tag file example |
 
 Build/test commands:
 - Firmware: `idf.py set-target esp32s3 && idf.py build` (cspot as submodule, see `third_party/README.md`)
-- Host tests: `g++ -std=c++20 -Imain test/host/test_util.cpp main/util.cpp -o /tmp/tu && /tmp/tu`
+- Host tests: `g++ -std=c++20 -Imain test/host/test_util.cpp main/util.cpp -o /tmp/tu && /tmp/tu` (91 checks)
+- BT co-processor: `cd bt_bridge && idf.py set-target esp32 && idf.py build flash` (not yet built/tested on hardware)
+- Enclosure / full BOM: `python hardware/gehaeuse/gen_gehaeuse.py`, `python hardware/tools/gen_bom.py` (reads `stueckliste.csv`; rerun after `gen_netlist.py`)
 - Simulation: `cmake -S sim -B build-sim && cmake --build build-sim -j && ./build-sim/musikbox_sim`
   (env `MB_SIM_HTTP_PORT=8180` because 8080 is taken on the user's machine)
 
 ## Hardware (current focus)
 
-Design: finished modules on a hand-solderable 2-layer THT carrier board, 100 x 80 mm.
+Design: finished modules on a hand-solderable 2-layer THT carrier board, 99.5 x 99.5 mm.
 - U1 ESP32-S3-DevKitC-1 compatible with WROOM-1-**N16R8** (e.g. Waveshare ESP32-S3-DEV-KIT-N16R8),
   on 2 x 1x22 sockets, rows 25.4 mm apart; fed at the 3V3 pin, its 5V pin stays open
 - U2 Pololu S7V8F3 -> +3V3 (always on); U3 Pololu U1V11F5 -> +5V_SW, SHDN on GPIO42, off in deep sleep
 - U4 Adafruit MAX98357A on VSYS (battery); SD pin driven by GPIO7 -> left channel only, firmware mixes mono
 - U5 74AHCT125 level shifter for the WS2812 ring data (GPIO21)
+- U6 ESP32-DevKitC V4 (WROOM-32E) = Bluetooth co-processor, because the S3 has only BLE and headphones need
+  classic BT (A2DP). Listens on the same I2S bus as the amp (IO26 BCLK, IO25 WS, IO33 DIN), UART to the S3
+  (S3 GPIO47 -> IO18, IO19 -> S3 GPIO2), EN on GPIO48. Fed from +5V_SW at its 5V pin (off in deep sleep),
+  its 3V3 pin stays open. Placed bottom right, rotated 270, antenna over the right edge (keepout "Antenne 2").
+  No physical headphone jack any more (PCM5102A, J8-J10, R13-R15 removed).
 - Battery pack off-board: LiFePO4 26650 + 1S protection board + TP5000 charger (must be set to 3.6 V) + USB-C
-- Off-board on connectors: PN5180 (2x5 IDC), microSD breakout (SDIO 1-bit), LED ring, buttons, EC11, optional PCM5102A headphones
+- Off-board on connectors: PN5180 (2x5 IDC), microSD breakout (SDIO 1-bit), LED ring, buttons, EC11
 
 Single source of truth: `hardware/tools/gen_netlist.py` (PARTS, NETS). Everything else is generated:
 - `gen_netlist.py` -> `kicad/musikbox-traeger.net`, DevKit footprint `kicad/Musikbox.pretty/`, CSVs
@@ -41,8 +50,9 @@ Single source of truth: `hardware/tools/gen_netlist.py` (PARTS, NETS). Everythin
 - `build_all.ps1` (Windows) runs all of the above, optional `-Route` with Freerouting, then
   `kicad-cli` ERC/DRC (`hardware/kicad/reports/`) and Gerber + drill zip (`hardware/kicad/fertigung/`)
 
-Status (2026-11-28): tested with KiCad 10.0.8. `build_all.ps1 -Route` runs end to end: ERC 0,
+Status (2026-11-29): tested with KiCad 10.0.8. `build_all.ps1 -Route` runs end to end: ERC 0,
 DRC 0 violations / 0 unconnected / 0 schematic-parity issues, Gerbers + drill in `fertigung/`.
+GND zones use min width 0.3 mm: with 0.25 the fill left necks < 0.2 mm near R8/C8 (connection_width).
 - Freerouting 2.6 needs **Java 25**; the build uses a portable JRE in `hardware/tools/jre/`
   (git-ignored) if present, else `java` from PATH. `freerouting.jar` also lives in `hardware/tools/`.
 - Schematic uses global labels so net names match the board (no `/` prefix); unused pins get
@@ -61,7 +71,10 @@ MAX98357A LRC BCLK DIN GAIN SD GND VIN). If different, change `NETS` and regener
 Pin map firmware <-> board (must stay in sync with `main/Kconfig.projbuild`):
 I2S BCLK 4, LRCK 5, DOUT 6, AMP_EN 7; PN5180 RST 8, BUSY 9, NSS 10, MOSI 11, SCK 12, MISO 13;
 PLAY 14 (wakes from deep sleep), ENC A/B 15/16, NEXT 17, PREV 18; BAT ADC 1 (divider 1:2);
-headphone detect 2 (active high); SD CLK 39, CMD 41, D0 40; LED data 21; 5 V enable 42.
-GPIO 35-37 are taken by octal PSRAM; 0, 3, 45, 46 are strapping pins; 47, 48 are free.
+BT UART TX 47 / RX 2, BT EN 48; SD CLK 39, CMD 41, D0 40; LED data 21; 5 V enable 42.
+GPIO 35-37 are taken by octal PSRAM; 0, 3, 45, 46 are strapping pins; 38 is free (onboard RGB LED on some boards).
+
+Bluetooth protocol S3 <-> co-processor: text lines over UART, documented in `main/bt_link.h`; parser
+`util::parse_bt_line` is host-tested. In the sim, `sim/src/bt_module.cpp` models the co-processor.
 
 Hardware concept doc (Claude Docs): "Musikbox: Elektronik mit Trägerplatine".

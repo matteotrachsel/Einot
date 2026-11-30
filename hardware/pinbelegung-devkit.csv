@@ -25,7 +25,7 @@ J3;1;G;GND
 J3;2;TX;offen
 J3;3;RX;offen
 J3;4;1;BAT_SENSE
-J3;5;2;HP_DET
+J3;5;2;BT_RX
 J3;6;42;PWR5V_EN
 J3;7;41;SD_CMD
 J3;8;40;SD_D0
@@ -36,10 +36,48 @@ J3;12;36;offen
 J3;13;35;offen
 J3;14;0;offen
 J3;15;45;offen
-J3;16;48;offen
-J3;17;47;offen
+J3;16;48;BT_EN
+J3;17;47;BT_TX
 J3;18;21;LED_DATA_3V3
 J3;19;20;offen
 J3;20;19;offen
 J3;21;G;GND
 J3;22;G;GND
+U6 links;1;3V3;offen
+U6 links;2;EN;BT_EN
+U6 links;3;36;offen
+U6 links;4;39;offen
+U6 links;5;34;offen
+U6 links;6;35;offen
+U6 links;7;32;offen
+U6 links;8;33;I2S_DOUT
+U6 links;9;25;I2S_LRCK
+U6 links;10;26;I2S_BCLK
+U6 links;11;27;offen
+U6 links;12;14;offen
+U6 links;13;12;offen
+U6 links;14;GND;GND
+U6 links;15;13;offen
+U6 links;16;SD2;offen
+U6 links;17;SD3;offen
+U6 links;18;CMD;offen
+U6 links;19;5V;+5V_SW
+U6 rechts;1;GND;GND
+U6 rechts;2;23;offen
+U6 rechts;3;22;offen
+U6 rechts;4;TX;offen
+U6 rechts;5;RX;offen
+U6 rechts;6;21;offen
+U6 rechts;7;GND;GND
+U6 rechts;8;19;BT_RX
+U6 rechts;9;18;BT_TX
+U6 rechts;10;5;offen
+U6 rechts;11;17;offen
+U6 rechts;12;16;offen
+U6 rechts;13;4;offen
+U6 rechts;14;0;offen
+U6 rechts;15;2;offen
+U6 rechts;16;15;offen
+U6 rechts;17;SD1;offen
+U6 rechts;18;SD0;offen
+U6 rechts;19;CLK;offen

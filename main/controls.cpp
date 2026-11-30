@@ -35,20 +35,7 @@ Button s_buttons[] = {
     {CONFIG_MB_BTN_PREV, EvType::BtnPrev, false},
 };
 
-bool s_hp_stable = false;
-int s_hp_counter = 0;
-
 bool read_pressed(int gpio) { return gpio >= 0 && gpio_get_level(static_cast<gpio_num_t>(gpio)) == 0; }
-
-bool read_headphone() {
-    if (CONFIG_MB_HEADPHONE_DETECT < 0) return false;
-    int level = gpio_get_level(static_cast<gpio_num_t>(CONFIG_MB_HEADPHONE_DETECT));
-#ifdef CONFIG_MB_HEADPHONE_DETECT_ACTIVE_HIGH
-    return level == 1;
-#else
-    return level == 0;
-#endif
-}
 
 void poll_button(Button& b) {
     bool raw = read_pressed(b.gpio);
@@ -74,26 +61,11 @@ void poll_button(Button& b) {
     }
 }
 
-void poll_headphone() {
-    if (CONFIG_MB_HEADPHONE_DETECT < 0) return;
-    bool raw = read_headphone();
-    if (raw != s_hp_stable) {
-        if (++s_hp_counter >= 10) {  // 100 ms, Stecker prellt stark
-            s_hp_stable = raw;
-            s_hp_counter = 0;
-            events::post(EvType::HeadphoneChanged, raw ? 1 : 0);
-        }
-    } else {
-        s_hp_counter = 0;
-    }
-}
-
 void task(void*) {
     int last_count = 0;
     int acc = 0;
     while (true) {
         for (auto& b : s_buttons) poll_button(b);
-        poll_headphone();
 
         if (s_pcnt) {
             int count = 0;
@@ -157,7 +129,6 @@ esp_err_t init() {
     for (auto& b : s_buttons) {
         if (b.gpio >= 0) mask |= 1ULL << b.gpio;
     }
-    if (CONFIG_MB_HEADPHONE_DETECT >= 0) mask |= 1ULL << CONFIG_MB_HEADPHONE_DETECT;
     gpio_config_t io = {};
     io.pin_bit_mask = mask;
     io.mode = GPIO_MODE_INPUT;
@@ -169,15 +140,12 @@ esp_err_t init() {
         b.stable = read_pressed(b.gpio);
         b.long_sent = b.stable;
     }
-    s_hp_stable = read_headphone();
 
     esp_err_t err = init_encoder();
     if (err != ESP_OK) ESP_LOGE(TAG, "Drehgeber: %s", esp_err_to_name(err));
 
     return xTaskCreatePinnedToCore(task, "controls", 3072, nullptr, 5, nullptr, 0) == pdPASS ? ESP_OK : ESP_FAIL;
 }
-
-bool headphone_plugged() { return s_hp_stable; }
 
 bool play_button_pressed() { return read_pressed(CONFIG_MB_BTN_PLAY); }
 }  // namespace controls

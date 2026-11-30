@@ -49,6 +49,9 @@ def devkit_name(n):
 SYMBOLS = {
     "ESP32-S3-DevKitC-1": ([(str(i + 1), devkit_name(n)) for i, n in enumerate(G.DEVKIT_J1)],
                            [(str(i + 23), devkit_name(n)) for i, n in enumerate(G.DEVKIT_J3)]),
+    "ESP32-DevKitC": ([(str(i + 1), devkit_name(n)) for i, n in enumerate(G.DEVKIT32_L)],
+                      [(str(i + 1 + len(G.DEVKIT32_L)), devkit_name(n.rstrip("23") if n.startswith("GND") else n))
+                       for i, n in enumerate(G.DEVKIT32_R)]),
     "Pololu_S7V8F3": ([("1", "SHDN"), ("2", "VIN"), ("3", "GND"), ("4", "VOUT")], []),
     "Pololu_U1V11F5": ([("1", "SHDN"), ("2", "VIN"), ("3", "GND"), ("4", "VOUT")], []),
     "MAX98357A_Breakout": ([("1", "LRC"), ("2", "BCLK"), ("3", "DIN"), ("4", "GAIN"), ("5", "SD"),
@@ -65,9 +68,6 @@ SYMBOLS = {
     "Conn_LED": ([("1", "5V"), ("2", "DIN"), ("3", "GND")], []),
     "Conn_TASTEN": ([("1", "PLAY"), ("2", "NEXT"), ("3", "PREV"), ("4", "GND")], []),
     "Conn_DREHGEBER": ([("1", "A"), ("2", "C"), ("3", "B")], []),
-    "Conn_DAC": ([("1", "VIN"), ("2", "GND"), ("3", "BCK"), ("4", "DIN"), ("5", "LCK"), ("6", "SCK")], []),
-    "Conn_DACOUT": ([("1", "L"), ("2", "G"), ("3", "R")], []),
-    "Conn_KOPFHOERER": ([("1", "L"), ("2", "R"), ("3", "GND"), ("4", "DET")], []),
     "Jumper_2": ([("1", "1"), ("2", "2")], []),
     "TestPoint": ([("1", "TP")], []),
     "MountingHole": ([], []),
@@ -77,8 +77,8 @@ TWO_PIN = {"R", "C", "CP"}
 SYMBOL_OF = {
     "U1": "ESP32-S3-DevKitC-1", "U2": "Pololu_S7V8F3", "U3": "Pololu_U1V11F5", "U4": "MAX98357A_Breakout",
     "U5": "74AHCT125", "J1": "Conn_AKKU", "J2": "Conn_SCHALTER", "J3": "Conn_RFID", "J4": "Conn_SD",
-    "J5": "Conn_LED", "J6": "Conn_TASTEN", "J7": "Conn_DREHGEBER", "J8": "Conn_DAC", "J9": "Conn_DACOUT",
-    "J10": "Conn_KOPFHOERER", "JP1": "Jumper_2", "JP2": "Jumper_2",
+    "J5": "Conn_LED", "J6": "Conn_TASTEN", "J7": "Conn_DREHGEBER", "U6": "ESP32-DevKitC",
+    "JP1": "Jumper_2", "JP2": "Jumper_2",
 }
 
 
@@ -204,7 +204,8 @@ def write_symbol_lib(path):
 GROUPS = [
     ("Stromversorgung", ["J1", "J2", "C1", "C2", "TP1", "U2", "C5", "C6", "TP2", "U3", "R3", "C3", "C4", "TP3", "TP4"]),
     ("Mikrocontroller", ["U1"]),
-    ("Audio", ["U4", "JP2", "J8", "J9", "R14", "R15", "J10", "R13"]),
+    ("Audio", ["U4", "JP2"]),
+    ("Bluetooth-Kopfhoerer", ["U6", "C13"]),
     ("RFID und Speicherkarte", ["J3", "JP1", "J4", "R5", "R6", "R7"]),
     ("Bedienung und Akku-Messung", ["J6", "R8", "R9", "R10", "C8", "C9", "C10", "J7", "R11", "R12", "C11", "C12",
                                     "R1", "R2", "C7"]),
@@ -262,7 +263,7 @@ def build_schematic(path):
                      f'(effects (font (size 2.54 2.54) (thickness 0.508) (bold yes)) (justify left bottom)) (uuid {q(uid("h", title))}))')
 
     note = ("Musikbox Traegerplatine. Quelle: hardware/tools/gen_netlist.py (Netze) und gen_kicad.py (dieses Blatt). "
-            "Aenderungen dort machen und neu erzeugen. Pinfolge von U2, U3, U4 vor dem Bestellen am Modul pruefen.")
+            "Aenderungen dort machen und neu erzeugen. Pinfolge von U2, U3, U4, U6 vor dem Bestellen am Modul pruefen.")
     items.append(f'(text {q(note)} (exclude_from_sim no) (at 30.48 285.75 0) '
                  f'(effects (font (size 1.524 1.524)) (justify left bottom)) (uuid {q(uid("note"))}))')
 
@@ -270,7 +271,7 @@ def build_schematic(path):
            f'  (uuid {q(ROOT_UUID)})',
            '  (paper "A3")',
            '  (title_block (title "Musikbox Traegerplatine") (rev "1.0") (company "Einot") '
-           '(comment 1 "Module: ESP32-S3-DevKitC-1, Pololu S7V8F3 / U1V11F5, MAX98357A"))',
+           '(comment 1 "Module: ESP32-S3-DevKitC-1, ESP32-DevKitC V4, Pololu S7V8F3 / U1V11F5, MAX98357A"))',
            f'  (lib_symbols\n    {lib}\n  )']
     out += ["  " + it for it in items]
     out += ['  (sheet_instances (path "/" (page "1")))', '  (embedded_fonts no)', ')']

@@ -67,7 +67,7 @@ std::string device_query(const std::string& device_id) {
 }
 }  // namespace
 
-esp_err_t find_device(const std::string& name, std::string& id_out) {
+esp_err_t find_device(const std::string& name, std::string& id_out, std::string* seen) {
     HttpResult res;
     esp_err_t err = call(HTTP_METHOD_GET, "/me/player/devices", "", res);
     if (err != ESP_OK) return err;
@@ -76,7 +76,12 @@ esp_err_t find_device(const std::string& name, std::string& id_out) {
     err = ERR_NO_DEVICE;
     const cJSON* devices = cJSON_GetObjectItemCaseSensitive(root, "devices");
     const cJSON* d;
+    if (seen) seen->clear();
     cJSON_ArrayForEach(d, devices) {
+        if (seen) {
+            if (!seen->empty()) *seen += ", ";
+            *seen += "'" + json_string(d, "name") + "'";
+        }
         if (iequals(json_string(d, "name"), name)) {
             id_out = json_string(d, "id");
             if (!id_out.empty()) err = ESP_OK;

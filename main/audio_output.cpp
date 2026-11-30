@@ -28,6 +28,7 @@ int32_t s_gain_q15[VOLUME_STEPS + 1];
 uint32_t s_rate = 44100;
 bool s_enabled = false;
 int16_t s_buf[CHUNK_FRAMES * 2];
+void (*s_rate_listener)(uint32_t) = nullptr;
 
 void build_gain_table() {
     // Stufe 1 = -30 dB, Stufe 20 = 0 dB, dazwischen gleichmaessig in dB (ca. 1,6 dB pro Stufe)
@@ -65,6 +66,7 @@ void set_rate_locked(uint32_t rate) {
     if (err == ESP_OK) {
         s_rate = rate;
         ESP_LOGI(TAG, "Abtastrate %lu Hz", static_cast<unsigned long>(rate));
+        if (s_rate_listener) s_rate_listener(rate);
     } else {
         ESP_LOGE(TAG, "Abtastrate %lu nicht moeglich: %s", static_cast<unsigned long>(rate), esp_err_to_name(err));
     }
@@ -132,7 +134,7 @@ size_t write(AudioSource src, const int16_t* pcm, size_t frames, uint8_t channel
 
     const int32_t gain = s_gain_q15[util::clamp_int(s_volume.load(), 0, VOLUME_STEPS)];
     // Lautsprecher: Der MAX98357A spielt mit SD = 3,3 V nur den linken Kanal.
-    // Deshalb beide Kanaele mischen; Kopfhoerer bekommen Stereo.
+    // Deshalb beide Kanaele mischen; Bluetooth-Kopfhoerer bekommen Stereo.
     const bool mono_mix = channels == 2 && !s_headphone.load();
     size_t done = 0;
     while (done < frames) {
@@ -170,8 +172,13 @@ void set_limits(int max_speaker, int max_headphone) {
     set_volume(s_volume.load());
 }
 
-void set_headphone(bool plugged) {
-    s_headphone = plugged;
+void set_rate_listener(void (*fn)(uint32_t hz)) {
+    s_rate_listener = fn;
+    if (fn) fn(s_rate);
+}
+
+void set_headphone(bool connected) {
+    s_headphone = connected;
     set_volume(s_volume.load());  // ggf. auf Kopfhoerer-Maximum absenken
     update_amp();
 }

@@ -60,6 +60,8 @@ esp_err_t init() {
     s_settings.volume_max_speaker = read_u8(h, "vol_max_sp", def.volume_max_speaker);
     s_settings.volume_max_headphone = read_u8(h, "vol_max_hp", def.volume_max_headphone);
     s_settings.idle_sleep_min = read_u16(h, "idle_min", def.idle_sleep_min);
+    s_settings.bt_mac = read_str(h, "bt_mac", def.bt_mac);
+    s_settings.bt_name = read_str(h, "bt_name", def.bt_name);
     nvs_close(h);
     return ESP_OK;
 }
@@ -82,6 +84,8 @@ esp_err_t save(const Settings& s) {
     if (err == ESP_OK) err = nvs_set_u8(h, "vol_max_sp", s.volume_max_speaker);
     if (err == ESP_OK) err = nvs_set_u8(h, "vol_max_hp", s.volume_max_headphone);
     if (err == ESP_OK) err = nvs_set_u16(h, "idle_min", s.idle_sleep_min);
+    if (err == ESP_OK) err = nvs_set_str(h, "bt_mac", s.bt_mac.c_str());
+    if (err == ESP_OK) err = nvs_set_str(h, "bt_name", s.bt_name.c_str());
     if (err == ESP_OK) err = nvs_commit(h);
     nvs_close(h);
     if (err == ESP_OK) {

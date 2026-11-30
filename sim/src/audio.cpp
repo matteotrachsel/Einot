@@ -6,8 +6,10 @@
 //   MB_SIM_AUDIO=miniaudio | browser | wav | null
 #include <sys/stat.h>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
@@ -267,9 +269,67 @@ void update_peak(const int16_t* pcm, size_t samples, double seconds, uint32_t ra
         window = 0;
     }
 }
+// Gemeinsamer Ausgang fuer Firmware-Ton und Testton
+void emit(const int16_t* pcm, size_t frames, uint32_t rate) {
+    ring_write(pcm, frames * 2, rate);  // immer: der Browser kann jederzeit zuhoeren
+
+    bool to_speaker = false;
+#ifdef MB_SIM_HAVE_MINIAUDIO
+    // Hoert der Browser zu, nicht zusaetzlich ueber den Lautsprecher (sonst doppelt)
+    to_speaker = s_backend == Backend::Speaker && !browser_listening() && open_device(rate);
+    if (to_speaker) speaker_write(pcm, frames, rate);
+#endif
+    if (s_backend == Backend::Wav) wav_write(pcm, frames * 4, rate);
+    if (!to_speaker) pace(frames, rate);
+
+    update_peak(pcm, frames * 2, double(frames) / rate, rate);
+}
+
+std::atomic<bool> s_test_running{false};
 }  // namespace
 
 namespace sim {
+bool play_test_tone() {
+    choose_backend();
+    {
+        std::lock_guard<std::mutex> lock(s_mutex);
+        if (s_chan.enabled) return false;  // Firmware spielt gerade: deren Ton reicht als Test
+    }
+    if (s_test_running.exchange(true)) return false;
+    std::thread([] {
+        {
+            std::lock_guard<std::mutex> lock(sim::mutex());
+            sim::state().audio_active = true;
+        }
+        sim_log('I', TAG, "Testton: drei Toene, 1,5 s");
+        constexpr uint32_t rate = 44100;
+        constexpr size_t chunk = 1024;
+        int16_t buf[chunk * 2];
+        const double freqs[] = {523.25, 659.25, 783.99};  // C-E-G
+        s_pace_frames = 0;
+        for (double f : freqs) {
+            const size_t total = rate / 2;
+            for (size_t done = 0; done < total; done += chunk) {
+                size_t n = std::min(chunk, total - done);
+                for (size_t i = 0; i < n; ++i) {
+                    size_t k = done + i;
+                    double env = std::min(1.0, std::min(k, total - k) / 800.0);  // weich ein/aus
+                    auto v = static_cast<int16_t>(9000.0 * env * std::sin(2 * M_PI * f * k / rate));
+                    buf[i * 2] = buf[i * 2 + 1] = v;
+                }
+                emit(buf, n, rate);
+            }
+        }
+        {
+            std::lock_guard<std::mutex> lock(sim::mutex());
+            sim::state().audio_active = false;
+            sim::state().audio_peak = 0;
+        }
+        s_test_running = false;
+    }).detach();
+    return true;
+}
+
 PcmChunk pcm_since(uint64_t pos, uint32_t epoch) {
     s_browser_last_poll_ms = now_ms();
     PcmChunk c;
@@ -339,20 +399,7 @@ esp_err_t i2s_channel_write(i2s_chan_handle_t, const void* src, size_t size, siz
         if (!s_chan.enabled) return ESP_ERR_INVALID_STATE;
         rate = s_chan.rate;
     }
-    const auto* pcm = static_cast<const int16_t*>(src);
-    size_t frames = size / 4;
-    ring_write(pcm, frames * 2, rate);  // immer: der Browser kann jederzeit zuhoeren
-
-    bool to_speaker = false;
-#ifdef MB_SIM_HAVE_MINIAUDIO
-    // Hoert der Browser zu, nicht zusaetzlich ueber den Lautsprecher (sonst doppelt)
-    to_speaker = s_backend == Backend::Speaker && !browser_listening() && open_device(rate);
-    if (to_speaker) speaker_write(pcm, frames, rate);
-#endif
-    if (s_backend == Backend::Wav) wav_write(src, size, rate);
-    if (!to_speaker) pace(frames, rate);
-
-    update_peak(pcm, frames * 2, double(frames) / rate, rate);
+    emit(static_cast<const int16_t*>(src), size / 4, rate);
     *written = size;
     return ESP_OK;
 }

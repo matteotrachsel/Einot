@@ -40,11 +40,12 @@ void poll_loop() {
         } else {
             if (s_state != State::Ready || tick % 5 == 0) {
                 std::string id;
-                esp_err_t err = spotify_api::find_device(s_name, id);
+                std::string seen;
+                esp_err_t err = spotify_api::find_device(s_name, id, &seen);
                 State next = err == ESP_OK ? State::Ready : State::WaitingForPairing;
                 if (next != s_state.load()) {
                     if (next == State::Ready) sim_log('I', TAG, "Spotify-Geraet '%s' gefunden", s_name.c_str());
-                    else sim_log('W', TAG, "Spotify-Geraet '%s' nicht gefunden - Spotify-App oeffnen und Namen pruefen", s_name.c_str());
+                    else sim_log('W', TAG, "Spotify-Geraet '%s' nicht gefunden. Spotify sieht: %s. Spotify-App oeffnen, etwas abspielen und in der Weboberflaeche den Namen der Box genau so setzen", s_name.c_str(), seen.empty() ? "kein Geraet" : seen.c_str());
                 }
                 s_state = next;
             }

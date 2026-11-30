@@ -20,7 +20,8 @@ Inhalte kommen von der SD-Karte, aus dem Internetradio oder von Spotify.
 | Internetradio | MP3-Streams, auch `.m3u`/`.pls`, automatische Neuverbindung |
 | Spotify | Box erscheint als Spotify-Connect-Lautsprecher; ein Tag startet Album, Playlist, Titel, Podcast oder Hörbuch über die offizielle Web-API. Position wird beim Wegnehmen gemerkt |
 | Steuerkarten | Schlaf-Timer 15/30/60 min, Stopp, Akkustand |
-| Bedienung | Drehknopf (Lautstärke), Play/Pause (lang: Stopp), Vor, Zurück, Kopfhörer-Erkennung mit eigener Maximallautstärke |
+| Bedienung | Drehknopf (Lautstärke), Play/Pause (lang: Stopp), Vor, Zurück |
+| Kopfhörer | Bluetooth-Kopfhörer (A2DP) über einen ESP32-Koprozessor ([`bt_bridge/`](bt_bridge/README.md)): in der Weboberfläche suchen und koppeln, danach verbindet die Box sie selbst. Eigene Maximallautstärke, Tasten am Kopfhörer bedienen die Box, beim Trennen pausiert sie |
 | LED-Ring | Zustand, Lautstärke, Akku, Fehler |
 | Energie | Tiefschlaf ohne Wiedergabe; im Schlaf alle 1,5 s kurz nach einer Figur schauen; nach 12 h nur noch per Taste |
 | Weboberfläche | `http://musikbox.local`: Figuren zuordnen, Spotify verbinden, WLAN, Lautstärkegrenzen |
@@ -50,6 +51,7 @@ Der ESP32-WROVER der ESPuino-Complete-Platine hat für Spotify zu wenig Speicher
 | Bedienung | Drehgeber mit Taster, 2–3 Taster |
 | LEDs | WS2812-Ring, 24 LEDs |
 | Akku | LiFePO4 mit Schutzschaltung, Spannungsteiler 1:2 an GPIO 1 |
+| Bluetooth | ESP32-DevKitC V4 (WROOM-32E) als Koprozessor, eigene Firmware in `bt_bridge/`. Der S3 kann nur Bluetooth LE, Kopfhörer brauchen klassisches Bluetooth |
 
 ### Standard-Pins (änderbar in `idf.py menuconfig` → *Musikbox Hardware*)
 
@@ -59,11 +61,12 @@ Der ESP32-WROVER der ESPuino-Complete-Platine hat für Spotify zu wenig Speicher
 | PN5180 MOSI | 11 | | I2S LRCK | 5 |
 | PN5180 MISO | 13 | | I2S DOUT | 6 |
 | PN5180 NSS | 10 | | Verstärker SD (Enable) | 7 |
-| PN5180 BUSY | 9 | | Kopfhörer-Erkennung | 2 |
+| PN5180 BUSY | 9 | | Bluetooth-Modul UART TX / RX | 47 / 2 |
 | PN5180 RST | 8 | | SD CLK / CMD / D0 | 39 / 41 / 40 |
 | Taste Play (weckt) | 14 | | Drehgeber A / B | 15 / 16 |
 | Taste Vor / Zurück | 17 / 18 | | LED-Daten | 21 |
 | Akku-Messung (ADC1) | 1 | | 5-V-Schiene ein | 42 |
+| Bluetooth-Modul EN | 48 | | | |
 
 Die Play-Taste muss an einem RTC-GPIO (0–21) hängen, sonst weckt sie die Box nicht.
 GPIO 26–37 sind beim N16R8 von Flash und PSRAM belegt. Schaltplan, Stückliste und KiCad-Netzliste der Trägerplatine liegen in `hardware/`.

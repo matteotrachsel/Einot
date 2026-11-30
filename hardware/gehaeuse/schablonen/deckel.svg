@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="194mm" height="216mm" viewBox="0 0 194 216" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12.0" y="7" font-size="4.2" font-weight="bold">Musikbox – Deckel 170 x 170 mm, Ansicht von AUSSEN</text>
+<text x="12.0" y="12" font-size="2.8">In Originalgroesse drucken (100 %, nicht anpassen). Kontrollmass: Balken unten = 50 mm.</text>
+<rect x="12.0" y="26.0" width="170" height="170" fill="none" stroke="#000" stroke-width="0.35"/>
+<circle cx="97" cy="93" r="35" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="62" y="131.5" font-size="2.4" fill="#c0392b">Mulde Figur Ø70, 2 tief (Forstner)</text>
+<circle cx="52" cy="163" r="12" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M50 163H54M52 161V165" stroke="#000" stroke-width="0.15"/>
+<text x="40" y="179" font-size="2.6">Taster Zurück Ø24 <tspan x="40" dy="3.2" fill="#555">(x 40 / y 33)</tspan></text>
+<circle cx="97" cy="163" r="12" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M95 163H99M97 161V165" stroke="#000" stroke-width="0.15"/>
+<text x="85" y="179" font-size="2.6">Taster Play Ø24 <tspan x="85" dy="3.2" fill="#555">(x 85 / y 33)</tspan></text>
+<circle cx="142" cy="163" r="12" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M140 163H144M142 161V165" stroke="#000" stroke-width="0.15"/>
+<text x="130" y="179" font-size="2.6">Taster Vor Ø24 <tspan x="130" dy="3.2" fill="#555">(x 130 / y 33)</tspan></text>
+<circle cx="152" cy="56" r="3.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M150 56H154M152 54V58" stroke="#000" stroke-width="0.15"/>
+<text x="157" y="57" font-size="2.6">Drehgeber Ø7 <tspan fill="#555">(x 140 / y 140)</tspan></text>
+<circle cx="152" cy="56" r="7.5" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="144.5" y="67" font-size="2.4" fill="#c0392b">Ansenkung innen Ø15, 5 tief</text>
+<path d="M12.0 211h50" stroke="#000" stroke-width="0.5"/><text x="64.0" y="212" font-size="2.8">50 mm</text>
+<text x="87" y="212" font-size="2.6" fill="#c0392b">gestrichelt rot = Tasche/Absenkung, nicht durchbohren</text>
+</svg>

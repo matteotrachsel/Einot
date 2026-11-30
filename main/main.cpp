@@ -6,6 +6,7 @@
 
 #include "app.h"
 #include "audio_output.h"
+#include "bt_link.h"
 #include "controls.h"
 #include "esp_log.h"
 #include "events.h"
@@ -59,6 +60,7 @@ static void start_mdns(const std::string& name) {
 extern "C" void app_main(void) {
     bool rfid_ready = false;
     power::WakeReason reason = power::wake_reason();
+    bt_link::hold_in_reset();  // Modul haengt an der 5-V-Schiene: nicht bei jeder Schnellpruefung starten
     power::rail_5v(true);  // PN5180-Sender und LED-Ring brauchen die 5-V-Schiene
     if (reason == power::WakeReason::TagPoll) quick_tag_check(rfid_ready);
     power::reset_standby_counter();
@@ -75,7 +77,8 @@ extern "C" void app_main(void) {
     ESP_ERROR_CHECK(audio_out::init());
     audio_out::set_limits(cfg.volume_max_speaker, cfg.volume_max_headphone);
     controls::init();
-    audio_out::set_headphone(controls::headphone_plugged());
+    audio_out::set_rate_listener(bt_link::set_sample_rate);
+    bt_link::init(cfg.bt_mac, cfg.bt_name);  // verbindet gespeicherte Kopfhoerer im Hintergrund
     int vol = power::saved_volume();
     audio_out::set_volume(reason != power::WakeReason::PowerOn && vol >= 0 ? vol : cfg.volume_start);
 

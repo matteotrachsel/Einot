@@ -34,10 +34,12 @@ std::atomic<bool> s_playing{false};
 std::mutex s_mutex;               // schuetzt die Strings unten
 std::string s_current_uid;
 std::string s_last_error;
+std::string s_no_device_hint;     // nur im Worker-Task geschrieben
 
 void set_error(esp_err_t err) {
     std::lock_guard<std::mutex> lock(s_mutex);
     s_last_error = err == ESP_OK ? "" : spotify_api::error_text(err);
+    if (err == spotify_api::ERR_NO_DEVICE && !s_no_device_hint.empty()) s_last_error += " (" + s_no_device_hint + ")";
 }
 
 // Geraete-ID der Box bei Spotify ermitteln. Nach dem Start braucht der Empfaenger
@@ -50,12 +52,19 @@ esp_err_t ensure_device() {
         vTaskDelay(pdMS_TO_TICKS(500));
     }
     esp_err_t err = spotify_api::ERR_NO_DEVICE;
+    std::string seen;
     for (int i = 0; i < 6; ++i) {
-        err = spotify_api::find_device(s_device_name, s_device_id);
+        err = spotify_api::find_device(s_device_name, s_device_id, &seen);
         if (err != spotify_api::ERR_NO_DEVICE) break;
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
     if (err == ESP_OK) ESP_LOGI(TAG, "Geraete-ID: %s", s_device_id.c_str());
+    if (err == spotify_api::ERR_NO_DEVICE) {
+        // Hilft beim Einrichten: zeigt, wie die Geraete bei Spotify wirklich heissen
+        s_no_device_hint = "Gesucht: '" + s_device_name + "', Spotify sieht: " +
+                           (seen.empty() ? std::string("kein Geraet") : seen);
+        ESP_LOGW(TAG, "%s", s_no_device_hint.c_str());
+    }
     return err;
 }
 

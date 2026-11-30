@@ -44,6 +44,22 @@ bool has_extension(const std::string& name, const char* ext);
 // Pfad-Bestandteil gegen ".." und absolute Pfade pruefen (Web-Eingaben)
 bool is_safe_relative_path(const std::string& path);
 
+// Bluetooth-Adresse "aa:bb:cc:dd:ee:ff" (Hex, Gross- oder Kleinschreibung)
+bool is_bt_mac(const std::string& s);
+
+// Eine Zeile vom Bluetooth-Modul (bt_bridge/, UART-Textprotokoll, siehe bt_link.h).
+//   READY <version>                      -> kind "READY", text = Version
+//   STATE <zustand> [<mac>]              -> kind "STATE", word = Zustand, mac
+//   FOUND <mac> <rssi> <name ...>        -> kind "FOUND", mac, number = RSSI, text = Name (darf leer sein)
+//   SCAN_END                             -> kind "SCAN_END"
+//   KEY <taste>                          -> kind "KEY", word = Taste
+//   ERR <text> / LOG <text>              -> kind "ERR"/"LOG", text
+struct BtLine {
+    std::string kind, word, mac, text;
+    int number = 0;
+};
+bool parse_bt_line(const std::string& line, BtLine& out);
+
 // Ganze Zahl begrenzen
 inline int clamp_int(int v, int lo, int hi) { return v < lo ? lo : (v > hi ? hi : v); }
 

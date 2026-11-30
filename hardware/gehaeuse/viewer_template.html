@@ -1,0 +1,394 @@
+<meta charset="utf-8">
+<title>Musikbox Holzgehäuse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- Vorlage: gen_gehaeuse.py setzt die Modelldaten ein und schreibt musikbox-gehaeuse.html -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Werkbank – grosse 3D-Ansicht links, Werkzeugleiste rechts, darunter Zuschnitt und Bohrungen */
+:root {
+  --bg: #f1f3ef; --surface: #ffffff; --ink: #1c231f; --muted: #5d6962; --line: #d9ded8;
+  --accent: #2e7d5b; --accent-ink: #ffffff; --wood: #c99a5b; --scene: #e6e9e3;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --surface: #1a201d; --ink: #e6ebe7; --muted: #98a49d; --line: #2b332f;
+  --accent: #5cbf8e; --accent-ink: #0d1a13; --wood: #d8ad72; --scene: #1d2420; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #1a201d; --ink: #e6ebe7; --muted: #98a49d; --line: #2b332f;
+  --accent: #5cbf8e; --accent-ink: #0d1a13; --wood: #d8ad72; --scene: #1d2420; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 4vw, 44px); line-height: 1.05;
+  letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+header p { margin: 8px 0 0; color: var(--muted); max-width: 70ch; }
+.dims { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-family: var(--f-mono); font-size: 13px; }
+.dims b { font-weight: 500; color: var(--ink); } .dims span { color: var(--muted); }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  height: clamp(380px, 68vh, 720px); touch-action: none; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.pick { position: absolute; left: 12px; top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 10px; font-size: 13px; pointer-events: none; max-width: calc(100% - 24px); }
+.hint { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.tools { display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.tools h2, section h2 { font-family: var(--f-display); font-weight: 700; font-size: 13px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; }
+.views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+button { font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 4px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); padding: 8px 10px; width: 100%; }
+label.row { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+.legend { display: grid; gap: 2px; max-height: 330px; overflow: auto; margin: 0 -6px; }
+.legend button { display: flex; align-items: center; gap: 8px; border: 0; text-align: left; padding: 4px 6px; border-radius: 5px; }
+.legend button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.legend i { width: 12px; height: 12px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.legend .grp { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 6px 2px; }
+.cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 10px 6px 0; }
+td { border-bottom: 1px solid var(--line); padding: 7px 10px 7px 0; vertical-align: top; }
+td.num { font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.note { color: var(--muted); font-size: 13px; }
+.holes { display: grid; gap: 14px; }
+.holes h3 { font-size: 14px; margin: 0 0 4px; font-weight: 600; }
+.holes ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+.holes li span { font-family: var(--f-mono); color: var(--ink); }
+.notes ol { margin: 0; padding-left: 20px; max-width: 75ch; display: grid; gap: 6px; }
+@media (max-width: 900px) { .bench, .cols { grid-template-columns: minmax(0, 1fr); } .stage { height: 62vh; min-height: 340px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Musikbox aus Holz</h1>
+    <p>Würfel aus 9-mm-Birke-Multiplex: Figur oben auf die Mulde stellen, darunter liest der PN5180. Vorne leuchtet der LED-Ring um den Lautsprecher, oben sitzen drei Arcade-Taster und der Lautstärkeknopf. Der Boden ist verschraubt und lässt sich für Akku, SD-Karte und Platine abnehmen.</p>
+    <div class="dims" id="dims"></div>
+  </header>
+
+  <div class="bench">
+    <div class="stage" id="stage">
+      <div class="pick" id="pick" hidden></div>
+      <div class="hint">Ziehen = drehen · Rad/Zwei Finger = Zoom · Antippen = Teil benennen</div>
+    </div>
+    <aside class="tools" aria-label="Ansicht steuern">
+      <div>
+        <h2>Blickrichtung</h2>
+        <div class="views">
+          <button type="button" data-view="iso">Schräg</button>
+          <button type="button" data-view="front">Vorne</button>
+          <button type="button" data-view="top">Oben</button>
+          <button type="button" data-view="back">Hinten</button>
+        </div>
+      </div>
+      <div>
+        <h2><label for="explode">Auseinanderziehen</label></h2>
+        <input type="range" id="explode" min="0" max="1" step="0.01" value="0">
+      </div>
+      <div style="display:grid;gap:8px">
+        <label class="row"><input type="checkbox" id="ghost"> Wände durchsichtig</label>
+        <label class="row"><input type="checkbox" id="inner" checked> Innenleben zeigen</label>
+        <label class="row"><input type="checkbox" id="figure" checked> Beispielfigur</label>
+      </div>
+      <div>
+        <h2>Bauteile</h2>
+        <div class="legend" id="legend"></div>
+      </div>
+      <button type="button" class="primary" id="stl" hidden>Als STL speichern</button>
+    </aside>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h2>Zuschnitt</h2>
+      <div class="tablebox"><table id="cut"></table></div>
+    </section>
+    <section>
+      <h2>Bohrungen je Platte (Ansicht von aussen)</h2>
+      <div class="holes" id="holes"></div>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2>Bauablauf</h2>
+    <ol>
+      <li>Platten nach Zuschnittliste sägen lassen. Bohrschablonen aus <code>hardware/gehaeuse/schablonen/</code> in 100 % drucken, aufkleben, Mitten ankörnen.</li>
+      <li>Front: Gitter Ø4 und 24 Lichtlöcher Ø5 bohren. Deckel: Mulde Ø70 mit Forstnerbohrer 2 mm tief, Taster Ø24, Drehgeber Ø7 mit Ansenkung innen.</li>
+      <li>Rückwand: Absenkungen innen 6 mm tief fräsen oder mit Forstner und Stechbeitel ausnehmen, dann Durchbrüche für USB-C und microSD.</li>
+      <li>Front, Rückwand, Seiten und Eckleisten verleimen, rechtwinklig spannen. Danach den Deckel aufleimen, Kanten brechen oder mit 6 mm abrunden.</li>
+      <li>Schleifen (Körnung 120, 180, 240) und mit speichelfestem Hartwachsöl nach EN 71-3 behandeln.</li>
+      <li>Innen: LED-Ring und Lautsprecher hinter die Front kleben, PN5180 auf Abstandshaltern unter die Mulde, Taster und Drehgeber einsetzen. Platine, Akku und Lader auf den Boden.</li>
+    </ol>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/STLExporter.js"></script>
+<script>
+const DATA = /*__DATA__*/null;
+const GROUP_NAMES = { deckel: "Deckel", front: "Front", rueck: "Rückwand", boden: "Boden", fest: "Gehäuse", figur: "Figur" };
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => String(Math.round(n * 10) / 10).replace(".", ",");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const { W, D, H, T } = DATA.dims;
+
+// ---------- Texte
+$("dims").innerHTML = [
+  ["Aussen", `${W} × ${D} × ${H} mm`], ["Platten", `Birke-Multiplex ${T} mm`],
+  ["Innenraum", `${W - 2 * T} × ${D - 2 * T} × ${H - 2 * T} mm`],
+  ["Bohrungen", DATA.panels.reduce((n, p) => n + p.features.filter(f => !f.pocket).length, 0)]
+].map(([k, v]) => `<div><span>${k}</span> <b>${v}</b></div>`).join("");
+
+const cut = DATA.cutlist;
+$("cut").innerHTML = `<thead><tr><th>Teil</th><th>Stk.</th><th>Mass (mm)</th><th>Hinweis</th></tr></thead><tbody>` +
+  cut.slice(1).map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]} × ${r[3]} × ${r[4]}</td><td class="note">${r[6]}</td></tr>`).join("") + "</tbody>";
+
+$("holes").innerHTML = DATA.panels.filter(p => p.features.length).map(p => {
+  const counts = new Map();
+  p.features.forEach(f => counts.set(f.label, (counts.get(f.label) || 0) + 1));
+  return `<div><h3>${p.name}</h3><ul>` + [...counts].map(([l, n]) => `<li><span>${n} ×</span> ${l}</li>`).join("") + "</ul></div>";
+}).join("");
+
+// ---------- Szene
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 5, 5000);
+camera.up.set(0, 0, 1);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = 150; controls.maxDistance = 1600;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(300, -400, 600); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-400, 300, 200); scene.add(fill);
+
+function themeColors() {
+  const cs = getComputedStyle(document.documentElement);
+  scene.background = new THREE.Color(cs.getPropertyValue("--scene").trim() || "#e6e9e3");
+}
+themeColors();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeColors);
+new MutationObserver(themeColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+// Holzmaserung und Sperrholzkante als Canvas-Texturen
+function grainTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#e2c393"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 140; i++) {
+    const y0 = Math.random() * 512, amp = 2 + Math.random() * 6, ph = Math.random() * 6;
+    g.strokeStyle = `rgba(150,105,55,${0.05 + Math.random() * 0.1})`; g.lineWidth = 0.6 + Math.random() * 1.6;
+    g.beginPath();
+    for (let x = 0; x <= 512; x += 8) g.lineTo(x, y0 + Math.sin(x / 70 + ph) * amp);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 180, 1 / 180);
+  t.encoding = THREE.sRGBEncoding; return t;
+}
+function plyTexture() {
+  const c = document.createElement("canvas"); c.width = 16; c.height = 140;
+  const g = c.getContext("2d");
+  for (let i = 0; i < 7; i++) { g.fillStyle = i % 2 ? "#d9b27a" : "#c99d62"; g.fillRect(0, i * 20, 16, 20); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 40, 1 / T);
+  t.encoding = THREE.sRGBEncoding; return t;
+}
+const woodFace = new THREE.MeshStandardMaterial({ map: grainTexture(), roughness: 0.78, metalness: 0 });
+const woodEdge = new THREE.MeshStandardMaterial({ map: plyTexture(), roughness: 0.85, metalness: 0 });
+
+// ---------- Platten: Dicke in Schichten teilen, damit Taschen (innen/aussen) echt ausgenommen sind
+function featurePath(f, PathCls) {
+  const p = new PathCls();
+  if (f.type === "circle") { p.absarc(f.u, f.v, f.d / 2, 0, Math.PI * 2, false); return p; }
+  const x = f.u - f.w / 2, y = f.v - f.h / 2, w = f.w, h = f.h, r = Math.min(f.r, w / 2, h / 2);
+  p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r);
+  p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r);
+  p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y);
+  return p;
+}
+function bbox(f) {
+  const hw = f.type === "circle" ? f.d / 2 : f.w / 2, hh = f.type === "circle" ? f.d / 2 : f.h / 2;
+  return [f.u - hw, f.v - hh, f.u + hw, f.v + hh];
+}
+const inside = (a, b) => { const A = bbox(a), B = bbox(b); return A[0] >= B[0] && A[1] >= B[1] && A[2] <= B[2] && A[3] <= B[3]; };
+
+function panelMesh(p) {
+  // Tiefe 0 = Aussenflaeche, T = Innenflaeche
+  const cuts = new Set([0, p.t]);
+  p.features.forEach(f => { if (f.pocket) cuts.add(f.pocket === "aussen" ? f.depth : p.t - f.depth); });
+  const levels = [...cuts].sort((a, b) => a - b);
+  const group = new THREE.Group();
+  for (let i = 0; i < levels.length - 1; i++) {
+    const d0 = levels[i], d1 = levels[i + 1];
+    const open = p.features.filter(f => !f.pocket ||
+      (f.pocket === "aussen" ? d1 <= f.depth + 1e-6 : d0 >= p.t - f.depth - 1e-6));
+    const pockets = open.filter(f => f.pocket);
+    const holes = open.filter(f => !(!f.pocket && pockets.some(pk => inside(f, pk))) && !(f.pocket && pockets.some(pk => pk !== f && inside(f, pk))));
+    const shape = new THREE.Shape();
+    shape.moveTo(0, 0); shape.lineTo(p.w, 0); shape.lineTo(p.w, p.h); shape.lineTo(0, p.h); shape.closePath();
+    holes.forEach(f => shape.holes.push(featurePath(f, THREE.Path)));
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: d1 - d0, bevelEnabled: false, curveSegments: 20 });
+    geo.translate(0, 0, -d1);
+    const mesh = new THREE.Mesh(geo, [woodFace, woodEdge]);
+    mesh.userData.name = `${p.name} (${fmt(p.w)} × ${fmt(p.h)} mm)`;
+    group.add(mesh);
+  }
+  const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(...p.U), new THREE.Vector3(...p.V), new THREE.Vector3(...p.N));
+  m.setPosition(...p.origin);
+  group.applyMatrix4(m);
+  return group;
+}
+
+// ---------- Bauteile
+const AX = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+const leds = [];
+function partMesh(k) {
+  let geo;
+  if (k.kind === "box") geo = new THREE.BoxGeometry(...k.s);
+  else if (k.kind === "sphere") geo = new THREE.SphereGeometry(k.d / 2, 32, 20);
+  else {
+    const s = new THREE.Shape(); s.absarc(0, 0, k.d / 2, 0, Math.PI * 2, false);
+    if (k.kind === "tube") { const h = new THREE.Path(); h.absarc(0, 0, k.d_in / 2, 0, Math.PI * 2, true); s.holes.push(h); }
+    geo = new THREE.ExtrudeGeometry(s, { depth: k.h, bevelEnabled: false, curveSegments: 40 });
+    if (k.axis === "y") geo.rotateX(-Math.PI / 2);
+    if (k.axis === "x") geo.rotateY(Math.PI / 2);
+  }
+  const mat = new THREE.MeshStandardMaterial({ color: k.c, roughness: 0.55, metalness: k.c === "#c8a24a" || k.c === "#b8bcc2" ? 0.6 : 0.05 });
+  if (k.glow) { mat.emissive = new THREE.Color(k.c); mat.emissiveIntensity = 0.9; }
+  const mesh = new THREE.Mesh(geo, mat);
+  if (k.kind === "box" || k.kind === "sphere") mesh.position.set(...k.p);
+  else mesh.position.set(...k.p);
+  mesh.userData.name = k.name;
+  if (k.glow) leds.push(mesh);
+  return mesh;
+}
+
+// ---------- Aufbau mit Gruppen fuers Auseinanderziehen
+const model = new THREE.Group(); scene.add(model);
+const dir = {}; DATA.panels.forEach(p => dir[p.key] = new THREE.Vector3(...p.N));
+dir.fest = new THREE.Vector3(); dir.figur = new THREE.Vector3(0, 0, 1.8);
+const groups = {};
+function grp(key) {
+  if (!groups[key]) { groups[key] = { panel: new THREE.Group(), parts: new THREE.Group() }; model.add(groups[key].panel, groups[key].parts); }
+  return groups[key];
+}
+const panelMeshes = [], partMeshes = [];
+DATA.panels.forEach(p => { const g = panelMesh(p); grp(p.key).panel.add(g); g.traverse(o => o.isMesh && panelMeshes.push(o)); });
+DATA.parts.forEach(k => { const m = partMesh(k); grp(k.g).parts.add(m); partMeshes.push(m); m.userData.group = k.g; });
+
+// Boden-Schatten
+const floor = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.08 }));
+floor.position.z = -4.5; scene.add(floor);
+
+function applyExplode(e) {
+  for (const key in groups) {
+    const v = (dir[key] || new THREE.Vector3()).clone().multiplyScalar(e * 80);
+    groups[key].panel.position.copy(v); groups[key].parts.position.copy(key === "fest" ? new THREE.Vector3() : v);
+  }
+  floor.position.z = -4.5 - e * 80;
+}
+
+// ---------- Bedienung
+const explode = $("explode"), ghost = $("ghost"), inner = $("inner"), figure = $("figure");
+explode.addEventListener("input", () => applyExplode(+explode.value));
+ghost.addEventListener("change", () => {
+  [woodFace, woodEdge].forEach(m => { m.transparent = ghost.checked; m.opacity = ghost.checked ? 0.2 : 1; m.depthWrite = !ghost.checked; m.needsUpdate = true; });
+});
+function visibility() { partMeshes.forEach(m => m.visible = m.userData.group === "figur" ? figure.checked : inner.checked); }
+inner.addEventListener("change", visibility); figure.addEventListener("change", visibility);
+
+const VIEWS = { iso: [330, -420, 300], front: [0, -620, 75], top: [0, -40, 640], back: [-40, 620, 110] };
+const target = new THREE.Vector3(0, 0, 65);
+let tween = null;
+function setView(name, instant) {
+  const to = new THREE.Vector3(...VIEWS[name]);
+  if (instant || reduceMotion) { camera.position.copy(to); controls.target.copy(target); return; }
+  tween = { from: camera.position.clone(), to, t0: performance.now(), fromT: controls.target.clone() };
+}
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+setView("iso", true);
+
+// Legende
+const legend = $("legend"); const seen = new Map();
+DATA.parts.forEach(k => { if (!seen.has(k.name)) seen.set(k.name, k); });
+let lastG = null, active = null; const legendBtns = [];
+[...seen.values()].sort((a, b) => Object.keys(GROUP_NAMES).indexOf(a.g) - Object.keys(GROUP_NAMES).indexOf(b.g)).forEach(k => {
+  if (k.g !== lastG) { legend.insertAdjacentHTML("beforeend", `<div class="grp">${GROUP_NAMES[k.g]}</div>`); lastG = k.g; }
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<i style="background:${k.c}"></i><span>${k.name}</span>`;
+  b.addEventListener("click", () => highlight(active === k.name ? null : k.name));
+  b.dataset.name = k.name; legend.appendChild(b); legendBtns.push(b);
+});
+const pick = $("pick");
+function highlight(name) {
+  active = name;
+  partMeshes.forEach(m => {
+    const on = name && m.userData.name === name;
+    if (!m.material.userData.base) m.material.userData.base = { e: m.material.emissive.clone(), i: m.material.emissiveIntensity };
+    const base = m.material.userData.base;
+    if (on) { m.material.emissive.set(getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()); m.material.emissiveIntensity = 0.6; }
+    else { m.material.emissive.copy(base.e); m.material.emissiveIntensity = base.i; }
+  });
+  legendBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.name === name)));
+  pick.hidden = !name; if (name) pick.textContent = name;
+}
+
+// Antippen in der Szene
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const pool = [...partMeshes.filter(m => m.visible), ...(ghost.checked ? [] : panelMeshes)];
+  const hit = ray.intersectObjects(pool, false)[0];
+  if (!hit) { highlight(null); return; }
+  if (partMeshes.includes(hit.object)) highlight(hit.object.userData.name);
+  else { highlight(null); pick.hidden = false; pick.textContent = hit.object.userData.name; }
+});
+
+// STL nur in der lokalen Datei (im Artifact-Viewer sind Downloads gesperrt)
+if (location.protocol === "file:") {
+  const b = $("stl"); b.hidden = false;
+  b.addEventListener("click", () => {
+    const data = new THREE.STLExporter().parse(model, { binary: true });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: "model/stl" }));
+    a.download = "musikbox-gehaeuse.stl"; a.click();
+  });
+}
+
+// ---------- Rendern
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize();
+const hsl = new THREE.Color();
+function frame(now) {
+  if (tween) {
+    const t = Math.min(1, (now - tween.t0) / 550), s = t * t * (3 - 2 * t);
+    camera.position.lerpVectors(tween.from, tween.to, s); controls.target.lerpVectors(tween.fromT, target, s);
+    if (t >= 1) tween = null;
+  }
+  if (!reduceMotion) leds.forEach((m, i) => {
+    hsl.setHSL(((i / leds.length) + now / 9000) % 1, 0.85, 0.62);
+    m.material.emissive.copy(hsl); m.material.color.copy(hsl);
+    if (m.material.userData.base) m.material.userData.base.e.copy(hsl);
+  });
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>

@@ -111,11 +111,50 @@ static void test_misc() {
     CHECK(util::clamp_int(-3, 0, 20) == 0);
 }
 
+static void test_bt() {
+    CHECK(util::is_bt_mac("00:1a:7D:da:71:13"));
+    CHECK(!util::is_bt_mac("00:1a:7d:da:71"));
+    CHECK(!util::is_bt_mac("00-1a-7d-da-71-13"));
+    CHECK(!util::is_bt_mac("00:1a:7d:da:71:1g"));
+
+    util::BtLine l;
+    CHECK(util::parse_bt_line("READY bt_bridge 1.0\r\n", l));
+    CHECK_EQ(l.kind, "READY");
+    CHECK_EQ(l.text, "bt_bridge 1.0");
+
+    CHECK(util::parse_bt_line("FOUND 00:1a:7d:da:71:13 -61 JBL JR310BT", l));
+    CHECK_EQ(l.mac, "00:1a:7d:da:71:13");
+    CHECK(l.number == -61);
+    CHECK_EQ(l.text, "JBL JR310BT");
+    CHECK(util::parse_bt_line("FOUND 00:1a:7d:da:71:13 -70", l));
+    CHECK_EQ(l.text, "");
+    CHECK(!util::parse_bt_line("FOUND 00:1a:7d:da:71:13 laut Name", l));
+    CHECK(!util::parse_bt_line("FOUND kaputt -61 Name", l));
+
+    CHECK(util::parse_bt_line("STATE connected 00:1a:7d:da:71:13", l));
+    CHECK_EQ(l.word, "connected");
+    CHECK_EQ(l.mac, "00:1a:7d:da:71:13");
+    CHECK(util::parse_bt_line("STATE idle", l));
+    CHECK_EQ(l.word, "idle");
+    CHECK_EQ(l.mac, "");
+    CHECK(!util::parse_bt_line("STATE", l));
+    CHECK(!util::parse_bt_line("STATE connected xx", l));
+
+    CHECK(util::parse_bt_line("KEY playpause", l));
+    CHECK_EQ(l.word, "playpause");
+    CHECK(!util::parse_bt_line("KEY", l));
+    CHECK(util::parse_bt_line("SCAN_END", l));
+    CHECK(util::parse_bt_line("ERR Verbindung fehlgeschlagen", l));
+    CHECK_EQ(l.text, "Verbindung fehlgeschlagen");
+    CHECK(!util::parse_bt_line("HALLO", l));
+}
+
 int main() {
     test_spotify_uri();
     test_url();
     test_base64();
     test_misc();
+    test_bt();
     std::printf("%d bestanden, %d fehlgeschlagen\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;
 }

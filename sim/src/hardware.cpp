@@ -147,6 +147,7 @@ esp_err_t gpio_config(const gpio_config_t*) { return ESP_OK; }
 esp_err_t gpio_set_level(gpio_num_t pin, uint32_t level) {
     if (pin == CONFIG_MB_PN5180_NSS) s_pn5180.nss(level ? 1 : 0);
     else if (pin == CONFIG_MB_PN5180_RST) s_pn5180.reset_pin(level ? 1 : 0);
+    else if (pin == CONFIG_MB_BT_EN) sim::bt_set_power(level != 0);
     else if (pin == CONFIG_MB_AMP_ENABLE) {
         std::lock_guard<std::mutex> lock(sim::mutex());
         sim::state().amp_on = level != 0;
@@ -161,7 +162,6 @@ int gpio_get_level(gpio_num_t pin) {
     if (pin == CONFIG_MB_BTN_PLAY) return st.btn_play ? 0 : 1;   // Tasten sind aktiv LOW
     if (pin == CONFIG_MB_BTN_NEXT) return st.btn_next ? 0 : 1;
     if (pin == CONFIG_MB_BTN_PREV) return st.btn_prev ? 0 : 1;
-    if (pin == CONFIG_MB_HEADPHONE_DETECT) return st.headphone ? 0 : 1;
     return 1;
 }
 

@@ -70,7 +70,7 @@ void save_state() {
     std::lock_guard<std::mutex> lock(s_mutex);
     std::ofstream f(data_path("sim_state.txt"));
     f << "tag=" << s_state.tag_on_reader << "\n";
-    f << "headphone=" << (s_state.headphone ? 1 : 0) << "\n";
+    for (const auto& h : s_state.headsets) f << "headset=" << h.mac << "|" << (h.on ? 1 : 0) << "\n";
     f << "battery=" << s_state.battery_mv << "\n";
     for (const auto& fig : s_state.figures) f << "figure=" << fig.uid << "|" << fig.label << "\n";
 }
@@ -78,6 +78,7 @@ void save_state() {
 void load_state() {
     std::lock_guard<std::mutex> lock(s_mutex);
     s_state.figures.clear();
+    s_state.headsets = {{"00:1b:66:a1:10:01", "Kinderkopfhoerer", true}, {"00:1b:66:a1:10:02", "Papas Kopfhoerer", false}};
     std::ifstream f(data_path("sim_state.txt"));
     std::string line;
     while (std::getline(f, line)) {
@@ -85,7 +86,12 @@ void load_state() {
         if (eq == std::string::npos) continue;
         std::string k = line.substr(0, eq), v = line.substr(eq + 1);
         if (k == "tag") s_state.tag_on_reader = v;
-        else if (k == "headphone") s_state.headphone = v == "1";
+        else if (k == "headset") {
+            size_t bar = v.find('|');
+            for (auto& h : s_state.headsets) {
+                if (h.mac == v.substr(0, bar)) h.on = bar != std::string::npos && v.substr(bar + 1) == "1";
+            }
+        }
         else if (k == "battery") s_state.battery_mv = atoi(v.c_str());
         else if (k == "figure") {
             size_t bar = v.find('|');

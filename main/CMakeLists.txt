@@ -20,6 +20,7 @@ idf_component_register(
         "spotify_api.cpp"
         "spotify_control.cpp"
         "web_ui.cpp"
+        "bt_link.cpp"
     INCLUDE_DIRS "."
     EMBED_TXTFILES "web/index.html"
     REQUIRES
@@ -29,6 +30,7 @@ idf_component_register(
         esp_driver_sdmmc
         esp_driver_gpio
         esp_driver_pcnt
+        esp_driver_uart
         esp_adc
         esp_wifi
         esp_netif

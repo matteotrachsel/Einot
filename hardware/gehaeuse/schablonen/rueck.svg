@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="194mm" height="177mm" viewBox="0 0 194 177" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12.0" y="7" font-size="4.2" font-weight="bold">Musikbox – Rückwand 170 x 131 mm, Ansicht von AUSSEN</text>
+<text x="12.0" y="12" font-size="2.8">In Originalgroesse drucken (100 %, nicht anpassen). Kontrollmass: Balken unten = 50 mm.</text>
+<rect x="12.0" y="26.0" width="170" height="131" fill="none" stroke="#000" stroke-width="0.35"/>
+<rect x="35" y="124" width="24" height="16" rx="2" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="35" y="143.5" font-size="2.4" fill="#c0392b">Absenkung innen 24x16, 6 tief</text>
+<rect x="40.5" y="128.25" width="13" height="7.5" rx="3" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M45 132H49M47 130V134" stroke="#000" stroke-width="0.15"/>
+<text x="55" y="133" font-size="2.6">USB-C 13x7,5 <tspan fill="#555">(x 35 / y 25)</tspan></text>
+<rect x="35" y="95" width="24" height="14" rx="2" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="35" y="112.5" font-size="2.4" fill="#c0392b">Absenkung innen 24x14, 6 tief</text>
+<rect x="40.5" y="100.75" width="13" height="2.5" rx="1" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M45 102H49M47 100V104" stroke="#000" stroke-width="0.15"/>
+<text x="55" y="103" font-size="2.6">microSD 13x2,5 (optional) <tspan fill="#555">(x 35 / y 55)</tspan></text>
+<circle cx="137" cy="57" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M135 57H139M137 55V59" stroke="#000" stroke-width="0.15"/>
+<text x="141.75" y="58" font-size="2.6">Kippschalter Ø6,5 <tspan fill="#555">(x 125 / y 100)</tspan></text>
+<circle cx="137" cy="57" r="8" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="129" y="68.5" font-size="2.4" fill="#c0392b">Ansenkung innen Ø16, 6 tief</text>
+<path d="M12.0 172h50" stroke="#000" stroke-width="0.5"/><text x="64.0" y="173" font-size="2.8">50 mm</text>
+<text x="87" y="173" font-size="2.6" fill="#c0392b">gestrichelt rot = Tasche/Absenkung, nicht durchbohren</text>
+</svg>

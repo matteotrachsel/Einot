@@ -11,7 +11,7 @@ Schritte:
   ses      geroutete Leiterbahnen (.ses) importieren, GND-Flaechen fuellen, speichern
 Ohne Argument: nur "place".
 
-Koordinaten in mm, Platinenecke oben links = (0, 0), Platine 100 x 80 mm.
+Koordinaten in mm, Platinenecke oben links = (0, 0), Platine 99,5 x 99,5 mm.
 """
 import os
 import sys
@@ -28,7 +28,7 @@ PCB = os.path.join(KICAD_DIR, "musikbox-traeger.kicad_pcb")
 DSN = os.path.join(KICAD_DIR, "musikbox-traeger.dsn")
 SES = os.path.join(KICAD_DIR, "musikbox-traeger.ses")
 OX, OY = 50.0, 50.0          # Lage der Platinenecke auf dem Blatt
-W, H, R_CORNER = 99.5, 80.0, 2.0     # unter 100 x 100 mm (JLCPCB-Aktionspreis)
+W, H, R_CORNER = 99.5, 99.5, 2.0     # unter 100 x 100 mm (JLCPCB-Aktionspreis)
 SILK_W = 0.15                 # JLCPCB: Bestueckungsdruck mindestens 6 mil
 
 # Ref: (x, y, Drehung in Grad gegen den Uhrzeigersinn)
@@ -43,7 +43,7 @@ PLACE = {
     "R8": (20.62, 44.0, 180), "C8": (13.0, 47.0, 0),
     # Spalte B (Signale von J3): Akku-Teiler, Pull-ups SD, 5-V-Freigabe
     "R1": (24.5, 6.0, 0), "R2": (32.12, 9.0, 180), "C7": (32.12, 12.0, 180),
-    "R13": (24.5, 15.0, 0), "R3": (32.12, 18.0, 180), "R6": (24.5, 21.0, 0),
+    "R3": (32.12, 18.0, 180), "R6": (24.5, 21.0, 0),
     "R7": (24.5, 24.0, 0), "R5": (32.12, 27.0, 180),
     # Stromversorgung oben rechts
     "U2": (46.0, 18.0, 90), "U3": (61.0, 18.0, 90),
@@ -52,17 +52,19 @@ PLACE = {
     "J1": (78.0, 4.0, 0), "J2": (86.0, 4.0, 90),
     "TP1": (85.0, 20.0, 0), "TP2": (88.7, 20.0, 0), "TP3": (92.4, 20.0, 0), "TP4": (96.1, 20.0, 0),
     # Verstaerker (Modul ragt nach oben bis y = 30)
-    "U4": (44.0, 50.0, 90), "C1": (64.5, 56.5, 0), "JP2": (50.0, 55.0, 90),
+    "U4": (44.0, 50.0, 90), "C1": (65.0, 48.0, 0), "JP2": (50.0, 55.0, 90),
     # LED-Pegelwandler
     "U5": (74.0, 28.0, 0), "C4": (77.0, 24.5, 0), "R4": (81.5, 47.0, 0),
     # Stecker rechter Rand (Pins nach unten)
-    "J5": (96.0, 30.0, 270), "J8": (96.0, 41.0, 270), "J9": (96.0, 60.0, 270),
-    "R14": (81.0, 64.0, 0), "R15": (81.0, 67.0, 0),
+    "J5": (96.0, 30.0, 270),
+    # Bluetooth-Modul ESP32-DevKitC V4 quer unten rechts: Pin 1 rechts, Antenne ragt ueber den rechten Rand,
+    # USB zeigt nach links (frei zugaenglich zum Flashen). Leisten bei y = 60 und y = 85,4.
+    "U6": (97.3, 60.0, 270), "C13": (53.5, 64.0, 0),
     # Stecker unterer Rand
-    "J6": (11.0, 74.0, 0), "J7": (25.0, 74.0, 0), "J3": (44.0, 74.0, 90), "JP1": (40.0, 64.0, 90),
-    "J4": (64.0, 74.0, 0), "J10": (80.0, 74.0, 0),
+    "J6": (11.0, 94.0, 0), "J7": (25.0, 94.0, 0), "J3": (39.0, 93.5, 90), "JP1": (40.0, 84.0, 90),
+    "J4": (62.0, 94.0, 0),
     # Befestigung
-    "H1": (4.0, 4.0, 0), "H2": (96.0, 4.0, 0), "H3": (4.0, 76.0, 0), "H4": (96.0, 76.0, 0),
+    "H1": (4.0, 4.0, 0), "H2": (96.0, 4.0, 0), "H3": (4.0, 95.5, 0), "H4": (96.0, 95.5, 0),
 }
 
 # Platz fuer aufgesteckte Module (Bestueckungsdruck): Ref -> (x0, y0, x1, y1, Text)
@@ -75,23 +77,22 @@ MODULE_OUTLINES = {
 LABELS = [  # (Text, x, y, Groesse[, Drehung])  Steckerbeschriftung enthaelt die Referenz
     ("J1 AKKU P+ P-", 79.2, 9.6, 0.8),
     ("J2 SCHALTER", 87.3, 7.0, 0.8),
-    ("J3 RFID", 49.0, 66.9, 1.0),
-    ("J4 SD 3V3 G CLK CMD D0", 69.0, 69.6, 0.8),
+    ("J3 RFID", 44.0, 86.4, 1.0),
+    ("J4 SD 3V3 G CLK CMD D0", 67.0, 89.6, 0.8),
     ("J5 LED 5V DIN G", 91.0, 32.5, 0.8, 90),
-    ("J8 5V G BCK DIN LCK SCK", 91.0, 47.25, 0.8, 90),
-    ("J9 L G R", 91.0, 62.5, 0.8, 90),
-    ("J10 KOPFH L R G DET", 83.75, 69.6, 0.8),
-    ("J6 PLAY NEXT PREV G", 14.75, 69.6, 0.8),
-    ("J7 DREH A C B", 27.5, 69.6, 0.8),
-    ("JP1 3V3 RFID", 41.3, 61.4, 0.8),
+    ("J6 PLAY NEXT PREV G", 14.75, 89.6, 0.8),
+    ("J7 DREH A C B", 27.5, 89.6, 0.8),
+    ("JP1 3V3 RFID", 41.3, 81.4, 0.8),
+    ("U6 BLUETOOTH", 74.0, 66.0, 1.0),
     ("JP2 12dB", 51.3, 57.6, 0.8),
     ("VSYS 3V3 5V GND", 90.55, 23.0, 0.8),
     ("ANTENNE: kein Kupfer", 23.0, 0.9, 0.8),
+    ("ANTENNE", 98.4, 72.7, 0.8, 90),
 ]
 # Rueckseite (gespiegelt), dort ist Platz
 LABELS_BACK = [
-    ("Musikbox Traeger v1.0", 66.0, 61.5, 1.5),
-    ("github.com/matteotrachsel/Einot", 66.0, 64.0, 1.0),
+    ("Musikbox Traeger v1.1", 24.0, 72.0, 1.5),
+    ("github.com/matteotrachsel/Einot", 24.0, 74.5, 1.0),
 ]
 
 
@@ -208,7 +209,7 @@ def add_gnd_zones(board, gnd):
             z.SetLocalClearance(mm(0.3))
         except TypeError:
             pass  # neuere API erwartet optional<int>; Projektregel 0,25 mm greift
-        z.SetMinThickness(mm(0.25))
+        z.SetMinThickness(mm(0.3))   # 0,25 liess bei U1 Engstellen < 0,2 mm stehen (DRC connection_width)
         z.SetThermalReliefGap(mm(0.5))
         z.SetThermalReliefSpokeWidth(mm(0.5))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
@@ -221,10 +222,17 @@ def add_gnd_zones(board, gnd):
 # 6,5 mm ueber Pin 1, also bei y = -4,5. Die Antenne ragt damit ueber den Platinenrand, ihr unteres
 # Ende (~6 mm Antennenlaenge -> y ~ 1,5) liegt aber noch ueber der Platine. Sperrflaeche mit Reserve
 # bis y = 3, seitlich zwischen den Buchsenleisten (deren Pads bleiben ausserhalb).
-ANTENNA_KEEPOUT = (12.5, 0.0, 33.0, 3.0)
+# U6 (ESP32-DevKitC V4, um 270 Grad gedreht): Antenne zeigt nach rechts ueber den Rand. Pin 1 liegt bei x = 97,3,
+# das Modul ragt ca. 7 mm darueber hinaus; Sperrflaeche vom Pin-1-Ende bis zum Rand, zwischen den Leisten.
+ANTENNA_KEEPOUTS = [(12.5, 0.0, 33.0, 3.0), (95.5, 62.5, 99.5, 82.9)]
 
 
-def add_keepout(board):
+def add_keepouts(board):
+    for i, rect in enumerate(ANTENNA_KEEPOUTS):
+        add_keepout(board, rect, "Antenne" if i == 0 else f"Antenne {i + 1}")
+
+
+def add_keepout(board, rect, name):
     """Kein Kupfer (Flaechen, Bahnen, Vias) unter dem Teil der Antenne, der ueber der Platine liegt."""
     z = pcbnew.ZONE(board)
     z.SetIsRuleArea(True)
@@ -240,8 +248,8 @@ def add_keepout(board):
     ls.AddLayer(pcbnew.F_Cu)
     ls.AddLayer(pcbnew.B_Cu)
     z.SetLayerSet(ls)
-    z.SetZoneName("Antenne")
-    x0, y0, x1, y1 = ANTENNA_KEEPOUT
+    z.SetZoneName(name)
+    x0, y0, x1, y1 = rect
     zone_points(z, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
     board.Add(z)
 
@@ -350,7 +358,7 @@ def place(board):
         add_text(board, text, x, y, size, *rot)
     for text, x, y, size in LABELS_BACK:
         add_text(board, text, x, y, size, layer=pcbnew.B_SilkS)
-    add_keepout(board)
+    add_keepouts(board)
     add_gnd_zones(board, nets["GND"])
 
 
@@ -366,7 +374,7 @@ def fill_and_save(board, path):
 
 # GND-Stitching: verbindet die GND-Flaechen oben und unten am Rand und bei den Modulen
 VIA_D, VIA_DRILL = 0.8, 0.4
-STITCH_NEAR = ("U1", "U2", "U3", "U4", "U5", "J3", "J4")
+STITCH_NEAR = ("U1", "U2", "U3", "U4", "U5", "U6", "J3", "J4")
 STITCH_CLEAR = 0.35      # Kupferabstand zu fremden Netzen (Regel 0,25 mm + Reserve)
 STITCH_SPACING = 4.0     # Mindestabstand zwischen zwei Stitching-Vias
 EDGE_INSET = 1.4         # Via-Mitte zum Platinenrand (Rand-Regel 0,3 mm + Radius + Reserve)
@@ -405,7 +413,6 @@ def add_stitching(board):
     gnd = board.FindNet("GND")
     r = mm(VIA_D / 2)
     clear = mm(STITCH_CLEAR)
-    ka = ANTENNA_KEEPOUT
     obstacles = []   # (Form, Abstand)
     for t in board.GetTracks():
         layers = (pcbnew.F_Cu, pcbnew.B_Cu) if t.GetClass() == "PCB_VIA" else (t.GetLayer(),)
@@ -438,7 +445,7 @@ def add_stitching(board):
         cx, cy = min(max(x, R_CORNER), W - R_CORNER), min(max(y, R_CORNER), H - R_CORNER)
         if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 > R_CORNER - EDGE_INSET:
             continue
-        if ka[0] - 1.0 <= x <= ka[2] + 1.0 and y <= ka[3] + 1.0:
+        if any(k[0] - 1.0 <= x <= k[2] + 1.0 and k[1] - 1.0 <= y <= k[3] + 1.0 for k in ANTENNA_KEEPOUTS):
             continue
         if any((x - px) ** 2 + (y - py) ** 2 < STITCH_SPACING ** 2 for px, py in placed):
             continue
