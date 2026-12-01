@@ -99,7 +99,7 @@ std::string state_json() {
           << (h.on ? "true" : "false") << ",\"connected\":" << (h.mac == s.bt_connected ? "true" : "false") << "}";
     }
     o << "],\"bt_state\":\"" << json_escape(s.bt_state) << "\",\"sleeping\":" << (s.sleeping ? "true" : "false")
-      << ",\"battery_mv\":" << s.battery_mv << ",\"amp\":" << (s.amp_on ? "true" : "false") << ",\"audio\":\""
+      << ",\"battery_mv\":" << s.battery_mv << ",\"amp\":" << (s.amp_on ? "true" : "false") << ",\"jack\":" << (s.jack ? "true" : "false") << ",\"audio\":\""
       << json_escape(s.audio_backend) << "\",\"audio_active\":" << (s.audio_active ? "true" : "false")
       << ",\"audio_peak\":" << s.audio_peak << ",\"browser_audio\":" << (s.browser_audio ? "true" : "false")
       << ",\"mp3_count\":" << mp3 << ",\"fw_port\":" << firmware_http_port() << ",\"log\":[";
@@ -124,6 +124,9 @@ bool do_action(const std::string& what, const std::string& query) {
         turn_encoder(atoi(param(query, "d").c_str()));
     } else if (what == "headset") {
         bt_headset_power(param(query, "mac"), param(query, "on") == "1");
+    } else if (what == "jack") {
+        std::lock_guard<std::mutex> lock(mutex());
+        state().jack = param(query, "on") == "1";
     } else if (what == "hskey") {
         return bt_headset_key(param(query, "key"));
     } else if (what == "testtone") {
@@ -171,7 +174,7 @@ void panel_dispatch(const HttpRequest& req, HttpResponse& resp) {
 
 const char* HELP =
     "Befehle: 1..9 Figur auflegen | r Figur weg | p Play kurz | P Play lang | n Vor | b Zurueck |\n"
-    "         + / - Lautstaerke | h Kopfhoerer 1 an/aus | k <taste> Kopfhoerer-Taste | t Testton | bat <mV> | wait <ms> | q Ende | ? Hilfe";
+    "         + / - Lautstaerke | h Kopfhoerer 1 an/aus | j Klinke ein/aus | k <taste> Kopfhoerer-Taste | t Testton | bat <mV> | wait <ms> | q Ende | ? Hilfe";
 
 void console_command(const std::string& raw) {
     std::string line = raw;
@@ -211,6 +214,11 @@ void console_command(const std::string& raw) {
             }
         }
         if (!mac.empty()) bt_headset_power(mac, on);
+    } else if (cmd == "j") {
+        std::lock_guard<std::mutex> lock(mutex());
+        state().jack = !state().jack;
+        printf("Kopfhoererbuchse: %s\n", state().jack ? "eingesteckt" : "leer");
+        fflush(stdout);
     } else if (cmd == "k") {
         std::string key;
         in >> key;

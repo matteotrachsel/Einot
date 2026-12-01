@@ -46,6 +46,9 @@ PARTS = [
     ("J5", "LED", xh(3), "WS2812-Ring", "24 LEDs"),
     ("J6", "TASTEN", xh(4), "Play / Vor / Zurueck gegen GND", "3 Taster"),
     ("J7", "DREHGEBER", xh(3), "EC11: A, C (GND), B", "EC11"),
+    ("J8", "DAC", xh(6), "PCM5102A-Modul fuer die Kopfhoererbuchse (Pinfolge wie GY-PCM5102 pruefen: VIN GND LCK DIN BCK SCK)", "GY-PCM5102, Loetbruecke XSMT (H3L) auf H"),
+    ("J9", "DAC-AUSGANG", xh(3), "Linienausgang des DAC-Moduls: L / G / R", "Kabel vom Modul"),
+    ("J10", "KLINKE", xh(4), "3,5-mm-Einbaubuchse (Vorderwand): Spitze L, Ring R, Schaft GND, Schaltkontakt", "Stereo-Einbaubuchse mit isoliertem Schaltkontakt"),
     ("JP1", "RFID-3V3", hdr(2), "Jumper: 3,3 V zum PN5180 (offen bei Modulen mit eigenem 3,3-V-Regler)", "Jumper gesteckt"),
     ("JP2", "GAIN-12dB", hdr(2), "Jumper: GAIN an GND = 12 dB (offen = 9 dB)", "offen"),
     ("R1", "470k", FP_R, "Akku-Teiler oben", "1 %"),
@@ -60,6 +63,8 @@ PARTS = [
     ("R10", "10k", FP_R, "Pull-up Taste Zurueck", ""),
     ("R11", "10k", FP_R, "Pull-up Drehgeber A", ""),
     ("R12", "10k", FP_R, "Pull-up Drehgeber B", ""),
+    ("R13", "220", FP_R, "Kopfhoerer links: Serienwiderstand begrenzt Pegel und Strom", "1 %"),
+    ("R14", "220", FP_R, "Kopfhoerer rechts: Serienwiderstand begrenzt Pegel und Strom", "1 %"),
     ("C1", "470u 10V", FP_CP8, "Pufferelko Akkuschiene (Verstaerker)", "Low-ESR"),
     ("C2", "10u", FP_C, "Akkuschiene keramisch", "X5R/X7R, 10 V"),
     ("C3", "100u 10V", FP_CP63, "Puffer 5-V-Schiene (LED-Ring, PN5180)", ""),
@@ -103,7 +108,7 @@ NETS = {
             ("J5", "3"), ("J6", "4"), ("J7", "2"), bt("GND"), bt("GND2"), bt("GND3"), ("C13", "2"),
             ("JP2", "2"), ("R2", "2"), ("R3", "2"), ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"),
             ("C5", "2"), ("C6", "2"), ("C7", "2"), ("C8", "2"), ("C9", "2"), ("C10", "2"), ("C11", "2"),
-            ("C12", "2"), ("TP4", "1"),
+            ("C12", "2"), ("TP4", "1"), ("J8", "2"), ("J8", "6"), ("J9", "2"), ("J10", "3"),
             ("H1", "1"), ("H2", "1"), ("H3", "1"), ("H4", "1")],   # Befestigung durchkontaktiert (JLCPCB-DFM: kein NPTH ohne Pad)
     "VBAT_IN": [("J1", "1"), ("J2", "1")],
     "VSYS": [("J2", "2"), ("U2", "1"), ("U2", "2"), ("U3", "2"), ("U4", "7"), ("R1", "1"), ("C1", "1"),
@@ -112,14 +117,14 @@ NETS = {
              ("R9", "1"), ("R10", "1"), ("R11", "1"), ("R12", "1"), ("C5", "1"), ("C6", "1"),
              ("TP2", "1")],
     "+3V3_RFID": [("JP1", "2"), ("J3", "3")],
-    "+5V_SW": [("U3", "4"), ("J3", "1"), ("J5", "1"), bt("5V"), ("C13", "1"), ("U5", "14"), ("U5", "4"), ("U5", "10"),
+    "+5V_SW": [("U3", "4"), ("J3", "1"), ("J5", "1"), bt("5V"), ("C13", "1"), ("J8", "1"), ("U5", "14"), ("U5", "4"), ("U5", "10"),
                ("U5", "13"), ("C3", "1"), ("C4", "1"), ("TP3", "1")],
     "PWR5V_EN": [j3(6), ("U3", "1"), ("R3", "1")],
     "BAT_SENSE": [j3(4), ("R1", "2"), ("R2", "1"), ("C7", "1")],
-    # I2S geht parallel an Verstaerker und Bluetooth-Modul (dort I2S-Slave-Eingang)
-    "I2S_BCLK": [j1(4), ("U4", "2"), bt("26")],
-    "I2S_LRCK": [j1(5), ("U4", "1"), bt("25")],
-    "I2S_DOUT": [j1(6), ("U4", "3"), bt("33")],
+    # I2S geht parallel an Verstaerker, Bluetooth-Modul (dort I2S-Slave-Eingang) und DAC fuer die Klinke
+    "I2S_BCLK": [j1(4), ("U4", "2"), bt("26"), ("J8", "5")],
+    "I2S_LRCK": [j1(5), ("U4", "1"), bt("25"), ("J8", "3")],
+    "I2S_DOUT": [j1(6), ("U4", "3"), bt("33"), ("J8", "4")],
     "AMP_EN": [j1(7), ("U4", "5")],
     "AMP_GAIN": [("U4", "4"), ("JP2", "1")],
     "ENC_A": [j1(8), ("J7", "1"), ("R11", "2"), ("C11", "1")],
@@ -141,13 +146,20 @@ NETS = {
     "BT_TX": [j3(17), bt("18")],
     "BT_RX": [j3(5), bt("19")],
     "BT_EN": [j3(16), bt("EN")],
+    # Kopfhoererbuchse: DAC -> 220 Ohm -> Buchse. Schaltkontakt gegen GND, interner Pull-up (GPIO3):
+    # ohne Stecker geschlossen (low), mit Stecker offen (high). Kein externer Pull-up -> kein Ruhestrom im Tiefschlaf
+    "HP_DET": [j1(13), ("J10", "4")],
+    "DAC_L": [("J9", "1"), ("R13", "1")],
+    "DAC_R": [("J9", "3"), ("R14", "1")],
+    "HP_L": [("R13", "2"), ("J10", "1")],
+    "HP_R": [("R14", "2"), ("J10", "2")],
     "LED_DATA_3V3": [j3(18), ("U5", "2")],
     "LED_DATA_5V": [("U5", "3"), ("R4", "1")],
     "LED_DIN": [("R4", "2"), ("J5", "2")],
 }
 
 # Bewusst offene Pads (fuer die Pruefung unten)
-UNCONNECTED = {("U1", str(p)) for p in (3, 13, 14, 21)} | {j3(p) for p in (2, 3, 10, 11, 12, 13, 14, 15, 19, 20)} \
+UNCONNECTED = {("U1", str(p)) for p in (3, 14, 21)} | {j3(p) for p in (2, 3, 10, 11, 12, 13, 14, 15, 19, 20)} \
     | {("U5", "6"), ("U5", "8"), ("U5", "11")}     | {bt(n) for n in DEVKIT32_PINS if n not in ("EN", "5V", "GND", "GND2", "GND3", "25", "26", "33", "18", "19")}
 
 PAD_COUNT = {}
@@ -192,7 +204,7 @@ def write_netlist(path):
            '    (tool "gen_netlist.py")',
            '    (sheet (number "1") (name "/") (tstamps "/")',
            '      (title_block (title "Musikbox Traegerplatine") (company "") (rev "1.0") (date "") (source "")',
-           '        (comment (number "1") (value "Module: ESP32-S3-DevKitC-1, ESP32-DevKitC V4, Pololu S7V8F3/U1V11F5, MAX98357A")))))',
+           '        (comment (number "1") (value "Module: ESP32-S3-DevKitC-1, ESP32-DevKitC V4, Pololu S7V8F3/U1V11F5, MAX98357A, PCM5102A")))))',
            '  (components']
     for ref, val, fp, descr, note in PARTS:
         ts = uuid.uuid5(NS, ref)
@@ -294,6 +306,11 @@ CABLE_FAR = {
     ("J5", "1"): "LED-Ring 5V/VCC", ("J5", "2"): "LED-Ring DIN (Eingang, nicht DOUT)", ("J5", "3"): "LED-Ring GND",
     ("J6", "1"): "Taster Play (andere Seite an J6.4)", ("J6", "2"): "Taster Vor", ("J6", "3"): "Taster Zurueck", ("J6", "4"): "gemeinsame Masse der Taster",
     ("J7", "1"): "EC11 A", ("J7", "2"): "EC11 C (Mitte)", ("J7", "3"): "EC11 B",
+    ("J8", "1"): "PCM5102 VIN (5 V, Modul hat eigenen 3,3-V-Regler)", ("J8", "2"): "PCM5102 GND", ("J8", "3"): "PCM5102 LCK",
+    ("J8", "4"): "PCM5102 DIN", ("J8", "5"): "PCM5102 BCK", ("J8", "6"): "PCM5102 SCK (an GND: interne PLL)",
+    ("J9", "1"): "PCM5102 Ausgang L", ("J9", "2"): "PCM5102 Ausgang AGND", ("J9", "3"): "PCM5102 Ausgang R",
+    ("J10", "1"): "Buchse Spitze (L)", ("J10", "2"): "Buchse Ring (R)", ("J10", "3"): "Buchse Schaft (GND) und eine Seite des Schaltkontakts",
+    ("J10", "4"): "Buchse Schaltkontakt, andere Seite (ohne Stecker geschlossen)",
 }
 
 

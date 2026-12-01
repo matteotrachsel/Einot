@@ -88,6 +88,8 @@ static const char PANEL_HTML[] = R"HTML(<!DOCTYPE html>
         <button class="plain" onclick="act('hskey','key=volup')">Vol +</button>
         <button class="plain" onclick="act('hskey','key=voldown')">Vol &minus;</button>
       </div>
+      <div class="row"><label><input type="checkbox" id="jack" onchange="act('jack','on='+(this.checked?1:0))">
+        Kabelkopfhoerer in der 3,5-mm-Buchse</label></div>
       <div class="hint" style="color:var(--muted);font-size:13px">Koppeln in der Weboberflaeche der Box unter
         "Bluetooth-Kopfhoerer". Der Ton kommt in der Simulation weiter aus dem PC.</div>
       <div class="row">
@@ -148,8 +150,9 @@ async function refresh() {
   document.getElementById('batv').textContent = s.battery_mv;
   document.getElementById('nomp3').style.display = s.mp3_count === 0 ? '' : 'none';
   document.getElementById('amp').textContent = 'Verstaerker ' + (s.amp ? 'an' : 'aus');
+  document.getElementById('jack').checked = s.jack;
   document.getElementById('audio').textContent = 'Audio: ' + (s.browser_audio ? 'Browser' : s.audio) +
-    (s.headsets.some(h => h.connected) ? ' (spielt fuer die Kopfhoerer)' : '');
+    (s.headsets.some(h => h.connected) || s.jack ? ' (spielt fuer die Kopfhoerer)' : '');
   const pct = Math.min(100, Math.round(Math.sqrt(s.audio_peak / 32767) * 100));
   document.getElementById('meter').style.width = (s.audio_active ? pct : 0) + '%';
   document.getElementById('level').textContent = s.audio_active ? (s.audio_peak > 0 ? 'Ton wird erzeugt' : 'still') : 'keine Wiedergabe';

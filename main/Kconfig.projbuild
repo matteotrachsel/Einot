@@ -42,6 +42,13 @@ menu "Musikbox Hardware"
         config MB_AMP_ENABLE
             int "Verstaerker-Enable (SD-Pin MAX98357A), -1 = keiner"
             default 7
+        config MB_HP_DET
+            int "Kopfhoererbuchse: Schaltkontakt (gegen GND, interner Pull-up), -1 = keine Buchse"
+            default 3
+            help
+                3,5-mm-Buchse am PCM5102A-DAC (gleicher I2S-Bus). Der Schaltkontakt ist ohne Stecker
+                geschlossen (LOW) und oeffnet beim Einstecken (HIGH). GPIO3 ist ein Strapping-Pin, wird
+                aber nur bei gesetzter eFuse JTAG_SEL ausgewertet.
     endmenu
 
     menu "Bluetooth-Kopfhoerer (ESP32-Koprozessor, bt_bridge/)"

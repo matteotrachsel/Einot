@@ -57,10 +57,14 @@ EXTRA = [
     ("Peripherie", 1, "Drehgeber EC11", "20 Rastungen, 6-mm-Achse (D oder geriffelt)", "AliExpress / Distrelec", 1.5,
      "Taster im Drehgeber bleibt unbenutzt"),
     ("Peripherie", 1, "Drehknopf Ø30", "fuer 6-mm-Achse, Holz oder Kunststoff", "AliExpress / Etsy", 3.0, ""),
+    ("Peripherie", 1, "I2S-DAC-Modul PCM5102A", "GY-PCM5102 (violett), 3,3-V-Regler an Bord", "AliExpress", 4.0,
+     "J8/J9; Loetbruecken: FLT L, DEMP L, XSMT H, FMT L. Die Buchse auf dem Modul bleibt unbenutzt"),
+    ("Peripherie", 1, "Klinkenbuchse 3,5 mm stereo", "Einbau, Gewinde M6 (Loch Ø6,2), mit Schaltkontakt", "Distrelec / AliExpress",
+     2.0, "J10, Vorderwand; Kontakt muss beim Einstecken oeffnen (siehe README)"),
     ("Peripherie", 1, "microSD-Breakout", "3,3 V, ohne Pegelwandler", "Adafruit #4682", 4.0, "J4"),
     ("Peripherie", 1, "microSD-Karte", "16-32 GB, FAT32", "beliebig", 8.0, ""),
-    ("Peripherie", 1, "JST-XH-Kabelsatz", "2-, 3-, 4-, 5-pol., vorgecrimpt, je 20 cm", "AliExpress-Sortiment", 4.0,
-     "J1, J4, J5, J6, J7"),
+    ("Peripherie", 1, "JST-XH-Kabelsatz", "2- bis 6-pol., vorgecrimpt, je 20 cm", "AliExpress-Sortiment", 5.0,
+     "J1, J4-J10"),
     ("Peripherie", 1, "Litze 0,25 mm²", "verschiedene Farben, je 1 m", "Sortiment", 3.0, "Taster, Lautsprecher, Schalter"),
 
     # Strom

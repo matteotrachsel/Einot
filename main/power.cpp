@@ -173,6 +173,13 @@ void deep_sleep(bool poll_tags) {
     gpio_hold_en(static_cast<gpio_num_t>(CONFIG_MB_PN5180_RST));
     gpio_deep_sleep_hold_en();
 
+    // Kopfhoerer-Erkennung: Pull-up aus, sonst fliesst ohne Stecker Strom ueber den Schaltkontakt
+    if (CONFIG_MB_HP_DET >= 0) {
+        const auto det = static_cast<gpio_num_t>(CONFIG_MB_HP_DET);
+        gpio_pullup_dis(det);
+        rtc_gpio_pullup_dis(det);
+    }
+
     // Play-Taste weckt immer (aktiv LOW, interner Pull-up bleibt im Schlaf an)
     const auto btn = static_cast<gpio_num_t>(CONFIG_MB_BTN_PLAY);
     rtc_gpio_pullup_en(btn);

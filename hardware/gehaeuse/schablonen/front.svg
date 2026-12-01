@@ -125,6 +125,11 @@
 <path d="M122.254 100.289H126.254M124.254 98.289V102.289" stroke="#000" stroke-width="0.15"/>
 <circle cx="126.248" cy="92.851" r="2.5" fill="none" stroke="#000" stroke-width="0.25"/>
 <path d="M124.248 92.851H128.248M126.248 90.851V94.851" stroke="#000" stroke-width="0.15"/>
+<circle cx="152" cy="127" r="3.1" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M150 127H154M152 125V129" stroke="#000" stroke-width="0.15"/>
+<text x="156.6" y="128" font-size="2.6">Klinke 3,5 mm Ø6,2 <tspan fill="#555">(x 140 / y 30)</tspan></text>
+<circle cx="152" cy="127" r="7" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="145" y="137.5" font-size="2.4" fill="#c0392b">Ansenkung innen Ø14, 5 tief</text>
 <text x="131" y="69" font-size="2.6">Gitter: Ø4 im 6,5-mm-Raster; LED: 24 x Ø5 auf Kreis Ø59</text>
 <path d="M12.0 172h50" stroke="#000" stroke-width="0.5"/><text x="64.0" y="173" font-size="2.8">50 mm</text>
 <text x="87" y="173" font-size="2.6" fill="#c0392b">gestrichelt rot = Tasche/Absenkung, nicht durchbohren</text>

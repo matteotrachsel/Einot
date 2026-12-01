@@ -37,7 +37,13 @@ Design: finished modules on a hand-solderable 2-layer THT carrier board, 99.5 x 
   classic BT (A2DP). Listens on the same I2S bus as the amp (IO26 BCLK, IO25 WS, IO33 DIN), UART to the S3
   (S3 GPIO47 -> IO18, IO19 -> S3 GPIO2), EN on GPIO48. Fed from +5V_SW at its 5V pin (off in deep sleep),
   its 3V3 pin stays open. Placed bottom right, rotated 270, antenna over the right edge (keepout "Antenne 2").
-  No physical headphone jack any more (PCM5102A, J8-J10, R13-R15 removed).
+- 3.5 mm headphone jack (redesign 2026-12-01, both BT and wired): PCM5102A module (GY-PCM5102) on a cable at
+  J8 (VIN GND LCK DIN BCK SCK, SCK to GND), same I2S bus; its line out comes back on J9 (L G R), through R13/R14
+  220 ohm to J10 (L R GND DET) -> panel-mount jack in the front wall (bottom right, enclosure `JACK`).
+  Jack switch between GND and GPIO3 (HP_DET), internal pull-up only (disabled before deep sleep):
+  closed = no plug (LOW), open = plugged (HIGH). Module solder jumper XSMT must be H.
+  Firmware: `EvType::JackChanged` from `controls.cpp`, `audio_out::set_headphones(bt, jack)`; any headphone ->
+  amp off, stereo, headphone volume cap; losing the last headphone pauses. Sim: panel checkbox / console `j`.
 - Battery pack off-board: LiFePO4 26650 + 1S protection board + TP5000 charger (must be set to 3.6 V) + USB-C
 - Off-board on connectors: PN5180 (2x5 IDC), microSD breakout (SDIO 1-bit), LED ring, buttons, EC11
 
@@ -78,7 +84,7 @@ MAX98357A LRC BCLK DIN GAIN SD GND VIN). If different, change `NETS` and regener
 Pin map firmware <-> board (must stay in sync with `main/Kconfig.projbuild`):
 I2S BCLK 4, LRCK 5, DOUT 6, AMP_EN 7; PN5180 RST 8, BUSY 9, NSS 10, MOSI 11, SCK 12, MISO 13;
 PLAY 14 (wakes from deep sleep), ENC A/B 15/16, NEXT 17, PREV 18; BAT ADC 1 (divider 1:2);
-BT UART TX 47 / RX 2, BT EN 48; SD CLK 39, CMD 41, D0 40; LED data 21; 5 V enable 42.
+BT UART TX 47 / RX 2, BT EN 48; SD CLK 39, CMD 41, D0 40; LED data 21; 5 V enable 42; headphone jack detect 3.
 GPIO 35-37 are taken by octal PSRAM; 0, 3, 45, 46 are strapping pins; 38 is free (onboard RGB LED on some boards).
 
 Bluetooth protocol S3 <-> co-processor: text lines over UART, documented in `main/bt_link.h`; parser

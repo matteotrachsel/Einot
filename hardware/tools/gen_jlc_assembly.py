@@ -68,10 +68,12 @@ LCSC = {
     "330 1% 0.25W metal film": "C58608",             # UNI-ROYAL MFR0W4F3300A50
     "33 1% 0.25W metal film": "C58650",              # UNI-ROYAL MFR0W4F330JA50
     "10k 1% 0.25W metal film": "C57436",             # UNI-ROYAL MFR0W4F1002A50
+    "220 1% 0.25W metal film": "C57439",             # UNI-ROYAL MFR0W4F2200A50
     "JST XH 2P vertical B2B-XH-A": "C158012",        # JST B2B-XH-A(LF)(SN)
     "JST XH 3P vertical B3B-XH-A": "C144394",        # JST B3B-XH-A(LF)(SN)
     "JST XH 4P vertical B4B-XH-A": "C144395",        # JST B4B-XH-A(LF)(SN)
     "JST XH 5P vertical B5B-XH-A": "C157991",        # JST B5B-XH-A(LF)(SN)
+    "JST XH 6P vertical B6B-XH-A": "C144397",        # JST B6B-XH-A(LF)(SN)
     "Box header 2x5 2.54mm vertical": "C5665",       # BOOMELE 2.54-2*5P Wannenstecker
     "Male header 1x2 2.54mm vertical": "C492401",    # XFCN PZ254V-11-02P
     "Male header 1x1 2.54mm vertical": "C81276",     # BOOMELE 2.54-1*1P

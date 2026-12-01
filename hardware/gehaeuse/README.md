@@ -24,7 +24,7 @@ Die komplette Einkaufsliste für die ganze Box steht in [`../stueckliste-box.md`
 | Seite | Was |
 |---|---|
 | Deckel | Mulde Ø70 x 2 mm für die Figur, darunter der PN5180 auf 10-mm-Abstandshaltern. Drei Arcade-Taster 24 mm (Zurück, Play, Vor), Drehgeber für die Lautstärke |
-| Front | Lautsprecher 50 mm hinter einem Lochgitter (Ø4, Raster 6,5 mm), darum der LED-Ring hinter 24 Lichtlöchern Ø5 |
+| Front | Lautsprecher 50 mm hinter einem Lochgitter (Ø4, Raster 6,5 mm), darum der LED-Ring hinter 24 Lichtlöchern Ø5; unten rechts die Kopfhörerbuchse 3,5 mm (Ø6,2, innen Ø14 x 5 angesenkt), das DAC-Modul liegt dahinter auf dem Boden |
 | Rückwand | USB-C zum Laden, microSD-Schlitz (optional), Ein/Aus-Kippschalter |
 | Boden | eingelegt, 4 Schrauben in die Eckleisten. Darauf Trägerplatine (Bolzen M3 x 10), Akku, Lader, Schutzplatine |
 | Ecken | 4 Leisten 12 x 12 mm verleimt: steifen die Stumpfstösse aus und halten die Bodenschrauben |

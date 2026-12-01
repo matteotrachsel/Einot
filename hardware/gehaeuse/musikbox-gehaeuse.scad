@@ -82,7 +82,9 @@ translate(explode*[0,-1,0]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,0,-1,-
     translate([108.404,50.042]) circle(d=5);
     translate([112.254,56.711]) circle(d=5);
     translate([114.248,64.149]) circle(d=5);
+    translate([140,30]) circle(d=6.2);
   }
+  translate([0,0,-9.01]) linear_extrude(5.01) translate([140,30]) circle(d=14);
 }
 // Rückwand 170 x 131 x 9
 translate(explode*[0,1,0]) color("BurlyWood") multmatrix([[-1,0,0,85],[0,0,1,85],[0,1,0,0],[0,0,0,1]]) difference() {
@@ -162,6 +164,13 @@ if (innenleben) {
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([-66,66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,-66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
+  translate(explode*[0,-1,0]) color("#c9ccd0") translate([55,-87.5,30]) rotate([-90,0,0]) cylinder(d=9,h=2.5);  // Klinkenbuchse 3,5 mm (J10)
+  translate(explode*[0,-1,0]) color("#2b2b2b") translate([55,-80,30]) rotate([-90,0,0]) cylinder(d=11,h=16);  // Klinkenbuchse 3,5 mm (J10)
+  translate(explode*[0,0,-1]) color("#5b2a86") translate([39,-54.5,14.2]) cube([32,19,1.6]);  // DAC-Modul PCM5102A (an J8/J9)
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([42,-51.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([42,-38.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([68,-51.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([68,-38.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
   translate(explode*[0,-1,0]) color("#3b3b3b") translate([0,-76,68]) rotate([-90,0,0]) cylinder(d=50,h=3);  // Lautsprecher 50 mm
   translate(explode*[0,-1,0]) color("#555555") translate([0,-76,68]) rotate([-90,0,0]) cylinder(d=40,h=1.2);  // Lautsprecher 50 mm
   translate(explode*[0,-1,0]) color("#2a2a2a") translate([0,-73,68]) rotate([-90,0,0]) cylinder(d=32,h=25);  // Lautsprecher 50 mm

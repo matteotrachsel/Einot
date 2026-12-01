@@ -13,6 +13,7 @@ enum class EvType : uint8_t {
     BtnPrev,
     VolumeDelta,      // value = +n / -n Rastungen
     HeadphoneChanged, // Bluetooth-Kopfhoerer: value = 1 verbunden, 0 getrennt
+    JackChanged,      // Kopfhoererbuchse 3,5 mm: value = 1 eingesteckt, 0 herausgezogen
     PlayerFinished,   // lokale Wiedergabeliste zu Ende
     PlayerError,      // lokale Wiedergabe fehlgeschlagen
     SpotifyPlaying,   // Spotify-Empfaenger spielt (value 1) / pausiert (0)

@@ -35,6 +35,27 @@ Button s_buttons[] = {
     {CONFIG_MB_BTN_PREV, EvType::BtnPrev, false},
 };
 
+// Kopfhoererbuchse: Schaltkontakt gegen GND, mit Stecker offen (HIGH). Laenger entprellt als die Tasten.
+constexpr int JACK_DEBOUNCE_TICKS = 10;  // 100 ms
+bool s_jack = false;
+int s_jack_counter = 0;
+
+bool read_jack() { return CONFIG_MB_HP_DET >= 0 && gpio_get_level(static_cast<gpio_num_t>(CONFIG_MB_HP_DET)) == 1; }
+
+void poll_jack() {
+    if (CONFIG_MB_HP_DET < 0) return;
+    bool raw = read_jack();
+    if (raw == s_jack) {
+        s_jack_counter = 0;
+        return;
+    }
+    if (++s_jack_counter >= JACK_DEBOUNCE_TICKS) {
+        s_jack = raw;
+        s_jack_counter = 0;
+        events::post(EvType::JackChanged, raw ? 1 : 0);
+    }
+}
+
 bool read_pressed(int gpio) { return gpio >= 0 && gpio_get_level(static_cast<gpio_num_t>(gpio)) == 0; }
 
 void poll_button(Button& b) {
@@ -66,6 +87,7 @@ void task(void*) {
     int acc = 0;
     while (true) {
         for (auto& b : s_buttons) poll_button(b);
+        poll_jack();
 
         if (s_pcnt) {
             int count = 0;
@@ -134,6 +156,13 @@ esp_err_t init() {
     io.mode = GPIO_MODE_INPUT;
     io.pull_up_en = GPIO_PULLUP_ENABLE;
     gpio_config(&io);
+    if (CONFIG_MB_HP_DET >= 0) {
+        // Nur interner Pull-up: im Tiefschlaf aus, also kein Ruhestrom ueber den geschlossenen Schaltkontakt
+        io.pin_bit_mask = 1ULL << CONFIG_MB_HP_DET;
+        gpio_config(&io);
+        s_jack = read_jack();
+        if (s_jack) events::post(EvType::JackChanged, 1);   // beim Start schon eingesteckt
+    }
 
     // Wer die Box per Taste geweckt hat, haelt sie evtl. noch gedrueckt: nicht als Druck werten
     for (auto& b : s_buttons) {

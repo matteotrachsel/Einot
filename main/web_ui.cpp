@@ -128,6 +128,8 @@ esp_err_t h_status(httpd_req_t* req) {
     cJSON_AddNumberToObject(r, "volume", audio_out::volume());
     cJSON_AddNumberToObject(r, "volume_max", audio_out::max_volume());
     cJSON_AddBoolToObject(r, "headphone", audio_out::headphone());
+    cJSON_AddBoolToObject(r, "headphone_bt", audio_out::headphone_bluetooth());
+    cJSON_AddBoolToObject(r, "headphone_jack", audio_out::headphone_jack());
     {
         bt_link::Status bs = bt_link::status();
         cJSON* b = cJSON_AddObjectToObject(r, "bt");

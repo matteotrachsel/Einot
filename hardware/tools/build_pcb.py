@@ -9,6 +9,8 @@ Schritte:
            Umriss, Bohrungen, Sperrflaeche unter der Antenne, Beschriftung -> .kicad_pcb
   dsn      Specctra-DSN fuer den Autorouter (Freerouting) exportieren
   ses      geroutete Leiterbahnen (.ses) importieren, GND-Flaechen fuellen, speichern
+  stitch   nur die GND-Stitching-Vias neu setzen
+  silk     nur Bestueckungsdruck nachbessern (Linien kuerzen, Texte von Vias wegschieben)
 Ohne Argument: nur "place".
 
 Koordinaten in mm, Platinenecke oben links = (0, 0), Platine 99,5 x 99,5 mm.
@@ -62,6 +64,9 @@ PLACE = {
     # Bluetooth-Modul ESP32-DevKitC V4 quer unten rechts: Pin 1 rechts, Antenne ragt ueber den rechten Rand,
     # USB zeigt nach links (frei zugaenglich zum Flashen). Leisten bei y = 60 und y = 85,4.
     "U6": (97.3, 60.0, 270), "C13": (53.5, 64.0, 0),
+    # Kopfhoererbuchse: DAC-Modul (J8), DAC-Ausgang (J9) -> 220 Ohm (R13/R14) -> Einbaubuchse (J10), unter dem USB des DevKits
+    "J8": (6.0, 68.0, 0), "J9": (6.0, 79.0, 0), "R13": (17.0, 77.0, 0), "R14": (17.0, 81.0, 0),
+    "J10": (29.0, 73.0, 0),
     # Stecker unterer Rand
     "J6": (11.0, 94.0, 0), "J7": (25.0, 94.0, 0), "J3": (39.0, 93.5, 90), "JP1": (40.0, 84.0, 90),
     "J4": (62.0, 94.0, 0),
@@ -84,6 +89,9 @@ LABELS = [  # (Text, x, y, Groesse[, Drehung])  Steckerbeschriftung enthaelt die
     ("J5 LED 5V DIN G", 91.0, 32.5, 0.8, 90),
     ("J6 PLAY NEXT PREV G", 14.75, 89.6, 0.8),
     ("J7 DREH A C B", 27.5, 89.6, 0.8),
+    ("J8 DAC VIN G LCK DIN BCK SCK", 13.0, 63.6, 0.8),
+    ("J9 DAC L G R", 8.5, 74.6, 0.8),
+    ("J10 KLINKE L R G DET", 32.75, 68.6, 0.8),
     ("JP1 3V3 RFID", 41.3, 81.4, 0.8),
     ("U6 BLUETOOTH", 74.0, 66.0, 1.0),
     ("JP2 12dB", 51.3, 57.6, 0.8),
@@ -93,8 +101,8 @@ LABELS = [  # (Text, x, y, Groesse[, Drehung])  Steckerbeschriftung enthaelt die
 ]
 # Rueckseite (gespiegelt), dort ist Platz
 LABELS_BACK = [
-    ("Musikbox Traeger v1.1", 24.0, 72.0, 1.5),
-    ("github.com/matteotrachsel/Einot", 24.0, 74.5, 1.0),
+    ("Musikbox Traeger v1.2", 75.0, 72.0, 1.5),
+    ("github.com/matteotrachsel/Einot", 75.0, 74.5, 1.0),
 ]
 
 
@@ -580,6 +588,53 @@ def clip_silk(board):
     print(f"Bestueckungsdruck: {clipped} Linien an Pads/Vias gekuerzt")
 
 
+def nudge_texts(board):
+    """Bauteiltexte, die nach dem Routing ueber einer Bohrung oder zu nah an einem Pad liegen, verschieben.
+
+    Freerouting setzt Vias auch unter Referenzen. Gesucht wird spiralfoermig bis 3 mm um die alte Lage,
+    mit denselben Abstaenden wie check_silk.py (Bohrung 0,3 mm, Pad-Kupfer 0,2 mm).
+    """
+    import math
+    holes, pads = [], {pcbnew.F_Cu: [], pcbnew.B_Cu: []}
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            holes.append(t.GetEffectiveHoleShape())
+    for pad in board.GetPads():
+        if pad.HasHole():
+            holes.append(pad.GetEffectiveHoleShape())
+        for layer in pads:
+            if pad.IsOnLayer(layer):
+                pads[layer].append(pad.GetEffectiveShape(layer))
+    silk_to_cu = {pcbnew.F_SilkS: pcbnew.F_Cu, pcbnew.B_SilkS: pcbnew.B_Cu}
+
+    def blocked(item):
+        shape = item.GetEffectiveShape(item.GetLayer())
+        return (any(shape.Collide(h, mm(0.3)) for h in holes)
+                or any(shape.Collide(p, mm(SILK_PAD_CLEAR)) for p in pads[silk_to_cu[item.GetLayer()]]))
+
+    offsets = [(0.0, 0.0)]
+    for r in [0.25 * i for i in range(1, 13)]:
+        offsets += [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(0, 360, 30)]
+    moved, stuck = 0, []
+    for fp in board.GetFootprints():
+        texts = [f for f in fp.GetFields() if f.IsVisible()] + \
+                [g for g in fp.GraphicalItems() if isinstance(g, pcbnew.PCB_TEXT)]
+        for txt in texts:
+            if txt.GetLayer() not in silk_to_cu or not blocked(txt):
+                continue
+            home = txt.GetPosition()
+            for dx, dy in offsets[1:]:
+                txt.SetPosition(pcbnew.VECTOR2I(home.x + mm(dx), home.y + mm(dy)))
+                if not blocked(txt):
+                    moved += 1
+                    break
+            else:
+                txt.SetPosition(home)
+                stuck.append(f"{fp.GetReference()} '{txt.GetShownText(False)}'")
+    print(f"Bestueckungsdruck: {moved} Texte von Bohrungen/Pads weggeschoben"
+          + (f", kein Platz fuer {', '.join(stuck)}" if stuck else ""))
+
+
 def main():
     step = sys.argv[1] if len(sys.argv) > 1 else "place"
     if step == "place":
@@ -609,6 +664,7 @@ def main():
             raise SystemExit("SES-Import fehlgeschlagen (keine Leiterbahnen importiert)")
         add_stitching(board)
         clip_silk(board)
+        nudge_texts(board)
         fill_and_save(board, PCB)
         print(f"Leiterbahnen importiert, GND-Stitching gesetzt, Flaechen gefuellt: {PCB}")
     elif step == "stitch":   # nur Stitching-Vias neu setzen (z. B. nach Handrouting)
@@ -619,9 +675,15 @@ def main():
                 board.Remove(t)
         add_stitching(board)
         clip_silk(board)
+        nudge_texts(board)
+        fill_and_save(board, PCB)
+    elif step == "silk":     # nur Bestueckungsdruck nachbessern, Leiterbahnen bleiben
+        board = pcbnew.LoadBoard(PCB)
+        clip_silk(board)
+        nudge_texts(board)
         fill_and_save(board, PCB)
     else:
-        raise SystemExit("Schritt: place | dsn | ses | stitch")
+        raise SystemExit("Schritt: place | dsn | ses | stitch | silk")
 
 
 if __name__ == "__main__":

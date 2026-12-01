@@ -162,6 +162,7 @@ int gpio_get_level(gpio_num_t pin) {
     if (pin == CONFIG_MB_BTN_PLAY) return st.btn_play ? 0 : 1;   // Tasten sind aktiv LOW
     if (pin == CONFIG_MB_BTN_NEXT) return st.btn_next ? 0 : 1;
     if (pin == CONFIG_MB_BTN_PREV) return st.btn_prev ? 0 : 1;
+    if (pin == CONFIG_MB_HP_DET) return st.jack ? 1 : 0;      // Schaltkontakt oeffnet beim Einstecken
     return 1;
 }
 
@@ -169,7 +170,9 @@ esp_err_t gpio_hold_en(gpio_num_t) { return ESP_OK; }
 esp_err_t gpio_hold_dis(gpio_num_t) { return ESP_OK; }
 void gpio_deep_sleep_hold_en() {}
 esp_err_t gpio_pullup_en(gpio_num_t) { return ESP_OK; }
+esp_err_t gpio_pullup_dis(gpio_num_t) { return ESP_OK; }
 esp_err_t rtc_gpio_pullup_en(gpio_num_t) { return ESP_OK; }
+esp_err_t rtc_gpio_pullup_dis(gpio_num_t) { return ESP_OK; }
 esp_err_t rtc_gpio_pulldown_dis(gpio_num_t) { return ESP_OK; }
 
 // ======================================================================== SPI

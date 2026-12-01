@@ -43,6 +43,8 @@ SPK_Z = 68.0                      # Mitte Lautsprecher + LED-Ring auf der Front
 SPK_FRAME = 50.0                  # Korbdurchmesser Lautsprecher (muss in den LED-Ring passen, < 52 mm)
 RING_OD, RING_ID, RING_LED_R = 65.6, 52.3, 29.5   # WS2812-Ring 24 LEDs (Adafruit #1586)
 PN5180 = (85.0, 60.0)             # Leiterplatte PN5180-Modul (am Modul nachmessen)
+JACK = (55.0, 30.0)               # Kopfhoererbuchse 3,5 mm auf der Front (x, z): unten rechts, neben dem Akkuhalter
+DAC = (32.0, 19.0)                # GY-PCM5102-Modul (am Modul nachmessen)
 
 # Rueckwand (x in Box-Koordinaten, z Hoehe)
 USB = (50.0, 25.0)
@@ -132,6 +134,10 @@ def build_panels():
     for i in range(24):
         a = math.radians(i * 15 + 7.5)
         front.hole([RING_LED_R * math.cos(a), -D / 2, SPK_Z + RING_LED_R * math.sin(a)], 5.0, "LED Ø5")
+
+    # Front unten rechts: Kopfhoererbuchse. Innen angesenkt, damit das M6-Gewinde der Buchse durchreicht.
+    front.hole([JACK[0], -D / 2, JACK[1]], 6.2, "Klinke 3,5 mm Ø6,2")
+    front.hole([JACK[0], -D / 2, JACK[1]], 14.0, "Ansenkung innen Ø14, 5 tief", ("innen", 5.0))
 
     # Rueckwand: USB-C, microSD, Ein/Aus. Innen auf 3 mm abgesenkt, damit Stecker/Karte bis in die Buchse reichen.
     back.slot([USB[0], D / 2, USB[1]], 24, 16, 2, "Absenkung innen 24x16, 6 tief", ("innen", 6.0))
@@ -236,6 +242,15 @@ def build_parts():
 
     # Front: Lautsprecher und LED-Ring
     yf = -YI                         # Innenseite Front
+    # Kopfhoererbuchse (Mutter aussen) und DAC-Modul daneben auf dem Boden (Kabel zu J8/J9, Buchse an J10)
+    P.append(cyl("Klinkenbuchse 3,5 mm (J10)", "front", "#c9ccd0", [JACK[0], -D / 2, JACK[1]], "y", 9, -2.5))
+    P.append(cyl("Klinkenbuchse 3,5 mm (J10)", "front", "#2b2b2b", [JACK[0], yf - 4.0, JACK[1]], "y", 11, 16))
+    P.append(box("DAC-Modul PCM5102A (an J8/J9)", "boden", "#5b2a86",
+                 [JACK[0], -45.0, T + 6], [DAC[0], DAC[1], 1.6]))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            P.append(cyl("Abstandshalter DAC-Modul", "boden", "#c8a24a",
+                         [JACK[0] + sx * (DAC[0] / 2 - 3), -45.0 + sy * (DAC[1] / 2 - 3), T], "z", 4, 5.2))
     P.append(cyl("Lautsprecher 50 mm", "front", "#3b3b3b", [0, yf, SPK_Z], "y", SPK_FRAME, 3))
     P.append(cyl("Lautsprecher 50 mm", "front", "#555555", [0, yf, SPK_Z], "y", 40, 1.2))
     P.append(cyl("Lautsprecher 50 mm", "front", "#2a2a2a", [0, yf + 3, SPK_Z], "y", 32, 25))

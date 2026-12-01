@@ -42,6 +42,7 @@ struct State {
     uint32_t audio_rate = 0;
     bool audio_active = false;
     bool amp_on = false;           // Verstaerker eingeschaltet (Lautsprecher)
+    bool jack = false;             // Stecker in der Kopfhoererbuchse 3,5 mm
     int audio_peak = 0;            // Spitzenpegel der letzten ca. 0,2 s (0..32767)
     bool browser_audio = false;    // Panel holt den Ton gerade ab
     std::deque<std::string> log;   // letzte Logzeilen fuer das Panel

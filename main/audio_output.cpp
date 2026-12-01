@@ -23,7 +23,9 @@ std::atomic<AudioSource> s_owner{AudioSource::None};
 std::atomic<int> s_volume{6};
 std::atomic<int> s_max_speaker{14};
 std::atomic<int> s_max_headphone{8};
-std::atomic<bool> s_headphone{false};
+std::atomic<bool> s_headphone{false};   // = s_hp_bt || s_hp_jack
+std::atomic<bool> s_hp_bt{false};
+std::atomic<bool> s_hp_jack{false};
 int32_t s_gain_q15[VOLUME_STEPS + 1];
 uint32_t s_rate = 44100;
 bool s_enabled = false;
@@ -177,11 +179,15 @@ void set_rate_listener(void (*fn)(uint32_t hz)) {
     if (fn) fn(s_rate);
 }
 
-void set_headphone(bool connected) {
-    s_headphone = connected;
+void set_headphones(bool bluetooth, bool jack) {
+    s_hp_bt = bluetooth;
+    s_hp_jack = jack;
+    s_headphone = bluetooth || jack;
     set_volume(s_volume.load());  // ggf. auf Kopfhoerer-Maximum absenken
     update_amp();
 }
 
 bool headphone() { return s_headphone.load(); }
+bool headphone_bluetooth() { return s_hp_bt.load(); }
+bool headphone_jack() { return s_hp_jack.load(); }
 }  // namespace audio_out

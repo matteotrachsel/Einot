@@ -24,9 +24,12 @@ void set_volume(int level);          // wird auf das aktuelle Maximum begrenzt
 int volume();
 int max_volume();
 void set_limits(int max_speaker, int max_headphone);
-// Kopfhoerer = Bluetooth-Kopfhoerer verbunden: Verstaerker aus, Stereo, eigenes Lautstaerke-Maximum
-void set_headphone(bool connected);
-bool headphone();
+// Kopfhoerer = Bluetooth-Kopfhoerer verbunden oder Stecker in der 3,5-mm-Buchse (PCM5102A am selben
+// I2S-Bus): Verstaerker aus, Stereo, eigenes Lautstaerke-Maximum. Beide koennen gleichzeitig spielen.
+void set_headphones(bool bluetooth, bool jack);
+bool headphone();            // irgendein Kopfhoerer
+bool headphone_bluetooth();
+bool headphone_jack();
 
 // Wird bei jedem Wechsel der Abtastrate aufgerufen (Bluetooth-Modul rechnet auf 44,1 kHz um)
 void set_rate_listener(void (*fn)(uint32_t hz));

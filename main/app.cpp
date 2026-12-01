@@ -267,16 +267,23 @@ void handle(const Event& ev) {
             leds::show_level(audio_out::volume(), audio_out::VOLUME_STEPS);
             break;
         case EvType::HeadphoneChanged:
-            audio_out::set_headphone(ev.value != 0);
+        case EvType::JackChanged: {
+            const bool was = audio_out::headphone();
+            bool bt = audio_out::headphone_bluetooth();
+            bool jack = audio_out::headphone_jack();
+            (ev.type == EvType::JackChanged ? jack : bt) = ev.value != 0;
+            audio_out::set_headphones(bt, jack);
             if (ev.value) {
                 leds::flash(leds::Flash::Ok);
-            } else if (s_active != Active::None && !s_paused) {
-                // Kopfhoerer weg (Akku leer, ausser Reichweite): nicht ploetzlich laut ueber den Lautsprecher
+            } else if (was && !audio_out::headphone() && s_active != Active::None && !s_paused) {
+                // Letzter Kopfhoerer weg (ausgesteckt, Akku leer, ausser Reichweite):
+                // nicht ploetzlich laut ueber den Lautsprecher
                 ESP_LOGI(TAG, "Kopfhoerer getrennt: Pause");
                 pause_current();
             }
             leds::show_level(audio_out::volume(), audio_out::VOLUME_STEPS);
             break;
+        }
         case EvType::PlayerFinished:
             if (s_active == Active::Local && s_entry.uid == ev.uid) {
                 tags::clear_resume(s_entry.uid);  // naechstes Mal von vorne

@@ -12,6 +12,9 @@ J4;SD;Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical;microSD-Breakout (SDIO
 J5;LED;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;WS2812-Ring;24 LEDs
 J6;TASTEN;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;Play / Vor / Zurueck gegen GND;3 Taster
 J7;DREHGEBER;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;EC11: A, C (GND), B;EC11
+J8;DAC;Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical;PCM5102A-Modul fuer die Kopfhoererbuchse (Pinfolge wie GY-PCM5102 pruefen: VIN GND LCK DIN BCK SCK);GY-PCM5102, Loetbruecke XSMT (H3L) auf H
+J9;DAC-AUSGANG;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;Linienausgang des DAC-Moduls: L / G / R;Kabel vom Modul
+J10;KLINKE;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;3,5-mm-Einbaubuchse (Vorderwand): Spitze L, Ring R, Schaft GND, Schaltkontakt;Stereo-Einbaubuchse mit isoliertem Schaltkontakt
 JP1;RFID-3V3;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Jumper: 3,3 V zum PN5180 (offen bei Modulen mit eigenem 3,3-V-Regler);Jumper gesteckt
 JP2;GAIN-12dB;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Jumper: GAIN an GND = 12 dB (offen = 9 dB);offen
 R1;470k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Akku-Teiler oben;1 %
@@ -26,6 +29,8 @@ R9;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Tas
 R10;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Taste Zurueck;
 R11;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Drehgeber A;
 R12;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Drehgeber B;
+R13;220;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Kopfhoerer links: Serienwiderstand begrenzt Pegel und Strom;1 %
+R14;220;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Kopfhoerer rechts: Serienwiderstand begrenzt Pegel und Strom;1 %
 C1;470u 10V;Capacitor_THT:CP_Radial_D8.0mm_P3.50mm;Pufferelko Akkuschiene (Verstaerker);Low-ESR
 C2;10u;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;Akkuschiene keramisch;X5R/X7R, 10 V
 C3;100u 10V;Capacitor_THT:CP_Radial_D6.3mm_P2.50mm;Puffer 5-V-Schiene (LED-Ring, PN5180);
