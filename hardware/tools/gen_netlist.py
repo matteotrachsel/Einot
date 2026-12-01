@@ -4,7 +4,7 @@
 Eine Quelle fuer alles: Bauteile und Netze stehen unten in PARTS und NETS.
 Ausgabe (relativ zu hardware/):
   kicad/musikbox-traeger.net      KiCad-Netzliste (Import im Leiterplatten-Editor)
-  kicad/Musikbox.pretty/...       Footprints fuer ESP32-S3-DevKitC-1 und ESP32-DevKitC V4
+  kicad/Musikbox.pretty/...       Footprints fuer ESP32-S3-DevKitC-1, ESP32-DevKitC V4 und die Modulplaetze
   kicad/fp-lib-table              bindet Musikbox.pretty ins Projekt ein
   stueckliste.csv                 Bauteile der Traegerplatine plus externe Module
   verdrahtung.csv                 Steckverbinder: Pin -> Signal -> Gegenstelle
@@ -23,6 +23,15 @@ NS = uuid.UUID("6f1d2c1e-3b0a-4c39-9a51-6d8a3e2b7c10")  # feste UUIDs: Re-Import
 
 FP_DEVKIT = "Musikbox:ESP32-S3-DevKitC-1_Socket"
 FP_DEVKIT32 = "Musikbox:ESP32-DevKitC-V4_Socket"
+
+# Modulplaetze: Modul klebt (Schaumklebeband) im Umriss, kurze Draehte zu den beschrifteten Loetpads daneben.
+# So passt jede Variante (Masse und Pad-Lage der Module schwanken je nach Haendler).
+# Name -> (Koerper Breite, Hoehe in mm, Pads links von oben, Pads rechts von oben, Beschriftung)
+PAD_MODULES = {
+    "Modul_TP5000": (26.0, 18.0, ["IN+", "IN-"], ["B+", "B-"], "U7 LADER TP5000 3,6V"),
+    "Modul_Schutz_1S": (34.0, 10.0, ["B+", "B-"], ["P+", "P-"], "U8 SCHUTZ 1S LiFePO4"),
+    "Modul_PCM5102": (33.0, 24.0, ["VIN", "GND", "LCK", "DIN", "BCK", "SCK"], ["L", "G", "R"], "U9 DAC PCM5102A"),
+}
 FP_R = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 FP_C = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 FP_CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
@@ -39,16 +48,18 @@ PARTS = [
     ("U4", "MAX98357A Breakout", sock(7), "I2S-Verstaerker 3 W (Pinfolge pruefen: LRC BCLK DIN GAIN SD GND VIN)", "Adafruit #3006"),
     ("U5", "74AHCT125", "Package_DIP:DIP-14_W7.62mm", "Pegelwandler 3,3 V -> 5 V fuer LED-Daten (DIP, gerne im Sockel)", "SN74AHCT125N"),
     ("U6", "ESP32-DevKitC V4", FP_DEVKIT32, "Bluetooth-Koprozessor fuer Kopfhoerer (A2DP), auf 2x Buchsenleiste 1x19 (Reihenabstand 25,4 mm pruefen)", "ESP32-DevKitC V4 mit WROOM-32E (nicht WROVER), eigene Firmware bt_bridge/"),
-    ("J1", "AKKU", xh(2), "Akku nach Schutzplatine: 1 = P+, 2 = P-", "JST-XH 2-pol."),
+    ("U7", "TP5000", "Musikbox:Modul_TP5000", "Lademodul LiFePO4 (auf 3,6 V stellen), auf Modulplatz geklebt, 4 Draehte", "TP5000-Modul, 1 A"),
+    ("U8", "Schutz 1S LiFePO4", "Musikbox:Modul_Schutz_1S", "Schutzplatine 1S LiFePO4 (>= 3 A), auf Modulplatz geklebt, 4 Draehte", "z. B. HY2112-Platine"),
+    ("U9", "PCM5102A", "Musikbox:Modul_PCM5102", "I2S-DAC fuer die Kopfhoererbuchse, auf Modulplatz geklebt, 9 Draehte", "GY-PCM5102, Loetbruecke XSMT (H3L) auf H"),
+    ("J1", "AKKU", xh(2), "Akkuzelle LiFePO4 26650: 1 = Plus, 2 = Minus (geht an die Schutzplatine U8)", "JST-XH 2-pol."),
     ("J2", "SCHALTER", hdr(2), "Ein/Aus-Schalter (oder Jumper) zwischen Akku und Box", "Schiebe-/Kippschalter >= 2 A"),
     ("J3", "RFID", "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical", "PN5180 ueber Flachbandkabel", "Wannenstecker 2x5"),
     ("J4", "SD", xh(5), "microSD-Breakout (SDIO, 3 V)", "Adafruit #4682"),
     ("J5", "LED", xh(3), "WS2812-Ring", "24 LEDs"),
     ("J6", "TASTEN", xh(4), "Play / Vor / Zurueck gegen GND", "3 Taster"),
     ("J7", "DREHGEBER", xh(3), "EC11: A, C (GND), B", "EC11"),
-    ("J8", "DAC", xh(6), "PCM5102A-Modul fuer die Kopfhoererbuchse (Pinfolge wie GY-PCM5102 pruefen: VIN GND LCK DIN BCK SCK)", "GY-PCM5102, Loetbruecke XSMT (H3L) auf H"),
-    ("J9", "DAC-AUSGANG", xh(3), "Linienausgang des DAC-Moduls: L / G / R", "Kabel vom Modul"),
-    ("J10", "KLINKE", xh(4), "3,5-mm-Einbaubuchse (Vorderwand): Spitze L, Ring R, Schaft GND, Schaltkontakt", "Stereo-Einbaubuchse mit isoliertem Schaltkontakt"),
+    ("J8", "KLINKE", xh(4), "3,5-mm-Einbaubuchse (Vorderwand): Spitze L, Ring R, Schaft GND, Schaltkontakt", "Stereo-Einbaubuchse mit isoliertem Schaltkontakt"),
+    ("J9", "USB-5V", xh(2), "5 V von der USB-C-Buchse an der Rueckwand zum Lader: 1 = VBUS, 2 = GND", "USB-C-Breakout mit 5,1-kOhm-CC-Widerstaenden"),
     ("JP1", "RFID-3V3", hdr(2), "Jumper: 3,3 V zum PN5180 (offen bei Modulen mit eigenem 3,3-V-Regler)", "Jumper gesteckt"),
     ("JP2", "GAIN-12dB", hdr(2), "Jumper: GAIN an GND = 12 dB (offen = 9 dB)", "offen"),
     ("R1", "470k", FP_R, "Akku-Teiler oben", "1 %"),
@@ -104,27 +115,33 @@ def bt(name): return ("U6", str(DEVKIT32_PINS.index(name) + 1))
 
 NETS = {
     "GND": [j1(22), j3(1), j3(21), j3(22), ("U2", "3"), ("U3", "3"), ("U4", "6"), ("U5", "7"), ("U5", "1"),
-            ("U5", "5"), ("U5", "9"), ("U5", "12"), ("J1", "2"), ("J3", "2"), ("J3", "4"), ("J4", "2"),
+            ("U5", "5"), ("U5", "9"), ("U5", "12"), ("J3", "2"), ("J3", "4"), ("J4", "2"),
             ("J5", "3"), ("J6", "4"), ("J7", "2"), bt("GND"), bt("GND2"), bt("GND3"), ("C13", "2"),
             ("JP2", "2"), ("R2", "2"), ("R3", "2"), ("C1", "2"), ("C2", "2"), ("C3", "2"), ("C4", "2"),
             ("C5", "2"), ("C6", "2"), ("C7", "2"), ("C8", "2"), ("C9", "2"), ("C10", "2"), ("C11", "2"),
-            ("C12", "2"), ("TP4", "1"), ("J8", "2"), ("J8", "6"), ("J9", "2"), ("J10", "3"),
+            ("C12", "2"), ("TP4", "1"), ("J8", "3"), ("J9", "2"),
+            ("U7", "2"), ("U7", "4"), ("U8", "4"), ("U9", "2"), ("U9", "6"), ("U9", "8"),   # GND = P- der Schutzplatine
             ("H1", "1"), ("H2", "1"), ("H3", "1"), ("H4", "1")],   # Befestigung durchkontaktiert (JLCPCB-DFM: kein NPTH ohne Pad)
-    "VBAT_IN": [("J1", "1"), ("J2", "1")],
+    # Akku: Zelle (J1) -> Schutzplatine U8 (B+/B-) -> P+/P-. P- ist die Masse der Box. Der Lader U7 haengt an P+/P-,
+    # vor dem Schalter J2: Laden geht auch bei ausgeschalteter Box. USB-C (Rueckwand) liefert 5 V an J9.
+    "BAT_P": [("J1", "1"), ("U8", "1")],
+    "BAT_N": [("J1", "2"), ("U8", "2")],
+    "VBAT_IN": [("U8", "3"), ("U7", "3"), ("J2", "1")],
+    "USB_5V": [("J9", "1"), ("U7", "1")],
     "VSYS": [("J2", "2"), ("U2", "1"), ("U2", "2"), ("U3", "2"), ("U4", "7"), ("R1", "1"), ("C1", "1"),
              ("C2", "1"), ("TP1", "1")],
     "+3V3": [j1(1), j1(2), ("U2", "4"), ("J4", "1"), ("JP1", "1"), ("R6", "1"), ("R7", "1"), ("R8", "1"),
              ("R9", "1"), ("R10", "1"), ("R11", "1"), ("R12", "1"), ("C5", "1"), ("C6", "1"),
              ("TP2", "1")],
     "+3V3_RFID": [("JP1", "2"), ("J3", "3")],
-    "+5V_SW": [("U3", "4"), ("J3", "1"), ("J5", "1"), bt("5V"), ("C13", "1"), ("J8", "1"), ("U5", "14"), ("U5", "4"), ("U5", "10"),
+    "+5V_SW": [("U3", "4"), ("J3", "1"), ("J5", "1"), bt("5V"), ("C13", "1"), ("U9", "1"), ("U5", "14"), ("U5", "4"), ("U5", "10"),
                ("U5", "13"), ("C3", "1"), ("C4", "1"), ("TP3", "1")],
     "PWR5V_EN": [j3(6), ("U3", "1"), ("R3", "1")],
     "BAT_SENSE": [j3(4), ("R1", "2"), ("R2", "1"), ("C7", "1")],
     # I2S geht parallel an Verstaerker, Bluetooth-Modul (dort I2S-Slave-Eingang) und DAC fuer die Klinke
-    "I2S_BCLK": [j1(4), ("U4", "2"), bt("26"), ("J8", "5")],
-    "I2S_LRCK": [j1(5), ("U4", "1"), bt("25"), ("J8", "3")],
-    "I2S_DOUT": [j1(6), ("U4", "3"), bt("33"), ("J8", "4")],
+    "I2S_BCLK": [j1(4), ("U4", "2"), bt("26"), ("U9", "5")],
+    "I2S_LRCK": [j1(5), ("U4", "1"), bt("25"), ("U9", "3")],
+    "I2S_DOUT": [j1(6), ("U4", "3"), bt("33"), ("U9", "4")],
     "AMP_EN": [j1(7), ("U4", "5")],
     "AMP_GAIN": [("U4", "4"), ("JP2", "1")],
     "ENC_A": [j1(8), ("J7", "1"), ("R11", "2"), ("C11", "1")],
@@ -148,11 +165,11 @@ NETS = {
     "BT_EN": [j3(16), bt("EN")],
     # Kopfhoererbuchse: DAC -> 220 Ohm -> Buchse. Schaltkontakt gegen GND, interner Pull-up (GPIO3):
     # ohne Stecker geschlossen (low), mit Stecker offen (high). Kein externer Pull-up -> kein Ruhestrom im Tiefschlaf
-    "HP_DET": [j1(13), ("J10", "4")],
-    "DAC_L": [("J9", "1"), ("R13", "1")],
-    "DAC_R": [("J9", "3"), ("R14", "1")],
-    "HP_L": [("R13", "2"), ("J10", "1")],
-    "HP_R": [("R14", "2"), ("J10", "2")],
+    "HP_DET": [j1(13), ("J8", "4")],
+    "DAC_L": [("U9", "7"), ("R13", "1")],
+    "DAC_R": [("U9", "9"), ("R14", "1")],
+    "HP_L": [("R13", "2"), ("J8", "1")],
+    "HP_R": [("R14", "2"), ("J8", "2")],
     "LED_DATA_3V3": [j3(18), ("U5", "2")],
     "LED_DATA_5V": [("U5", "3"), ("R4", "1")],
     "LED_DIN": [("R4", "2"), ("J5", "2")],
@@ -167,6 +184,7 @@ for ref, val, fp, *_ in PARTS:
     name = fp.split(":")[1]
     if ref == "U1": n = 44
     elif ref == "U6": n = 38
+    elif name in PAD_MODULES: n = len(PAD_MODULES[name][2]) + len(PAD_MODULES[name][3])
     elif name.startswith("MountingHole"): n = 1
     elif "DIP-14" in name: n = 14
     elif "2x05" in name: n = 10
@@ -294,9 +312,49 @@ def write_devkit32_fp(path):
         f.write("\n".join(lines) + "\n")
 
 
+def write_pad_module_fp(path, name):
+    """Modulplatz: Umriss des Moduls im Bestueckungsdruck, Loetpads (2,54-mm-Raster) links und rechts davon.
+    Pad 1..n links von oben, danach rechts von oben. Jedes Pad traegt seinen Anschlussnamen."""
+    w, h, left, right, title = PAD_MODULES[name]
+    pitch, gap = 2.54, 2.2                     # Pad-Mitte -> Modulumriss
+    span = (max(len(left), len(right)) - 1) * pitch
+    cy = span / 2
+    x_r = w + 2 * gap
+    font = '(effects (font (size 0.9 0.9) (thickness 0.2)))'
+    lines = [f'(footprint "{name}"', '  (version 20221018) (generator "gen_netlist.py")', '  (layer "F.Cu")',
+             f'  (descr "Modulplatz {title}: Modul im Umriss festkleben, mit kurzen Draehten an die Pads. '
+             f'Koerper {w:g} x {h:g} mm (am Modul nachmessen).")',
+             '  (tags "Musikbox Modulplatz")', '  (attr through_hole)',
+             f'  (fp_text reference "REF**" (at {x_r / 2:.2f} {cy:.2f}) (layer "F.Fab") {font})',
+             f'  (fp_text value "{name}" (at {x_r / 2:.2f} {cy + 2:.2f}) (layer "F.Fab") {font})',
+             f'  (fp_text user "{title}" (at {x_r / 2:.2f} {cy - h / 2 + 1.8:.2f}) (layer "F.SilkS") {font})',
+             f'  (fp_rect (start {gap:.2f} {cy - h / 2:.2f}) (end {x_r - gap:.2f} {cy + h / 2:.2f}) '
+             '(stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS"))',
+             f'  (fp_rect (start {gap:.2f} {cy - h / 2:.2f}) (end {x_r - gap:.2f} {cy + h / 2:.2f}) '
+             '(stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))',
+             f'  (fp_rect (start -1.4 {min(cy - h / 2, -1.4) - 0.4:.2f}) (end {x_r + 1.4:.2f} {max(cy + h / 2, span + 1.4) + 0.4:.2f}) '
+             '(stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))']
+    num = 1
+    for x, names, anchor in ((0.0, left, "left"), (x_r, right, "right")):
+        y0 = cy - (len(names) - 1) * pitch / 2
+        for i, pin in enumerate(names):
+            y = y0 + i * pitch
+            shape = "rect" if num == 1 else "circle"
+            lines.append(f'  (pad "{num}" thru_hole {shape} (at {x:.2f} {y:.2f}) (size 1.8 1.8) (drill 1.0) '
+                         f'(layers "*.Cu" "*.Mask") (pinfunction "{pin}"))')
+            tx = gap + 0.6 if anchor == "left" else x_r - gap - 0.6
+            just = "left" if anchor == "left" else "right"
+            lines.append(f'  (fp_text user "{pin}" (at {tx:.2f} {y:.2f}) (layer "F.SilkS") '
+                         f'(effects (font (size 0.9 0.9) (thickness 0.2)) (justify {just})))')
+            num += 1
+    lines.append(')')
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 # Gegenstellen der Steckverbinder fuer die Kabeltabelle
 CABLE_FAR = {
-    ("J1", "1"): "Schutzplatine P+ (Lader TP5000 B+ ebenfalls an P+)", ("J1", "2"): "Schutzplatine P-",
+    ("J1", "1"): "Zelle Plus (Loetfahne)", ("J1", "2"): "Zelle Minus (Loetfahne)",
     ("J2", "1"): "Schalter", ("J2", "2"): "Schalter",
     ("J3", "1"): "PN5180 5V", ("J3", "2"): "PN5180 GND", ("J3", "3"): "PN5180 3.3V (Elechouse-Modul: offen lassen, JP1 ziehen)",
     ("J3", "4"): "-", ("J3", "5"): "PN5180 SCK", ("J3", "6"): "PN5180 MOSI", ("J3", "7"): "PN5180 MISO",
@@ -306,11 +364,9 @@ CABLE_FAR = {
     ("J5", "1"): "LED-Ring 5V/VCC", ("J5", "2"): "LED-Ring DIN (Eingang, nicht DOUT)", ("J5", "3"): "LED-Ring GND",
     ("J6", "1"): "Taster Play (andere Seite an J6.4)", ("J6", "2"): "Taster Vor", ("J6", "3"): "Taster Zurueck", ("J6", "4"): "gemeinsame Masse der Taster",
     ("J7", "1"): "EC11 A", ("J7", "2"): "EC11 C (Mitte)", ("J7", "3"): "EC11 B",
-    ("J8", "1"): "PCM5102 VIN (5 V, Modul hat eigenen 3,3-V-Regler)", ("J8", "2"): "PCM5102 GND", ("J8", "3"): "PCM5102 LCK",
-    ("J8", "4"): "PCM5102 DIN", ("J8", "5"): "PCM5102 BCK", ("J8", "6"): "PCM5102 SCK (an GND: interne PLL)",
-    ("J9", "1"): "PCM5102 Ausgang L", ("J9", "2"): "PCM5102 Ausgang AGND", ("J9", "3"): "PCM5102 Ausgang R",
-    ("J10", "1"): "Buchse Spitze (L)", ("J10", "2"): "Buchse Ring (R)", ("J10", "3"): "Buchse Schaft (GND) und eine Seite des Schaltkontakts",
-    ("J10", "4"): "Buchse Schaltkontakt, andere Seite (ohne Stecker geschlossen)",
+    ("J8", "1"): "Buchse Spitze (L)", ("J8", "2"): "Buchse Ring (R)", ("J8", "3"): "Buchse Schaft (GND) und eine Seite des Schaltkontakts",
+    ("J8", "4"): "Buchse Schaltkontakt, andere Seite (ohne Stecker geschlossen)",
+    ("J9", "1"): "USB-C-Breakout VBUS (5 V)", ("J9", "2"): "USB-C-Breakout GND",
 }
 
 
@@ -349,6 +405,8 @@ if __name__ == "__main__":
     write_netlist(os.path.join(KICAD, "musikbox-traeger.net"))
     write_devkit_fp(os.path.join(KICAD, "Musikbox.pretty", "ESP32-S3-DevKitC-1_Socket.kicad_mod"))
     write_devkit32_fp(os.path.join(KICAD, "Musikbox.pretty", "ESP32-DevKitC-V4_Socket.kicad_mod"))
+    for name in PAD_MODULES:
+        write_pad_module_fp(os.path.join(KICAD, "Musikbox.pretty", name + ".kicad_mod"), name)
     with open(os.path.join(KICAD, "fp-lib-table"), "w") as f:
         f.write('(fp_lib_table\n  (version 7)\n  (lib (name "Musikbox")(type "KiCad")(uri "${KIPRJMOD}/Musikbox.pretty")(options "")(descr "Musikbox-Footprints"))\n)\n')
     write_csvs(used)

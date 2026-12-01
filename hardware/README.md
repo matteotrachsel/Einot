@@ -1,32 +1,45 @@
 # Musikbox – Hardware (Trägerplatine für Module)
 
 Fertige Module (ESP32-S3-DevKitC-1, ESP32-DevKitC V4 für Bluetooth, Pololu-Wandler, MAX98357A)
-stecken auf einer eigenen, zweilagigen Trägerplatine (99,5 x 99,5 mm). PN5180, microSD, LED-Ring,
-Tasten und Drehgeber hängen an beschrifteten Steckern. Alle Bauteile sind Durchsteckbauteile.
+stecken auf einer eigenen, zweilagigen Trägerplatine (144,5 x 99,5 mm). Lader, Schutzplatine und DAC
+sitzen ebenfalls auf der Platine (Modulplätze, siehe unten). PN5180, microSD, LED-Ring, Tasten,
+Drehgeber, Akkuzelle, USB-C-Buchse und Kopfhörerbuchse hängen an beschrifteten Steckern. Alle Bauteile
+sind Durchsteckbauteile.
+
+Akku und Laden: Die Zelle hängt direkt an J1 und geht auf die Schutzplatine U8 (B+/B−). Deren P−
+ist die Masse der ganzen Box, P+ geht zum Schalter J2 und zum Lader U7 (TP5000, B+/B−). Der Lader
+bekommt 5 V über J9 von der USB-C-Buchse an der Rückwand und lädt auch bei ausgeschalteter Box.
+
+**Modulplätze (U7, U8, U9):** Die Module gibt es in vielen Varianten mit unterschiedlichen Massen und
+Pad-Lagen. Deshalb hat jedes einen Umriss im Bestückungsdruck und daneben beschriftete Lötpads
+(2,54-mm-Raster). Das Modul mit Schaumklebeband in den Umriss kleben und mit kurzen Drähten an die
+gleichnamigen Pads löten. Die Umrisse sind Annahmen (TP5000 26 x 18, Schutzplatine 34 x 10,
+GY-PCM5102 33 x 24 mm): grössere Module dürfen über den Rahmen ragen, solange sie keine Pads verdecken.
 
 Kopfhörer laufen über Bluetooth: Der ESP32-DevKitC (U6) hört am I2S-Bus mit und sendet per A2DP.
 Er hängt an +5V_SW (im Tiefschlaf aus), UART an S3 GPIO47/GPIO2, Reset (EN) an GPIO48.
 Seine Antenne ragt über den rechten Rand. Firmware: `bt_bridge/`.
 
-Kabelkopfhörer: Ein PCM5102A-Modul (GY-PCM5102, am Kabel an J8) hört ebenfalls am I2S-Bus mit.
-Sein Linienausgang kommt über J9 zurück auf die Platine, geht über je 220 Ω (R13/R14, begrenzt
-Pegel und Strom) an J10 und von dort zur 3,5-mm-Einbaubuchse in der Front. Der Schaltkontakt der
+Kabelkopfhörer: Das PCM5102A-Modul (GY-PCM5102, Modulplatz U9) hört ebenfalls am I2S-Bus mit.
+Sein Linienausgang (Pads L, G, R) geht über je 220 Ω (R13/R14, begrenzt Pegel und Strom) an J8
+und von dort zur 3,5-mm-Einbaubuchse in der Front. Der Schaltkontakt der
 Buchse liegt zwischen GND und GPIO3 (interner Pull-up, kein externer: im Tiefschlaf fliesst so kein
 Strom): ohne Stecker geschlossen, mit Stecker offen. Die Firmware schaltet dann den Lautsprecher ab.
 
 - Am Modul die Lötbrücken setzen: FLT L, DEMP L, **XSMT H** (sonst bleibt der DAC stumm), FMT L.
-  SCK liegt über J8.6 an GND (interne PLL). Die Buchse auf dem Modul bleibt unbenutzt.
+  Das Pad SCK von U9 liegt an GND (interne PLL). Die Buchse auf dem Modul bleibt unbenutzt.
 - Buchse: Stereo-Einbaubuchse mit Gewinde M6 und isoliertem Schaltkontakt, der beim Einstecken öffnet.
   Hat die Buchse nur einen Schaltkontakt an der Spitze (öffnet ebenfalls beim Einstecken), diesen
-  Kontakt an J10.4 legen: ohne Stecker zieht der DAC-Ausgang (0 V Gleichspannung) GPIO3 über 220 Ω auf LOW.
+  Kontakt an J8.4 legen: ohne Stecker zieht der DAC-Ausgang (0 V Gleichspannung) GPIO3 über 220 Ω auf LOW.
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| `kicad/musikbox-traeger.net` | KiCad-Netzliste (53 Bauteile, 39 Netze) |
+| `kicad/musikbox-traeger.net` | KiCad-Netzliste (55 Bauteile, 42 Netze) |
 | `kicad/Musikbox.pretty/ESP32-S3-DevKitC-1_Socket.kicad_mod` | Footprint: zwei Buchsenleisten 1x22, 25,4 mm Reihenabstand |
 | `kicad/Musikbox.pretty/ESP32-DevKitC-V4_Socket.kicad_mod` | Footprint Bluetooth-Modul: zwei Buchsenleisten 1x19, 25,4 mm (am Board nachmessen) |
+| `kicad/Musikbox.pretty/Modul_*.kicad_mod` | Modulplätze für Lader, Schutzplatine und DAC: Umriss + beschriftete Lötpads |
 | `kicad/fp-lib-table` | bindet `Musikbox.pretty` ins Projekt ein |
 | `stueckliste.csv` | alle Bauteile der Trägerplatine mit Footprint |
 | `kicad/fertigung/musikbox-traeger-bom-jlc.csv`, `-cpl-jlc.csv` | BOM und Bestückungsliste im JLCPCB-Format für die Bestückungs-DFM bzw. Bestellung mit Bestückung (`tools/gen_jlc_assembly.py`). LCSC-Nummern eingetragen (in `gen_jlc_assembly.py` gepflegt), ausser U1/U6: zwei Buchsenleisten in einem Footprint, die von Hand einlöten |
@@ -57,7 +70,7 @@ Modul (Beschriftung auf der Platine) bestätigt werden:
 | U2 Pololu S7V8F3 | SHDN, VIN, GND, VOUT |
 | U3 Pololu U1V11F5 | SHDN, VIN, GND, VOUT |
 | U4 Adafruit MAX98357A | LRC, BCLK, DIN, GAIN, SD, GND, VIN |
-| J8 GY-PCM5102 (Kabel, frei belegbar) | VIN, GND, LCK, DIN, BCK, SCK |
+| U7, U8, U9 (Modulplätze) | keine Annahme nötig: Drähte nach der Beschriftung von Modul und Pad |
 
 Weicht ein Modul ab, die Pin-Nummern in `NETS` anpassen und neu erzeugen. Die DevKit-Pins
 folgen der Tabelle J1/J3 von Espressif; Nachbauten vorher damit vergleichen.
@@ -111,8 +124,9 @@ KiCad selbst getestet; meldet KiCad einen fehlenden Footprint, den Namen in
 
 ## Inbetriebnahme in Kürze
 
-1. TP5000 auf 3,6 V (LiFePO4) umstellen und ohne Zelle nachmessen.
-2. Platine ohne Module an ein Labornetzteil (3,3 V, Strombegrenzung 200 mA) an J1.
+1. TP5000 auf 3,6 V (LiFePO4) umstellen und ohne Zelle nachmessen (5 V an IN+/IN−, Spannung an B+).
+2. Schutzplatine U8 und Lader U7 aufkleben und verdrahten, sonst nichts stecken. Labornetzteil
+   (3,3 V, Strombegrenzung 200 mA) an J1, Schalter J2 ein: Strom nahe 0, an P+ (J2) liegen 3,3 V.
 3. S7V8F3 stecken: TP2 = 3,3 V. U1V11F5 stecken: TP3 = 0 V, mit GPIO42 auf 3,3 V → 5 V.
 4. DevKit stecken (Power-LED vorher auslöten), Schalter J2 aus, über USB flashen.
 5. Module einzeln testen, danach Ruhestrom zwischen Akku und J1 messen.

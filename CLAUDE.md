@@ -27,7 +27,8 @@ Build/test commands:
 
 ## Hardware (current focus)
 
-Design: finished modules on a hand-solderable 2-layer THT carrier board, 99.5 x 99.5 mm.
+Design: finished modules on a hand-solderable 2-layer THT carrier board, 144.5 x 99.5 mm (x from X0 = -45 to 99.5
+in `build_pcb.py`: the left 45 mm were added 2026-12-01 for charger, protection board and DAC).
 - U1 ESP32-S3-DevKitC-1 compatible with WROOM-1-**N16R8** (e.g. Waveshare ESP32-S3-DEV-KIT-N16R8),
   on 2 x 1x22 sockets, rows 25.4 mm apart; fed at the 3V3 pin, its 5V pin stays open
 - U2 Pololu S7V8F3 -> +3V3 (always on); U3 Pololu U1V11F5 -> +5V_SW, SHDN on GPIO42, off in deep sleep
@@ -37,15 +38,21 @@ Design: finished modules on a hand-solderable 2-layer THT carrier board, 99.5 x 
   classic BT (A2DP). Listens on the same I2S bus as the amp (IO26 BCLK, IO25 WS, IO33 DIN), UART to the S3
   (S3 GPIO47 -> IO18, IO19 -> S3 GPIO2), EN on GPIO48. Fed from +5V_SW at its 5V pin (off in deep sleep),
   its 3V3 pin stays open. Placed bottom right, rotated 270, antenna over the right edge (keepout "Antenne 2").
-- 3.5 mm headphone jack (redesign 2026-12-01, both BT and wired): PCM5102A module (GY-PCM5102) on a cable at
-  J8 (VIN GND LCK DIN BCK SCK, SCK to GND), same I2S bus; its line out comes back on J9 (L G R), through R13/R14
-  220 ohm to J10 (L R GND DET) -> panel-mount jack in the front wall (bottom right, enclosure `JACK`).
+- Pad modules U7 TP5000 charger, U8 1S LiFePO4 protection board, U9 GY-PCM5102 DAC: footprints
+  `Musikbox:Modul_*` generated from `PAD_MODULES` in `gen_netlist.py` = silk outline (assumed body size) + labelled
+  THT pads left/right; the module is stuck on with foam tape and wired to the pads (variants differ in size).
+  Not in the JLC BOM/CPL (`HAND_MODULES`). Power path: cell at J1 -> U8 B+/B- (nets BAT_P/BAT_N) -> P+ = VBAT_IN
+  -> switch J2 -> VSYS; **P- is board GND**. U7 charger B+/B- on VBAT_IN/GND (charges with the switch off),
+  IN+ from J9 (USB_5V, from the USB-C breakout on the back wall).
+- 3.5 mm headphone jack (redesign 2026-12-01, both BT and wired): U9 on the same I2S bus (SCK pad to GND), its
+  L/R out through R13/R14 220 ohm to J8 (L R GND DET) -> panel-mount jack in the front wall (left, above the
+  battery holder, enclosure `JACK`).
   Jack switch between GND and GPIO3 (HP_DET), internal pull-up only (disabled before deep sleep):
   closed = no plug (LOW), open = plugged (HIGH). Module solder jumper XSMT must be H.
   Firmware: `EvType::JackChanged` from `controls.cpp`, `audio_out::set_headphones(bt, jack)`; any headphone ->
   amp off, stereo, headphone volume cap; losing the last headphone pauses. Sim: panel checkbox / console `j`.
-- Battery pack off-board: LiFePO4 26650 + 1S protection board + TP5000 charger (must be set to 3.6 V) + USB-C
-- Off-board on connectors: PN5180 (2x5 IDC), microSD breakout (SDIO 1-bit), LED ring, buttons, EC11
+- Off-board on connectors: LiFePO4 26650 cell (J1), USB-C breakout (J9), PN5180 (2x5 IDC), microSD breakout
+  (SDIO 1-bit), LED ring, buttons, EC11, headphone jack (J8). TP5000 must be set to 3.6 V.
 
 Single source of truth: `hardware/tools/gen_netlist.py` (PARTS, NETS). Everything else is generated:
 - `gen_netlist.py` -> `kicad/musikbox-traeger.net`, DevKit footprint `kicad/Musikbox.pretty/`, CSVs
@@ -71,8 +78,11 @@ GND zones use min width 0.3 mm: with 0.25 the fill left necks < 0.2 mm near R8/C
 - Schematic uses global labels so net names match the board (no `/` prefix); unused pins get
   `unconnected-(Ref-Pin-PadN)` nets on the board; footprints carry the `Description`/`Bezug` fields.
 - Python zone fill ignores project rules, so DRC runs with `--refill-zones --save-board`.
-- JLCPCB tuning: outline 99.5 x 80 mm, all vias 0.4/0.8 mm, net class `PowerTrunk` 1.2 mm for
-  VBAT_IN/VSYS/+5V_SW (Power 0.8 mm for +3V3/GND), silk >= 0.15 mm. GND is exported to the DSN without
+- `place` adds 0.5 mm rule areas "Rand 1-4" (no tracks/vias) along the outline: Freerouting otherwise ends up
+  0.002 mm under the 0.3 mm edge clearance. `nudge_texts` (after ses/stitch, or `build_pcb.py silk`) moves
+  footprint and board texts off router vias (via hole taken from position + drill: fresh vias have no hole shape).
+- JLCPCB tuning: all vias 0.4/0.8 mm, net class `PowerTrunk` 1.2 mm for
+  VBAT_IN/VSYS/+5V_SW/BAT_P/BAT_N/USB_5V (Power 0.8 mm for +3V3/GND), silk >= 0.15 mm. GND is exported to the DSN without
   pours, so Freerouting gives it real tracks (as a "plane" net it left boxed-in GND pads unconnected).
   `ses` adds GND stitching vias (perimeter + around U1-U5, J3, J4); `build_pcb.py stitch` redoes only them.
   Drill files: PTH and NPTH separate; drill maps go to `reports/`, not into the upload zip.

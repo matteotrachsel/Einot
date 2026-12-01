@@ -5,63 +5,64 @@ Pos;Gruppe;Menge;Bauteil;Spezifikation;Bezug (Beispiel);ca. CHF/Stk;ca. CHF;Hinw
 4;Module;1;MAX98357A Breakout (U4);I2S-Verstaerker 3 W (Pinfolge pruefen: LRC BCLK DIN GAIN SD GND VIN);Adafruit #3006, Distrelec / Bastelgarage.ch;7.00;7.00;
 5;Module;1;74AHCT125 (U5);Pegelwandler 3,3 V -> 5 V fuer LED-Daten (DIP, gerne im Sockel);SN74AHCT125N, Distrelec / Mouser;1.00;1.00;
 6;Module;1;ESP32-DevKitC V4 (U6);Bluetooth-Koprozessor fuer Kopfhoerer (A2DP), auf 2x Buchsenleiste 1x19 (Reihenabstand 25,4 mm pruefen);Espressif ESP32-DevKitC-32E (WROOM-32E), Mouser / AliExpress;12.00;12.00;
-7;Trägerplatine;1;JST-XH-Stiftleiste 2-pol.;stehend, B2B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.15;J1
-8;Trägerplatine;1;Wannenstecker 2x5;2,54 mm, stehend;Distrelec / Reichelt / Sortiment;0.30;0.30;J3
-9;Trägerplatine;1;JST-XH-Stiftleiste 5-pol.;stehend, B5B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.15;J4
-10;Trägerplatine;3;JST-XH-Stiftleiste 3-pol.;stehend, B3B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.45;J5, J7, J9
-11;Trägerplatine;2;JST-XH-Stiftleiste 4-pol.;stehend, B4B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.30;J6, J10
-12;Trägerplatine;1;JST-XH-Stiftleiste 6-pol.;stehend, B6B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.15;J8
-13;Trägerplatine;2;Widerstand 470k;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.20;R1, R2
-14;Trägerplatine;1;Widerstand 4k7;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.10;R3
-15;Trägerplatine;1;Widerstand 330;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.10;R4
-16;Trägerplatine;1;Widerstand 33;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.10;R5
-17;Trägerplatine;7;Widerstand 10k;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.70;R6, R7, R8, R9, R10, R11, R12
-18;Trägerplatine;2;Widerstand 220;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.20;R13, R14
-19;Trägerplatine;1;Kondensator 470u 10V;Elko radial, Low-ESR;Distrelec / Reichelt / Sortiment;0.40;0.40;C1
-20;Trägerplatine;3;Kondensator 10u;Keramik, RM 5 mm, X5R/X7R, 10 V;Distrelec / Reichelt / Sortiment;0.15;0.45;C2, C5, C13
-21;Trägerplatine;1;Kondensator 100u 10V;Elko radial, Low-ESR;Distrelec / Reichelt / Sortiment;0.40;0.40;C3
-22;Trägerplatine;3;Kondensator 100n;Keramik, RM 5 mm;Distrelec / Reichelt / Sortiment;0.15;0.45;C4, C6, C7
-23;Trägerplatine;5;Kondensator 10n;Keramik, RM 5 mm;Distrelec / Reichelt / Sortiment;0.15;0.75;C8, C9, C10, C11, C12
-24;Trägerplatine;1;Leiterplatte;2 Lagen, 99,5 x 99,5 mm, 1,6 mm, HASL;JLCPCB (5 Stk. Mindestmenge);25.00;25.00;"Gerber-ZIP: hardware/kicad/fertigung/; Preis fuer 5 Stk. inkl. Versand"
-25;Trägerplatine;4;Buchsenleiste 1x22;2,54 mm, gerade;AliExpress / Distrelec;0.60;2.40;U1 (2) + Reserve
-26;Trägerplatine;2;Buchsenleiste 1x19;2,54 mm, gerade;AliExpress / Distrelec;0.60;1.20;"U6; oder 1x22 kuerzen"
-27;Trägerplatine;2;Buchsenleiste 1x4;2,54 mm;AliExpress / Distrelec;0.20;0.40;U2, U3
-28;Trägerplatine;1;Buchsenleiste 1x7;2,54 mm;AliExpress / Distrelec;0.30;0.30;U4
-29;Trägerplatine;1;IC-Sockel DIP-14;Praezision oder Federkontakt;Distrelec;0.40;0.40;U5
-30;Trägerplatine;1;Stiftleiste 1x40;2,54 mm, abbrechbar;AliExpress / Distrelec;0.50;0.50;J2, JP1, JP2, TP1-TP4
-31;Trägerplatine;2;Jumper;2,54 mm;AliExpress;0.10;0.20;JP1 gesteckt, JP2 Reserve
-32;Trägerplatine;4;Abstandsbolzen M3 x 10;Messing, Innen/Innen;AliExpress-Sortiment;0.20;0.80;
-33;Trägerplatine;4;Schraube M3 x 6;Zylinderkopf;Sortiment;0.05;0.20;Platine auf Bolzen
-34;Trägerplatine;4;Senkschraube M3 x 12;Senkkopf;Sortiment;0.05;0.20;Bolzen von unten durch den Boden
-35;Peripherie;1;RFID-Leser PN5180;NFC-Modul 13,56 MHz, ISO 15693, mit Antenne;AliExpress;12.00;12.00;Masse nachmessen (Modell: 85 x 60 mm)
-36;Peripherie;1;Flachbandkabel 10-pol. mit 2 IDC-Buchsen 2x5;2,54 mm, ca. 20 cm;AliExpress / Distrelec;2.50;2.50;"J3 zum PN5180; Pinbelegung siehe verdrahtung.csv"
-37;Peripherie;1;LED-Ring 24 x WS2812B;Aussen 65,6 mm, innen 52,3 mm;Adafruit #1586 oder Nachbau;10.00;10.00;Nachbau: Lochkreis Ø59 nachmessen
-38;Peripherie;1;Lautsprecher 50 mm;Breitband, 4 Ohm, 3 W, Korb Ø <= 51 mm, Tiefe <= 30 mm;AliExpress, Visaton;6.00;6.00;"muss in den LED-Ring passen; 8 Ohm geht, ist leiser"
-39;Peripherie;3;Arcade-Taster 24 mm;Schraubmutter, Mikroschalter, verschiedene Farben;AliExpress;1.50;4.50;Gewinde muss fuer 9 mm Holz reichen
-40;Peripherie;1;Drehgeber EC11;20 Rastungen, 6-mm-Achse (D oder geriffelt);AliExpress / Distrelec;1.50;1.50;Taster im Drehgeber bleibt unbenutzt
-41;Peripherie;1;Drehknopf Ø30;fuer 6-mm-Achse, Holz oder Kunststoff;AliExpress / Etsy;3.00;3.00;
-42;Peripherie;1;I2S-DAC-Modul PCM5102A;GY-PCM5102 (violett), 3,3-V-Regler an Bord;AliExpress;4.00;4.00;"J8/J9; Loetbruecken: FLT L, DEMP L, XSMT H, FMT L. Die Buchse auf dem Modul bleibt unbenutzt"
-43;Peripherie;1;Klinkenbuchse 3,5 mm stereo;Einbau, Gewinde M6 (Loch Ø6,2), mit Schaltkontakt;Distrelec / AliExpress;2.00;2.00;"J10, Vorderwand; Kontakt muss beim Einstecken oeffnen (siehe README)"
-44;Peripherie;1;microSD-Breakout;3,3 V, ohne Pegelwandler;Adafruit #4682;4.00;4.00;J4
-45;Peripherie;1;microSD-Karte;16-32 GB, FAT32;beliebig;8.00;8.00;
-46;Peripherie;1;JST-XH-Kabelsatz;2- bis 6-pol., vorgecrimpt, je 20 cm;AliExpress-Sortiment;5.00;5.00;J1, J4-J10
-47;Peripherie;1;Litze 0,25 mm²;verschiedene Farben, je 1 m;Sortiment;3.00;3.00;Taster, Lautsprecher, Schalter
-48;Strom;1;Akku LiFePO4 26650;3,2 V, 3000-4000 mAh;Akkuteile.ch / Nkon;10.00;10.00;nur LiFePO4, kein Li-Ion
-49;Strom;1;Akkuhalter 1 x 26650;mit Litzen;AliExpress;2.00;2.00;
-50;Strom;1;Schutzplatine 1S LiFePO4;3,2 V, >= 3 A;AliExpress;1.50;1.50;zwischen Zelle und J1
-51;Strom;1;Lademodul TP5000;1 A, auf 3,6 V (LiFePO4) eingestellt;AliExpress;2.50;2.50;vor dem Einbau ohne Zelle auf 3,6 V pruefen
-52;Strom;1;USB-C-Buchse (Breakout);nur Strom, MIT 5,1-kOhm-CC-Widerstaenden;AliExpress;1.50;1.50;ohne CC-Widerstaende liefern USB-C-Netzteile keinen Strom
-53;Strom;1;Kippschalter Ein/Aus;1-polig, >= 2 A, Gewinde M6;Distrelec / AliExpress;2.00;2.00;an J2
-54;Gehäuse;1;Birke-Multiplex 9 mm;Zuschnitt nach hardware/gehaeuse/zuschnitt.csv (ca. 660 x 310 mm);Baumarkt (Jumbo, Hornbach) oder Schreinerei;20.00;20.00;6 Platten
-55;Gehäuse;1;Vierkantleiste 12 x 12 mm;Buche oder Kiefer, 0,5 m;Baumarkt;3.00;3.00;4 Eckleisten zu 122 mm
-56;Gehäuse;4;Spanplattenschraube 3,5 x 25;Senkkopf;Sortiment;0.05;0.20;Boden in die Eckleisten
-57;Gehäuse;4;Gummifuss Ø15;selbstklebend;Baumarkt;0.30;1.20;
-58;Gehäuse;4;Abstandshalter 10 mm + Holzschraube 2,5 x 12;fuer PN5180;Sortiment;0.20;0.80;PN5180 unter die Figurenmulde
-59;Gehäuse;1;Holzleim;wasserfest (D3);Baumarkt;6.00;6.00;
-60;Gehäuse;1;Hartwachsoel;speichelfest nach EN 71-3;Baumarkt (z. B. Osmo 3032);15.00;15.00;Kleinmenge reicht
-61;Gehäuse;1;Schleifpapier;Koernung 120, 180, 240;Baumarkt;4.00;4.00;
-62;Gehäuse;1;Heisskleber oder Montagekleber;;Baumarkt;3.00;3.00;Lautsprecher, LED-Ring, USB-C, microSD
-63;Gehäuse;1;Opal-Acryl 3 mm (optional);Ring Ø66/Ø52 oder Streifen;Laserzuschnitt / Bastelbedarf;4.00;4.00;streut das LED-Licht hinter den Lichtloechern
-64;Figuren;10;NFC-Tag ICODE SLIX/SLIX2;ISO 15693, Sticker oder Scheibe Ø25 mm;AliExpress / Zipnfc;1.00;10.00;kein NTAG/MIFARE: der PN5180 liest hier ISO 15693
-65;Figuren;10;Spielfigur;Holz oder Kunststoff, Standfuss <= Ø65 mm;nach Wahl;0.00;0.00;"Tag unter den Fuss kleben; vorhandene Tonies funktionieren auch"
-;;;Summe;;;;245.15;grobe Schaetzung
+7;Module;1;TP5000 (U7);Lademodul LiFePO4 (auf 3,6 V stellen), auf Modulplatz geklebt, 4 Draehte;TP5000-Modul 1 A, AliExpress (vor dem Einbau ohne Zelle auf 3,6 V pruefen);2.50;2.50;
+8;Module;1;Schutz 1S LiFePO4 (U8);Schutzplatine 1S LiFePO4 (>= 3 A), auf Modulplatz geklebt, 4 Draehte;Schutzplatine 1S LiFePO4 >= 3 A, AliExpress;1.50;1.50;
+9;Module;1;PCM5102A (U9);I2S-DAC fuer die Kopfhoererbuchse, auf Modulplatz geklebt, 9 Draehte;"GY-PCM5102 (violett), AliExpress; Loetbruecken FLT L, DEMP L, XSMT H, FMT L";4.00;4.00;
+10;Trägerplatine;2;JST-XH-Stiftleiste 2-pol.;stehend, B2B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.30;J1, J9
+11;Trägerplatine;1;Wannenstecker 2x5;2,54 mm, stehend;Distrelec / Reichelt / Sortiment;0.30;0.30;J3
+12;Trägerplatine;1;JST-XH-Stiftleiste 5-pol.;stehend, B5B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.15;J4
+13;Trägerplatine;2;JST-XH-Stiftleiste 3-pol.;stehend, B3B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.30;J5, J7
+14;Trägerplatine;2;JST-XH-Stiftleiste 4-pol.;stehend, B4B-XH-A;Distrelec / Reichelt / Sortiment;0.15;0.30;J6, J8
+15;Trägerplatine;2;Widerstand 470k;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.20;R1, R2
+16;Trägerplatine;1;Widerstand 4k7;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.10;R3
+17;Trägerplatine;1;Widerstand 330;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.10;R4
+18;Trägerplatine;1;Widerstand 33;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.10;R5
+19;Trägerplatine;7;Widerstand 10k;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.70;R6, R7, R8, R9, R10, R11, R12
+20;Trägerplatine;2;Widerstand 220;Metallschicht 0,25 W, 1 %, axial RM 7,62;Distrelec / Reichelt / Sortiment;0.10;0.20;R13, R14
+21;Trägerplatine;1;Kondensator 470u 10V;Elko radial, Low-ESR;Distrelec / Reichelt / Sortiment;0.40;0.40;C1
+22;Trägerplatine;3;Kondensator 10u;Keramik, RM 5 mm, X5R/X7R, 10 V;Distrelec / Reichelt / Sortiment;0.15;0.45;C2, C5, C13
+23;Trägerplatine;1;Kondensator 100u 10V;Elko radial, Low-ESR;Distrelec / Reichelt / Sortiment;0.40;0.40;C3
+24;Trägerplatine;3;Kondensator 100n;Keramik, RM 5 mm;Distrelec / Reichelt / Sortiment;0.15;0.45;C4, C6, C7
+25;Trägerplatine;5;Kondensator 10n;Keramik, RM 5 mm;Distrelec / Reichelt / Sortiment;0.15;0.75;C8, C9, C10, C11, C12
+26;Trägerplatine;1;Leiterplatte;2 Lagen, 144,5 x 99,5 mm, 1,6 mm, HASL;JLCPCB (5 Stk. Mindestmenge);35.00;35.00;"Gerber-ZIP: hardware/kicad/fertigung/; Preis fuer 5 Stk. inkl. Versand"
+27;Trägerplatine;4;Buchsenleiste 1x22;2,54 mm, gerade;AliExpress / Distrelec;0.60;2.40;U1 (2) + Reserve
+28;Trägerplatine;2;Buchsenleiste 1x19;2,54 mm, gerade;AliExpress / Distrelec;0.60;1.20;"U6; oder 1x22 kuerzen"
+29;Trägerplatine;2;Buchsenleiste 1x4;2,54 mm;AliExpress / Distrelec;0.20;0.40;U2, U3
+30;Trägerplatine;1;Buchsenleiste 1x7;2,54 mm;AliExpress / Distrelec;0.30;0.30;U4
+31;Trägerplatine;1;IC-Sockel DIP-14;Praezision oder Federkontakt;Distrelec;0.40;0.40;U5
+32;Trägerplatine;1;Stiftleiste 1x40;2,54 mm, abbrechbar;AliExpress / Distrelec;0.50;0.50;J2, JP1, JP2, TP1-TP4
+33;Trägerplatine;2;Jumper;2,54 mm;AliExpress;0.10;0.20;JP1 gesteckt, JP2 Reserve
+34;Trägerplatine;1;Schaumklebeband doppelseitig;ca. 1 mm, 20 cm;Baumarkt;2.00;2.00;Module U7, U8, U9 auf ihre Plaetze kleben
+35;Trägerplatine;1;Schaltdraht 0,25 mm²;verzinnt, 1 m;Sortiment;1.00;1.00;Module an ihre Loetpads (17 kurze Draehte)
+36;Trägerplatine;4;Abstandsbolzen M3 x 10;Messing, Innen/Innen;AliExpress-Sortiment;0.20;0.80;
+37;Trägerplatine;4;Schraube M3 x 6;Zylinderkopf;Sortiment;0.05;0.20;Platine auf Bolzen
+38;Trägerplatine;4;Senkschraube M3 x 12;Senkkopf;Sortiment;0.05;0.20;Bolzen von unten durch den Boden
+39;Peripherie;1;RFID-Leser PN5180;NFC-Modul 13,56 MHz, ISO 15693, mit Antenne;AliExpress;12.00;12.00;Masse nachmessen (Modell: 85 x 60 mm)
+40;Peripherie;1;Flachbandkabel 10-pol. mit 2 IDC-Buchsen 2x5;2,54 mm, ca. 20 cm;AliExpress / Distrelec;2.50;2.50;"J3 zum PN5180; Pinbelegung siehe verdrahtung.csv"
+41;Peripherie;1;LED-Ring 24 x WS2812B;Aussen 65,6 mm, innen 52,3 mm;Adafruit #1586 oder Nachbau;10.00;10.00;Nachbau: Lochkreis Ø59 nachmessen
+42;Peripherie;1;Lautsprecher 50 mm;Breitband, 4 Ohm, 3 W, Korb Ø <= 51 mm, Tiefe <= 30 mm;AliExpress, Visaton;6.00;6.00;"muss in den LED-Ring passen; 8 Ohm geht, ist leiser"
+43;Peripherie;3;Arcade-Taster 24 mm;Schraubmutter, Mikroschalter, verschiedene Farben;AliExpress;1.50;4.50;Gewinde muss fuer 9 mm Holz reichen
+44;Peripherie;1;Drehgeber EC11;20 Rastungen, 6-mm-Achse (D oder geriffelt);AliExpress / Distrelec;1.50;1.50;Taster im Drehgeber bleibt unbenutzt
+45;Peripherie;1;Drehknopf Ø30;fuer 6-mm-Achse, Holz oder Kunststoff;AliExpress / Etsy;3.00;3.00;
+46;Peripherie;1;Klinkenbuchse 3,5 mm stereo;Einbau, Gewinde M6 (Loch Ø6,2), mit Schaltkontakt;Distrelec / AliExpress;2.00;2.00;"J8, Vorderwand; Kontakt muss beim Einstecken oeffnen (siehe README)"
+47;Peripherie;1;microSD-Breakout;3,3 V, ohne Pegelwandler;Adafruit #4682;4.00;4.00;J4
+48;Peripherie;1;microSD-Karte;16-32 GB, FAT32;beliebig;8.00;8.00;
+49;Peripherie;1;JST-XH-Kabelsatz;2- bis 6-pol., vorgecrimpt, je 20 cm;AliExpress-Sortiment;5.00;5.00;J1, J4-J9
+50;Peripherie;1;Litze 0,25 mm²;verschiedene Farben, je 1 m;Sortiment;3.00;3.00;Taster, Lautsprecher, Schalter
+51;Strom;1;Akku LiFePO4 26650;3,2 V, 3000-4000 mAh;Akkuteile.ch / Nkon;10.00;10.00;nur LiFePO4, kein Li-Ion
+52;Strom;1;Akkuhalter 1 x 26650;mit Litzen;AliExpress;2.00;2.00;Litzen mit JST-XH-Stecker an J1
+53;Strom;1;USB-C-Buchse (Breakout);nur Strom, MIT 5,1-kOhm-CC-Widerstaenden;AliExpress;1.50;1.50;ohne CC-Widerstaende liefern USB-C-Netzteile keinen Strom
+54;Strom;1;Kippschalter Ein/Aus;1-polig, >= 2 A, Gewinde M6;Distrelec / AliExpress;2.00;2.00;an J2
+55;Gehäuse;1;Birke-Multiplex 9 mm;Zuschnitt nach hardware/gehaeuse/zuschnitt.csv (ca. 660 x 310 mm);Baumarkt (Jumbo, Hornbach) oder Schreinerei;20.00;20.00;6 Platten
+56;Gehäuse;1;Vierkantleiste 12 x 12 mm;Buche oder Kiefer, 0,5 m;Baumarkt;3.00;3.00;4 Eckleisten zu 122 mm
+57;Gehäuse;4;Spanplattenschraube 3,5 x 25;Senkkopf;Sortiment;0.05;0.20;Boden in die Eckleisten
+58;Gehäuse;4;Gummifuss Ø15;selbstklebend;Baumarkt;0.30;1.20;
+59;Gehäuse;4;Abstandshalter 10 mm + Holzschraube 2,5 x 12;fuer PN5180;Sortiment;0.20;0.80;PN5180 unter die Figurenmulde
+60;Gehäuse;1;Holzleim;wasserfest (D3);Baumarkt;6.00;6.00;
+61;Gehäuse;1;Hartwachsoel;speichelfest nach EN 71-3;Baumarkt (z. B. Osmo 3032);15.00;15.00;Kleinmenge reicht
+62;Gehäuse;1;Schleifpapier;Koernung 120, 180, 240;Baumarkt;4.00;4.00;
+63;Gehäuse;1;Heisskleber oder Montagekleber;;Baumarkt;3.00;3.00;Lautsprecher, LED-Ring, USB-C, microSD
+64;Gehäuse;1;Opal-Acryl 3 mm (optional);Ring Ø66/Ø52 oder Streifen;Laserzuschnitt / Bastelbedarf;4.00;4.00;streut das LED-Licht hinter den Lichtloechern
+65;Figuren;10;NFC-Tag ICODE SLIX/SLIX2;ISO 15693, Sticker oder Scheibe Ø25 mm;AliExpress / Zipnfc;1.00;10.00;kein NTAG/MIFARE: der PN5180 liest hier ISO 15693
+66;Figuren;10;Spielfigur;Holz oder Kunststoff, Standfuss <= Ø65 mm;nach Wahl;0.00;0.00;"Tag unter den Fuss kleben; vorhandene Tonies funktionieren auch"
+;;;Summe;;;;258.00;grobe Schaetzung

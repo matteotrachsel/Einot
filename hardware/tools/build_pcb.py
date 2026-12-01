@@ -13,7 +13,8 @@ Schritte:
   silk     nur Bestueckungsdruck nachbessern (Linien kuerzen, Texte von Vias wegschieben)
 Ohne Argument: nur "place".
 
-Koordinaten in mm, Platinenecke oben links = (0, 0), Platine 99,5 x 99,5 mm.
+Koordinaten in mm, Ursprung = Ecke oben links des urspruenglichen 99,5-mm-Bereichs. Die Platine ist nach links
+bis x = X0 erweitert (Modulplaetze fuer Lader, Schutzplatine und DAC): 144,5 x 99,5 mm.
 """
 import os
 import sys
@@ -30,7 +31,8 @@ PCB = os.path.join(KICAD_DIR, "musikbox-traeger.kicad_pcb")
 DSN = os.path.join(KICAD_DIR, "musikbox-traeger.dsn")
 SES = os.path.join(KICAD_DIR, "musikbox-traeger.ses")
 OX, OY = 50.0, 50.0          # Lage der Platinenecke auf dem Blatt
-W, H, R_CORNER = 99.5, 99.5, 2.0     # unter 100 x 100 mm (JLCPCB-Aktionspreis)
+W, H, R_CORNER = 99.5, 99.5, 2.0     # rechter Rand / Hoehe
+X0 = -45.0                    # linker Rand: Platz fuer Lader U7, Schutzplatine U8 und DAC U9
 SILK_W = 0.2                  # JLCPCB-DFM warnt unter 0,2 mm Strichstaerke
 SILK_PAD_CLEAR = 0.2          # Bestueckungsdruck -> Pad-Kupfer (JLCPCB-DFM)
 SILK_VIA_CLEAR = 0.15         # Bestueckungsdruck -> Via-Kupfer, also >= 0,35 mm zur Bohrung
@@ -53,7 +55,6 @@ PLACE = {
     "U2": (46.0, 18.0, 90), "U3": (61.0, 18.0, 90),
     "C5": (46.0, 23.0, 0), "C6": (46.0, 26.0, 0),
     "C3": (63.5, 24.0, 0), "C2": (74.0, 12.0, 0),
-    "J1": (78.0, 4.0, 0), "J2": (86.0, 4.0, 90),
     "TP1": (85.0, 20.0, 0), "TP2": (88.7, 20.0, 0), "TP3": (92.4, 20.0, 0), "TP4": (96.1, 20.0, 0),
     # Verstaerker (Modul ragt nach oben bis y = 30)
     "U4": (44.0, 50.0, 90), "C1": (65.0, 48.0, 0), "JP2": (50.0, 55.0, 90),
@@ -64,14 +65,16 @@ PLACE = {
     # Bluetooth-Modul ESP32-DevKitC V4 quer unten rechts: Pin 1 rechts, Antenne ragt ueber den rechten Rand,
     # USB zeigt nach links (frei zugaenglich zum Flashen). Leisten bei y = 60 und y = 85,4.
     "U6": (97.3, 60.0, 270), "C13": (53.5, 64.0, 0),
-    # Kopfhoererbuchse: DAC-Modul (J8), DAC-Ausgang (J9) -> 220 Ohm (R13/R14) -> Einbaubuchse (J10), unter dem USB des DevKits
-    "J8": (6.0, 68.0, 0), "J9": (6.0, 79.0, 0), "R13": (17.0, 77.0, 0), "R14": (17.0, 81.0, 0),
-    "J10": (29.0, 73.0, 0),
+    # Linke Erweiterung: Akku (J1) -> Schutzplatine U8 -> Schalter J2; USB-5V (J9) -> Lader U7; DAC U9 -> 220 Ohm
+    # (R13/R14) -> Klinke J8. Module kleben im Umriss, Draehte zu den Pads.
+    "J1": (-33.0, 4.0, 0), "J9": (-22.0, 4.0, 0), "J2": (-10.0, 4.0, 0),
+    "U8": (-42.0, 15.0, 0), "U7": (-42.0, 36.0, 0), "U9": (-42.0, 56.0, 0),
+    "R13": (-2.0, 78.0, 0), "R14": (-2.0, 82.0, 0), "J8": (-40.0, 88.0, 0),
     # Stecker unterer Rand
     "J6": (11.0, 94.0, 0), "J7": (25.0, 94.0, 0), "J3": (39.0, 93.5, 90), "JP1": (40.0, 84.0, 90),
     "J4": (62.0, 94.0, 0),
     # Befestigung
-    "H1": (4.0, 4.0, 0), "H2": (96.0, 4.0, 0), "H3": (4.0, 95.5, 0), "H4": (96.0, 95.5, 0),
+    "H1": (X0 + 4.0, 4.0, 0), "H2": (96.0, 4.0, 0), "H3": (X0 + 4.0, 95.5, 0), "H4": (96.0, 95.5, 0),
 }
 
 # Platz fuer aufgesteckte Module (Bestueckungsdruck): Ref -> (x0, y0, x1, y1, Text)
@@ -82,16 +85,15 @@ MODULE_OUTLINES = {
 }
 
 LABELS = [  # (Text, x, y, Groesse[, Drehung])  Steckerbeschriftung enthaelt die Referenz
-    ("J1 AKKU P+ P-", 79.2, 9.6, 0.8),
-    ("J2 SCHALTER", 87.3, 7.0, 0.8),
+    ("J1 AKKU + -", -31.75, 9.0, 0.8),
+    ("J9 USB 5V G", -20.75, 9.0, 0.8),
+    ("J2 SCHALTER", -8.73, 9.0, 0.8),
     ("J3 RFID", 44.0, 86.4, 1.0),
     ("J4 SD 3V3 G CLK CMD D0", 67.0, 89.6, 0.8),
     ("J5 LED 5V DIN G", 91.0, 32.5, 0.8, 90),
     ("J6 PLAY NEXT PREV G", 14.75, 89.6, 0.8),
     ("J7 DREH A C B", 27.5, 89.6, 0.8),
-    ("J8 DAC VIN G LCK DIN BCK SCK", 13.0, 63.6, 0.8),
-    ("J9 DAC L G R", 8.5, 74.6, 0.8),
-    ("J10 KLINKE L R G DET", 32.75, 68.6, 0.8),
+    ("J8 KLINKE L R G DET", -36.25, 84.4, 0.8),
     ("JP1 3V3 RFID", 41.3, 81.4, 0.8),
     ("U6 BLUETOOTH", 74.0, 66.0, 1.0),
     ("JP2 12dB", 51.3, 57.6, 0.8),
@@ -179,14 +181,14 @@ def add_text(board, text, x, y, size, rot=0, layer=pcbnew.F_SilkS):
 
 def outline(board):
     r, e = R_CORNER, pcbnew.Edge_Cuts
-    add_segment(board, e, (r, 0), (W - r, 0), 0.1)
+    add_segment(board, e, (X0 + r, 0), (W - r, 0), 0.1)
     add_segment(board, e, (W, r), (W, H - r), 0.1)
-    add_segment(board, e, (W - r, H), (r, H), 0.1)
-    add_segment(board, e, (0, H - r), (0, r), 0.1)
-    add_arc(board, e, (r, r), (0, r), 90, 0.1)
+    add_segment(board, e, (W - r, H), (X0 + r, H), 0.1)
+    add_segment(board, e, (X0, H - r), (X0, r), 0.1)
+    add_arc(board, e, (X0 + r, r), (X0, r), 90, 0.1)
     add_arc(board, e, (W - r, r), (W - r, 0), 90, 0.1)
     add_arc(board, e, (W - r, H - r), (W, H - r), 90, 0.1)
-    add_arc(board, e, (r, H - r), (r, H), 90, 0.1)
+    add_arc(board, e, (X0 + r, H - r), (X0 + r, H), 90, 0.1)
 
 
 def zone_points(zone, pts):
@@ -201,7 +203,7 @@ def rounded_rect(m, r, steps=6):
     import math
     rr = r - m
     pts = []
-    for cx, cy, a0 in ((W - r, r, 270), (W - r, H - r, 0), (r, H - r, 90), (r, r, 180)):
+    for cx, cy, a0 in ((W - r, r, 270), (W - r, H - r, 0), (X0 + r, H - r, 90), (X0 + r, r, 180)):
         for i in range(steps + 1):
             a = math.radians(a0 + 90 * i / steps)
             pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
@@ -240,6 +242,10 @@ ANTENNA_KEEPOUTS = [(12.5, 0.0, 33.0, 3.0), (95.5, 62.5, 99.5, 82.9)]
 def add_keepouts(board):
     for i, rect in enumerate(ANTENNA_KEEPOUTS):
         add_keepout(board, rect, "Antenne" if i == 0 else f"Antenne {i + 1}")
+    # Freerouting rundet den Randabstand knapp unter 0,3 mm: 0,5 mm breiter Streifen ohne Bahnen und Vias
+    e = 0.5
+    for i, rect in enumerate(((X0, 0, W, e), (X0, H - e, W, H), (X0, 0, X0 + e, H), (W - e, 0, W, H))):
+        add_keepout(board, rect, f"Rand {i + 1}")
 
 
 def add_keepout(board, rect, name):
@@ -270,7 +276,7 @@ def place_reference(fp, ref, x, y, rot):
     t = fp.Reference()
     t.SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
     t.SetTextThickness(mm(SILK_W))
-    if ref.startswith(("J", "H", "U2", "U3", "U4")):
+    if ref.startswith(("J", "H", "U2", "U3", "U4", "U7", "U8", "U9")):
         t.SetVisible(False)
         return
     import math
@@ -384,7 +390,7 @@ def fill_and_save(board, path):
 
 # GND-Stitching: verbindet die GND-Flaechen oben und unten am Rand und bei den Modulen
 VIA_D, VIA_DRILL = 0.8, 0.4
-STITCH_NEAR = ("U1", "U2", "U3", "U4", "U5", "U6", "J3", "J4")
+STITCH_NEAR = ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "J3", "J4")
 STITCH_CLEAR = 0.35      # Kupferabstand zu fremden Netzen (Regel 0,25 mm + Reserve)
 STITCH_SPACING = 4.0     # Mindestabstand zwischen zwei Stitching-Vias
 EDGE_INSET = 1.4         # Via-Mitte zum Platinenrand (Rand-Regel 0,3 mm + Radius + Reserve)
@@ -404,7 +410,7 @@ def stitch_candidates(board):
             pts.extend([(x0, y), (x1, y)])
 
     e = EDGE_INSET
-    ring(e + 2.0, e, W - e - 2.0, H - e, 5.0)            # Platinenrand
+    ring(X0 + e + 2.0, e, W - e - 2.0, H - e, 5.0)       # Platinenrand
     for fp in board.GetFootprints():
         if fp.GetReference() not in STITCH_NEAR:
             continue
@@ -449,10 +455,10 @@ def add_stitching(board):
 
     placed = []
     for x, y in stitch_candidates(board):
-        if not (EDGE_INSET <= x <= W - EDGE_INSET and EDGE_INSET <= y <= H - EDGE_INSET):
+        if not (X0 + EDGE_INSET <= x <= W - EDGE_INSET and EDGE_INSET <= y <= H - EDGE_INSET):
             continue
         # abgerundete Ecken
-        cx, cy = min(max(x, R_CORNER), W - R_CORNER), min(max(y, R_CORNER), H - R_CORNER)
+        cx, cy = min(max(x, X0 + R_CORNER), W - R_CORNER), min(max(y, R_CORNER), H - R_CORNER)
         if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 > R_CORNER - EDGE_INSET:
             continue
         if any(k[0] - 1.0 <= x <= k[2] + 1.0 and k[1] - 1.0 <= y <= k[3] + 1.0 for k in ANTENNA_KEEPOUTS):
@@ -598,7 +604,8 @@ def nudge_texts(board):
     holes, pads = [], {pcbnew.F_Cu: [], pcbnew.B_Cu: []}
     for t in board.GetTracks():
         if t.GetClass() == "PCB_VIA":
-            holes.append(t.GetEffectiveHoleShape())
+            # Bohrung direkt aus Lage und Durchmesser: bei frisch importierten Vias ist die Lochform noch leer
+            holes.append(pcbnew.SHAPE_CIRCLE(t.GetPosition(), t.GetDrillValue() // 2))
     for pad in board.GetPads():
         if pad.HasHole():
             holes.append(pad.GetEffectiveHoleShape())
@@ -616,9 +623,10 @@ def nudge_texts(board):
     for r in [0.25 * i for i in range(1, 13)]:
         offsets += [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(0, 360, 30)]
     moved, stuck = 0, []
-    for fp in board.GetFootprints():
-        texts = [f for f in fp.GetFields() if f.IsVisible()] + \
-                [g for g in fp.GraphicalItems() if isinstance(g, pcbnew.PCB_TEXT)]
+    owners = [(fp.GetReference(), [f for f in fp.GetFields() if f.IsVisible()]
+               + [g for g in fp.GraphicalItems() if isinstance(g, pcbnew.PCB_TEXT)]) for fp in board.GetFootprints()]
+    owners.append(("Platine", [d for d in board.GetDrawings() if isinstance(d, pcbnew.PCB_TEXT)]))
+    for owner, texts in owners:
         for txt in texts:
             if txt.GetLayer() not in silk_to_cu or not blocked(txt):
                 continue
@@ -630,7 +638,7 @@ def nudge_texts(board):
                     break
             else:
                 txt.SetPosition(home)
-                stuck.append(f"{fp.GetReference()} '{txt.GetShownText(False)}'")
+                stuck.append(f"{owner} '{txt.GetShownText(False)}'")
     print(f"Bestueckungsdruck: {moved} Texte von Bohrungen/Pads weggeschoben"
           + (f", kein Platz fuer {', '.join(stuck)}" if stuck else ""))
 

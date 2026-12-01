@@ -24,12 +24,15 @@ MODULES = {
     "U4": (7.0, "Adafruit #3006, Distrelec / Bastelgarage.ch"),
     "U5": (1.0, "SN74AHCT125N, Distrelec / Mouser"),
     "U6": (12.0, "Espressif ESP32-DevKitC-32E (WROOM-32E), Mouser / AliExpress"),
+    "U7": (2.5, "TP5000-Modul 1 A, AliExpress (vor dem Einbau ohne Zelle auf 3,6 V pruefen)"),
+    "U8": (1.5, "Schutzplatine 1S LiFePO4 >= 3 A, AliExpress"),
+    "U9": (4.0, "GY-PCM5102 (violett), AliExpress; Loetbruecken FLT L, DEMP L, XSMT H, FMT L"),
 }
 
 # Alles ausser den Platinenbauteilen: (Gruppe, Menge, Bauteil, Spezifikation, Bezugsbeispiel, CHF/Stk, Hinweis)
 EXTRA = [
     # Traegerplatine: Leiterplatte und Steck-/Montageteile
-    ("Trägerplatine", 1, "Leiterplatte", "2 Lagen, 99,5 x 99,5 mm, 1,6 mm, HASL", "JLCPCB (5 Stk. Mindestmenge)", 25.0,
+    ("Trägerplatine", 1, "Leiterplatte", "2 Lagen, 144,5 x 99,5 mm, 1,6 mm, HASL", "JLCPCB (5 Stk. Mindestmenge)", 35.0,
      "Gerber-ZIP: hardware/kicad/fertigung/; Preis fuer 5 Stk. inkl. Versand"),
     ("Trägerplatine", 4, "Buchsenleiste 1x22", "2,54 mm, gerade", "AliExpress / Distrelec", 0.6, "U1 (2) + Reserve"),
     ("Trägerplatine", 2, "Buchsenleiste 1x19", "2,54 mm, gerade", "AliExpress / Distrelec", 0.6, "U6; oder 1x22 kuerzen"),
@@ -39,6 +42,9 @@ EXTRA = [
     ("Trägerplatine", 1, "Stiftleiste 1x40", "2,54 mm, abbrechbar", "AliExpress / Distrelec", 0.5,
      "J2, JP1, JP2, TP1-TP4"),
     ("Trägerplatine", 2, "Jumper", "2,54 mm", "AliExpress", 0.1, "JP1 gesteckt, JP2 Reserve"),
+    ("Trägerplatine", 1, "Schaumklebeband doppelseitig", "ca. 1 mm, 20 cm", "Baumarkt", 2.0,
+     "Module U7, U8, U9 auf ihre Plaetze kleben"),
+    ("Trägerplatine", 1, "Schaltdraht 0,25 mm²", "verzinnt, 1 m", "Sortiment", 1.0, "Module an ihre Loetpads (17 kurze Draehte)"),
     ("Trägerplatine", 4, "Abstandsbolzen M3 x 10", "Messing, Innen/Innen", "AliExpress-Sortiment", 0.2, ""),
     ("Trägerplatine", 4, "Schraube M3 x 6", "Zylinderkopf", "Sortiment", 0.05, "Platine auf Bolzen"),
     ("Trägerplatine", 4, "Senkschraube M3 x 12", "Senkkopf", "Sortiment", 0.05, "Bolzen von unten durch den Boden"),
@@ -57,22 +63,17 @@ EXTRA = [
     ("Peripherie", 1, "Drehgeber EC11", "20 Rastungen, 6-mm-Achse (D oder geriffelt)", "AliExpress / Distrelec", 1.5,
      "Taster im Drehgeber bleibt unbenutzt"),
     ("Peripherie", 1, "Drehknopf Ø30", "fuer 6-mm-Achse, Holz oder Kunststoff", "AliExpress / Etsy", 3.0, ""),
-    ("Peripherie", 1, "I2S-DAC-Modul PCM5102A", "GY-PCM5102 (violett), 3,3-V-Regler an Bord", "AliExpress", 4.0,
-     "J8/J9; Loetbruecken: FLT L, DEMP L, XSMT H, FMT L. Die Buchse auf dem Modul bleibt unbenutzt"),
     ("Peripherie", 1, "Klinkenbuchse 3,5 mm stereo", "Einbau, Gewinde M6 (Loch Ø6,2), mit Schaltkontakt", "Distrelec / AliExpress",
-     2.0, "J10, Vorderwand; Kontakt muss beim Einstecken oeffnen (siehe README)"),
+     2.0, "J8, Vorderwand; Kontakt muss beim Einstecken oeffnen (siehe README)"),
     ("Peripherie", 1, "microSD-Breakout", "3,3 V, ohne Pegelwandler", "Adafruit #4682", 4.0, "J4"),
     ("Peripherie", 1, "microSD-Karte", "16-32 GB, FAT32", "beliebig", 8.0, ""),
     ("Peripherie", 1, "JST-XH-Kabelsatz", "2- bis 6-pol., vorgecrimpt, je 20 cm", "AliExpress-Sortiment", 5.0,
-     "J1, J4-J10"),
+     "J1, J4-J9"),
     ("Peripherie", 1, "Litze 0,25 mm²", "verschiedene Farben, je 1 m", "Sortiment", 3.0, "Taster, Lautsprecher, Schalter"),
 
     # Strom
     ("Strom", 1, "Akku LiFePO4 26650", "3,2 V, 3000-4000 mAh", "Akkuteile.ch / Nkon", 10.0, "nur LiFePO4, kein Li-Ion"),
-    ("Strom", 1, "Akkuhalter 1 x 26650", "mit Litzen", "AliExpress", 2.0, ""),
-    ("Strom", 1, "Schutzplatine 1S LiFePO4", "3,2 V, >= 3 A", "AliExpress", 1.5, "zwischen Zelle und J1"),
-    ("Strom", 1, "Lademodul TP5000", "1 A, auf 3,6 V (LiFePO4) eingestellt", "AliExpress", 2.5,
-     "vor dem Einbau ohne Zelle auf 3,6 V pruefen"),
+    ("Strom", 1, "Akkuhalter 1 x 26650", "mit Litzen", "AliExpress", 2.0, "Litzen mit JST-XH-Stecker an J1"),
     ("Strom", 1, "USB-C-Buchse (Breakout)", "nur Strom, MIT 5,1-kOhm-CC-Widerstaenden", "AliExpress", 1.5,
      "ohne CC-Widerstaende liefern USB-C-Netzteile keinen Strom"),
     ("Strom", 1, "Kippschalter Ein/Aus", "1-polig, >= 2 A, Gewinde M6", "Distrelec / AliExpress", 2.0, "an J2"),

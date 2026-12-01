@@ -375,6 +375,18 @@
       {
         "netclass": "PowerTrunk",
         "pattern": "+5V_SW"
+      },
+      {
+        "netclass": "PowerTrunk",
+        "pattern": "BAT_P"
+      },
+      {
+        "netclass": "PowerTrunk",
+        "pattern": "BAT_N"
+      },
+      {
+        "netclass": "PowerTrunk",
+        "pattern": "USB_5V"
       }
     ]
   },

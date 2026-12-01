@@ -28,10 +28,11 @@ POST = 12.0                       # Eckleisten 12 x 12 innen in den vier senkrec
 XI, YI = W / 2 - T, D / 2 - T     # Innenmass halbe Breite / Tiefe (76)
 Z_TOP_IN = H - T                  # Unterseite Deckel (131)
 
-# Traegerplatine (99,5 x 99,5) liegt auf 10-mm-Abstandsbolzen auf dem Boden.
-# Platinenkoordinaten (KiCad: x rechts, y nach unten) -> Box: x = PX + bx, y = PY - by
-PCB_SIZE = 99.5
-PX, PY = -70.0, 63.5
+# Traegerplatine (144,5 x 99,5, mit Lader, Schutzplatine und DAC) liegt auf 10-mm-Abstandsbolzen auf dem Boden.
+# Platinenkoordinaten (KiCad: x rechts von PCB_X0 bis PCB_X1, y nach unten) -> Box: x = PX + bx, y = PY - by
+PCB_X0, PCB_X1, PCB_H = -45.0, 99.5, 99.5
+PCB_HOLES = ((-41.0, 4.0), (96.0, 4.0), (-41.0, 95.5), (96.0, 95.5))
+PX, PY = -27.0, 63.5              # linke Kante bei x = -72, Antenne von U6 endet 1,5 mm vor der rechten Wand
 PCB_Z = T + 10.0                  # Unterseite Platine
 
 # Lage der Bedienelemente
@@ -43,8 +44,7 @@ SPK_Z = 68.0                      # Mitte Lautsprecher + LED-Ring auf der Front
 SPK_FRAME = 50.0                  # Korbdurchmesser Lautsprecher (muss in den LED-Ring passen, < 52 mm)
 RING_OD, RING_ID, RING_LED_R = 65.6, 52.3, 29.5   # WS2812-Ring 24 LEDs (Adafruit #1586)
 PN5180 = (85.0, 60.0)             # Leiterplatte PN5180-Modul (am Modul nachmessen)
-JACK = (55.0, 30.0)               # Kopfhoererbuchse 3,5 mm auf der Front (x, z): unten rechts, neben dem Akkuhalter
-DAC = (32.0, 19.0)                # GY-PCM5102-Modul (am Modul nachmessen)
+JACK = (-55.0, 45.0)              # Kopfhoererbuchse 3,5 mm auf der Front (x, z): links, ueber dem Akkuhalter, nahe J8
 
 # Rueckwand (x in Box-Koordinaten, z Hoehe)
 USB = (50.0, 25.0)
@@ -135,7 +135,7 @@ def build_panels():
         a = math.radians(i * 15 + 7.5)
         front.hole([RING_LED_R * math.cos(a), -D / 2, SPK_Z + RING_LED_R * math.sin(a)], 5.0, "LED Ø5")
 
-    # Front unten rechts: Kopfhoererbuchse. Innen angesenkt, damit das M6-Gewinde der Buchse durchreicht.
+    # Front links, ueber dem Akkuhalter: Kopfhoererbuchse. Innen angesenkt, damit das M6-Gewinde der Buchse durchreicht.
     front.hole([JACK[0], -D / 2, JACK[1]], 6.2, "Klinke 3,5 mm Ø6,2")
     front.hole([JACK[0], -D / 2, JACK[1]], 14.0, "Ansenkung innen Ø14, 5 tief", ("innen", 5.0))
 
@@ -152,7 +152,7 @@ def build_panels():
     for sx in (-1, 1):
         for sy in (-1, 1):
             bottom.hole([sx * c, sy * c, 0], 4.0, "Schraube 3,5x25 versenkt")
-    for bx, by in ((4.0, 4.0), (96.0, 4.0), (4.0, 95.5), (96.0, 95.5)):
+    for bx, by in PCB_HOLES:
         bottom.hole([PX + bx, PY - by, 0], 3.4, "M3 Senkkopf fuer Platinenbolzen")
     return [top, front, back, left, right, bottom]
 
@@ -201,8 +201,8 @@ def build_parts():
                          [sx * (XI - POST / 2), sy * (YI - POST / 2), (T + Z_TOP_IN) / 2],
                          [POST, POST, Z_TOP_IN - T]))
     # Traegerplatine mit Modulen
-    P.append(pcb_box("Trägerplatine 99,5 x 99,5", "#1f6f4a", 0, 0, PCB_SIZE, PCB_SIZE, PCB_Z, zt))
-    for bx, by in ((4.0, 4.0), (96.0, 4.0), (4.0, 95.5), (96.0, 95.5)):
+    P.append(pcb_box("Trägerplatine 144,5 x 99,5", "#1f6f4a", PCB_X0, 0, PCB_X1, PCB_H, PCB_Z, zt))
+    for bx, by in PCB_HOLES:
         x, y = pcb_xy(bx, by)
         P.append(cyl("Abstandsbolzen M3 x 10", "boden", "#c8a24a", [x, y, T], "z", 5.5, 10))
     s = zt + 8.5                     # Oberkante Buchsenleisten
@@ -224,14 +224,20 @@ def build_parts():
     P.append(pcb_box("Wannenstecker RFID (J3)", "#151515", 34.5, 84.0, 43.5, 103.0, zt, zt + 9))
     for bx, label in ((11.0, "JST-XH Tasten (J6)"), (25.0, "JST-XH Drehgeber (J7)"), (62.0, "JST-XH SD (J4)")):
         P.append(pcb_box(label, "#f2efe6", bx - 6, 90.5, bx + 6, 96.5, zt, zt + 7))
+    # Modulplaetze links: aufgeklebt auf Schaumklebeband (ca. 1 mm), Koerper wie in gen_netlist.PAD_MODULES
+    P.append(pcb_box("Schutzplatine 1S LiFePO4 (U8)", "#2453a6", -39.8, 11.27, -5.8, 21.27, zt + 1, zt + 2.6))
+    P.append(pcb_box("TP5000 Lademodul 3,6 V (U7)", "#2453a6", -39.8, 28.27, -13.8, 46.27, zt + 1, zt + 2.6))
+    P.append(pcb_box("TP5000 Lademodul 3,6 V (U7)", "#151515", -30.0, 34.0, -24.0, 40.0, zt + 2.6, zt + 3.6))
+    P.append(pcb_box("DAC PCM5102A (U9)", "#5b2a86", -39.8, 50.35, -6.8, 74.35, zt + 1, zt + 2.6))
+    P.append(pcb_box("JST-XH Klinke (J8)", "#f2efe6", -42.5, 85.0, -30.0, 91.0, zt, zt + 7))
+    for bx, label in ((-33.0, "JST-XH Akku (J1)"), (-22.0, "JST-XH USB 5 V (J9)")):
+        P.append(pcb_box(label, "#f2efe6", bx - 2.5, 1.0, bx + 5.0, 7.0, zt, zt + 7))
     x, y = pcb_xy(65.0, 48.0)
     P.append(cyl("Elko 470 µF (C1)", "boden", "#1c3f7a", [x, y, zt], "z", 8, 12))
 
     # Akku, Laden, Schutz
     P.append(box("Akkuhalter 26650", "boden", "#1a1a1a", [-10, -55, T + 11], [80, 30, 22]))
     P.append(cyl("LiFePO4-Zelle 26650", "boden", "#2f8f9d", [-42.5, -55, T + 15], "x", 26, 65))
-    P.append(box("TP5000 Lademodul (3,6 V)", "boden", "#2453a6", [54, 5, T + 3], [26, 17, 4]))
-    P.append(box("Schutzplatine 1S LiFePO4", "boden", "#2453a6", [54, -25, T + 2.5], [30, 8, 3]))
     P.append(box("USB-C-Buchse (Breakout)", "rueck", "#2453a6", [USB[0], YI - 1.5, USB[1]], [14, 3, 16]))
     P.append(box("microSD-Breakout", "rueck", "#2b2b2b", [SD[0], YI - 1.5, SD[1]], [18, 3, 22]))
     P.append(cyl("Kippschalter Ein/Aus", "rueck", "#9aa0a6", [SWITCH[0], YI + 3, SWITCH[1]], "y", 13, -18))
@@ -242,15 +248,9 @@ def build_parts():
 
     # Front: Lautsprecher und LED-Ring
     yf = -YI                         # Innenseite Front
-    # Kopfhoererbuchse (Mutter aussen) und DAC-Modul daneben auf dem Boden (Kabel zu J8/J9, Buchse an J10)
-    P.append(cyl("Klinkenbuchse 3,5 mm (J10)", "front", "#c9ccd0", [JACK[0], -D / 2, JACK[1]], "y", 9, -2.5))
-    P.append(cyl("Klinkenbuchse 3,5 mm (J10)", "front", "#2b2b2b", [JACK[0], yf - 4.0, JACK[1]], "y", 11, 16))
-    P.append(box("DAC-Modul PCM5102A (an J8/J9)", "boden", "#5b2a86",
-                 [JACK[0], -45.0, T + 6], [DAC[0], DAC[1], 1.6]))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            P.append(cyl("Abstandshalter DAC-Modul", "boden", "#c8a24a",
-                         [JACK[0] + sx * (DAC[0] / 2 - 3), -45.0 + sy * (DAC[1] / 2 - 3), T], "z", 4, 5.2))
+    # Kopfhoererbuchse (Mutter aussen), Kabel zu J8 auf der Platine
+    P.append(cyl("Klinkenbuchse 3,5 mm (J8)", "front", "#c9ccd0", [JACK[0], -D / 2, JACK[1]], "y", 9, -2.5))
+    P.append(cyl("Klinkenbuchse 3,5 mm (J8)", "front", "#2b2b2b", [JACK[0], yf - 4.0, JACK[1]], "y", 11, 16))
     P.append(cyl("Lautsprecher 50 mm", "front", "#3b3b3b", [0, yf, SPK_Z], "y", SPK_FRAME, 3))
     P.append(cyl("Lautsprecher 50 mm", "front", "#555555", [0, yf, SPK_Z], "y", 40, 1.2))
     P.append(cyl("Lautsprecher 50 mm", "front", "#2a2a2a", [0, yf + 3, SPK_Z], "y", 32, 25))

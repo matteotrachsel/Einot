@@ -82,9 +82,9 @@ translate(explode*[0,-1,0]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,0,-1,-
     translate([108.404,50.042]) circle(d=5);
     translate([112.254,56.711]) circle(d=5);
     translate([114.248,64.149]) circle(d=5);
-    translate([140,30]) circle(d=6.2);
+    translate([30,45]) circle(d=6.2);
   }
-  translate([0,0,-9.01]) linear_extrude(5.01) translate([140,30]) circle(d=14);
+  translate([0,0,-9.01]) linear_extrude(5.01) translate([30,45]) circle(d=14);
 }
 // Rückwand 170 x 131 x 9
 translate(explode*[0,1,0]) color("BurlyWood") multmatrix([[-1,0,0,85],[0,0,1,85],[0,1,0,0],[0,0,0,1]]) difference() {
@@ -118,10 +118,10 @@ translate(explode*[0,0,-1]) color("BurlyWood") multmatrix([[1,0,0,-76],[0,-1,0,7
     translate([6,6]) circle(d=4);
     translate([146,146]) circle(d=4);
     translate([146,6]) circle(d=4);
-    translate([10,16.5]) circle(d=3.4);
-    translate([102,16.5]) circle(d=3.4);
-    translate([10,108]) circle(d=3.4);
-    translate([102,108]) circle(d=3.4);
+    translate([8,16.5]) circle(d=3.4);
+    translate([145,16.5]) circle(d=3.4);
+    translate([8,108]) circle(d=3.4);
+    translate([145,108]) circle(d=3.4);
   }
 }
 
@@ -130,32 +130,37 @@ if (innenleben) {
   translate(explode*[0,0,0]) color("#c99a5b") translate([-76,64,9]) cube([12,12,122]);  // Eckleiste 12x12
   translate(explode*[0,0,0]) color("#c99a5b") translate([64,-76,9]) cube([12,12,122]);  // Eckleiste 12x12
   translate(explode*[0,0,0]) color("#c99a5b") translate([64,64,9]) cube([12,12,122]);  // Eckleiste 12x12
-  translate(explode*[0,0,-1]) color("#1f6f4a") translate([-70,-36,19]) cube([99.5,99.5,1.6]);  // Trägerplatine 99,5 x 99,5
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([-66,59.5,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([26,59.5,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([-66,-32,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([26,-32,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
-  translate(explode*[0,0,-1]) color("#202020") translate([-61.25,1.5,20.6]) cube([2.5,56,8.5]);  // Buchsenleiste 1x22
-  translate(explode*[0,0,-1]) color("#202020") translate([-35.85,1.5,20.6]) cube([2.5,56,8.5]);  // Buchsenleiste 1x22
-  translate(explode*[0,0,-1]) color("#2a2a2e") translate([-61.5,1,31.6]) cube([28.4,63.5,1.6]);  // ESP32-S3-DevKitC-1 (U1)
-  translate(explode*[0,0,-1]) color("#b8bcc2") translate([-56.5,45.5,33.2]) cube([18,18,3.1]);  // ESP32-S3-DevKitC-1 (U1)
-  translate(explode*[0,0,-1]) color("#202020") translate([-20,2.25,20.6]) cube([48,2.5,8.5]);  // Buchsenleiste 1x19
-  translate(explode*[0,0,-1]) color("#202020") translate([-20,-23.15,20.6]) cube([48,2.5,8.5]);  // Buchsenleiste 1x19
-  translate(explode*[0,0,-1]) color("#2a2a2e") translate([-23,-23.15,31.6]) cube([54.5,27.9,1.6]);  // ESP32-DevKitC V4 (U6, Bluetooth)
-  translate(explode*[0,0,-1]) color("#b8bcc2") translate([11.5,-18.2,33.2]) cube([20,18,3.1]);  // ESP32-DevKitC V4 (U6, Bluetooth)
-  translate(explode*[0,0,-1]) color("#3a6fb5") translate([-27,43.9,29.1]) cube([13.6,15.1,1.6]);  // Pololu S7V8F3 3,3 V (U2)
-  translate(explode*[0,0,-1]) color("#3a6fb5") translate([-12,43.9,29.1]) cube([13.6,15.1,1.6]);  // Pololu U1V11F5 5 V (U3)
-  translate(explode*[0,0,-1]) color("#1d3c8f") translate([-28,11.9,29.1]) cube([19.2,21.1,1.6]);  // MAX98357A Verstaerker (U4)
-  translate(explode*[0,0,-1]) color("#151515") translate([0.5,31.5,20.6]) cube([19,7,4.5]);  // 74AHCT125 (U5)
-  translate(explode*[0,0,-1]) color("#151515") translate([-35.5,-39.5,20.6]) cube([9,19,9]);  // Wannenstecker RFID (J3)
-  translate(explode*[0,0,-1]) color("#f2efe6") translate([-65,-33,20.6]) cube([12,6,7]);  // JST-XH Tasten (J6)
-  translate(explode*[0,0,-1]) color("#f2efe6") translate([-51,-33,20.6]) cube([12,6,7]);  // JST-XH Drehgeber (J7)
-  translate(explode*[0,0,-1]) color("#f2efe6") translate([-14,-33,20.6]) cube([12,6,7]);  // JST-XH SD (J4)
-  translate(explode*[0,0,-1]) color("#1c3f7a") translate([-5,15.5,20.6]) cylinder(d=8,h=12);  // Elko 470 µF (C1)
+  translate(explode*[0,0,-1]) color("#1f6f4a") translate([-72,-36,19]) cube([144.5,99.5,1.6]);  // Trägerplatine 144,5 x 99,5
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([-68,59.5,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([69,59.5,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([-68,-32,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
+  translate(explode*[0,0,-1]) color("#c8a24a") translate([69,-32,9]) cylinder(d=5.5,h=10);  // Abstandsbolzen M3 x 10
+  translate(explode*[0,0,-1]) color("#202020") translate([-18.25,1.5,20.6]) cube([2.5,56,8.5]);  // Buchsenleiste 1x22
+  translate(explode*[0,0,-1]) color("#202020") translate([7.15,1.5,20.6]) cube([2.5,56,8.5]);  // Buchsenleiste 1x22
+  translate(explode*[0,0,-1]) color("#2a2a2e") translate([-18.5,1,31.6]) cube([28.4,63.5,1.6]);  // ESP32-S3-DevKitC-1 (U1)
+  translate(explode*[0,0,-1]) color("#b8bcc2") translate([-13.5,45.5,33.2]) cube([18,18,3.1]);  // ESP32-S3-DevKitC-1 (U1)
+  translate(explode*[0,0,-1]) color("#202020") translate([23,2.25,20.6]) cube([48,2.5,8.5]);  // Buchsenleiste 1x19
+  translate(explode*[0,0,-1]) color("#202020") translate([23,-23.15,20.6]) cube([48,2.5,8.5]);  // Buchsenleiste 1x19
+  translate(explode*[0,0,-1]) color("#2a2a2e") translate([20,-23.15,31.6]) cube([54.5,27.9,1.6]);  // ESP32-DevKitC V4 (U6, Bluetooth)
+  translate(explode*[0,0,-1]) color("#b8bcc2") translate([54.5,-18.2,33.2]) cube([20,18,3.1]);  // ESP32-DevKitC V4 (U6, Bluetooth)
+  translate(explode*[0,0,-1]) color("#3a6fb5") translate([16,43.9,29.1]) cube([13.6,15.1,1.6]);  // Pololu S7V8F3 3,3 V (U2)
+  translate(explode*[0,0,-1]) color("#3a6fb5") translate([31,43.9,29.1]) cube([13.6,15.1,1.6]);  // Pololu U1V11F5 5 V (U3)
+  translate(explode*[0,0,-1]) color("#1d3c8f") translate([15,11.9,29.1]) cube([19.2,21.1,1.6]);  // MAX98357A Verstaerker (U4)
+  translate(explode*[0,0,-1]) color("#151515") translate([43.5,31.5,20.6]) cube([19,7,4.5]);  // 74AHCT125 (U5)
+  translate(explode*[0,0,-1]) color("#151515") translate([7.5,-39.5,20.6]) cube([9,19,9]);  // Wannenstecker RFID (J3)
+  translate(explode*[0,0,-1]) color("#f2efe6") translate([-22,-33,20.6]) cube([12,6,7]);  // JST-XH Tasten (J6)
+  translate(explode*[0,0,-1]) color("#f2efe6") translate([-8,-33,20.6]) cube([12,6,7]);  // JST-XH Drehgeber (J7)
+  translate(explode*[0,0,-1]) color("#f2efe6") translate([29,-33,20.6]) cube([12,6,7]);  // JST-XH SD (J4)
+  translate(explode*[0,0,-1]) color("#2453a6") translate([-66.8,42.23,21.6]) cube([34,10,1.6]);  // Schutzplatine 1S LiFePO4 (U8)
+  translate(explode*[0,0,-1]) color("#2453a6") translate([-66.8,17.23,21.6]) cube([26,18,1.6]);  // TP5000 Lademodul 3,6 V (U7)
+  translate(explode*[0,0,-1]) color("#151515") translate([-57,23.5,23.2]) cube([6,6,1]);  // TP5000 Lademodul 3,6 V (U7)
+  translate(explode*[0,0,-1]) color("#5b2a86") translate([-66.8,-10.85,21.6]) cube([33,24,1.6]);  // DAC PCM5102A (U9)
+  translate(explode*[0,0,-1]) color("#f2efe6") translate([-69.5,-27.5,20.6]) cube([12.5,6,7]);  // JST-XH Klinke (J8)
+  translate(explode*[0,0,-1]) color("#f2efe6") translate([-62.5,56.5,20.6]) cube([7.5,6,7]);  // JST-XH Akku (J1)
+  translate(explode*[0,0,-1]) color("#f2efe6") translate([-51.5,56.5,20.6]) cube([7.5,6,7]);  // JST-XH USB 5 V (J9)
+  translate(explode*[0,0,-1]) color("#1c3f7a") translate([38,15.5,20.6]) cylinder(d=8,h=12);  // Elko 470 µF (C1)
   translate(explode*[0,0,-1]) color("#1a1a1a") translate([-50,-70,9]) cube([80,30,22]);  // Akkuhalter 26650
   translate(explode*[0,0,-1]) color("#2f8f9d") translate([-42.5,-55,24]) rotate([0,90,0]) cylinder(d=26,h=65);  // LiFePO4-Zelle 26650
-  translate(explode*[0,0,-1]) color("#2453a6") translate([41,-3.5,10]) cube([26,17,4]);  // TP5000 Lademodul (3,6 V)
-  translate(explode*[0,0,-1]) color("#2453a6") translate([39,-29,10]) cube([30,8,3]);  // Schutzplatine 1S LiFePO4
   translate(explode*[0,1,0]) color("#2453a6") translate([43,73,17]) cube([14,3,16]);  // USB-C-Buchse (Breakout)
   translate(explode*[0,1,0]) color("#2b2b2b") translate([41,73,44]) cube([18,3,22]);  // microSD-Breakout
   translate(explode*[0,1,0]) color("#9aa0a6") translate([-40,61,100]) rotate([-90,0,0]) cylinder(d=13,h=18);  // Kippschalter Ein/Aus
@@ -164,13 +169,8 @@ if (innenleben) {
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([-66,66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,-66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
-  translate(explode*[0,-1,0]) color("#c9ccd0") translate([55,-87.5,30]) rotate([-90,0,0]) cylinder(d=9,h=2.5);  // Klinkenbuchse 3,5 mm (J10)
-  translate(explode*[0,-1,0]) color("#2b2b2b") translate([55,-80,30]) rotate([-90,0,0]) cylinder(d=11,h=16);  // Klinkenbuchse 3,5 mm (J10)
-  translate(explode*[0,0,-1]) color("#5b2a86") translate([39,-54.5,14.2]) cube([32,19,1.6]);  // DAC-Modul PCM5102A (an J8/J9)
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([42,-51.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([42,-38.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([68,-51.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
-  translate(explode*[0,0,-1]) color("#c8a24a") translate([68,-38.5,9]) cylinder(d=4,h=5.2);  // Abstandshalter DAC-Modul
+  translate(explode*[0,-1,0]) color("#c9ccd0") translate([-55,-87.5,45]) rotate([-90,0,0]) cylinder(d=9,h=2.5);  // Klinkenbuchse 3,5 mm (J8)
+  translate(explode*[0,-1,0]) color("#2b2b2b") translate([-55,-80,45]) rotate([-90,0,0]) cylinder(d=11,h=16);  // Klinkenbuchse 3,5 mm (J8)
   translate(explode*[0,-1,0]) color("#3b3b3b") translate([0,-76,68]) rotate([-90,0,0]) cylinder(d=50,h=3);  // Lautsprecher 50 mm
   translate(explode*[0,-1,0]) color("#555555") translate([0,-76,68]) rotate([-90,0,0]) cylinder(d=40,h=1.2);  // Lautsprecher 50 mm
   translate(explode*[0,-1,0]) color("#2a2a2a") translate([0,-73,68]) rotate([-90,0,0]) cylinder(d=32,h=25);  // Lautsprecher 50 mm

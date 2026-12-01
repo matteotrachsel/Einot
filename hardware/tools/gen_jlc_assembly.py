@@ -34,6 +34,10 @@ SOCKET_COMMENT = {
 }
 
 
+# Modulplaetze: nur Loetpads, das Modul wird von Hand aufgeklebt und verdrahtet -> nichts zu bestuecken
+HAND_MODULES = {"U7", "U8", "U9"}
+
+
 def part_comment(ref, value, footprint):
     """Bauteilbeschreibung statt Netzname (Stecker heissen im Schaltplan nach ihrer Funktion)."""
     if footprint.startswith("JST_XH_"):
@@ -91,7 +95,7 @@ def main():
     cpl = []
     for fp in sorted(board.GetFootprints(), key=lambda f: (f.GetReference()[0], int("".join(c for c in f.GetReference() if c.isdigit()) or 0))):
         ref = fp.GetReference()
-        if ref.startswith("H"):
+        if ref.startswith("H") or ref in HAND_MODULES:
             continue
         footprint = str(fp.GetFPID().GetLibItemName())
         comment = SOCKET_COMMENT.get(ref) or part_comment(ref, fp.GetValue(), footprint)

@@ -5,16 +5,18 @@ U3;Pololu U1V11F5;Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical;Auf
 U4;MAX98357A Breakout;Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical;I2S-Verstaerker 3 W (Pinfolge pruefen: LRC BCLK DIN GAIN SD GND VIN);Adafruit #3006
 U5;74AHCT125;Package_DIP:DIP-14_W7.62mm;Pegelwandler 3,3 V -> 5 V fuer LED-Daten (DIP, gerne im Sockel);SN74AHCT125N
 U6;ESP32-DevKitC V4;Musikbox:ESP32-DevKitC-V4_Socket;Bluetooth-Koprozessor fuer Kopfhoerer (A2DP), auf 2x Buchsenleiste 1x19 (Reihenabstand 25,4 mm pruefen);ESP32-DevKitC V4 mit WROOM-32E (nicht WROVER), eigene Firmware bt_bridge/
-J1;AKKU;Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;Akku nach Schutzplatine: 1 = P+, 2 = P-;JST-XH 2-pol.
+U7;TP5000;Musikbox:Modul_TP5000;Lademodul LiFePO4 (auf 3,6 V stellen), auf Modulplatz geklebt, 4 Draehte;TP5000-Modul, 1 A
+U8;Schutz 1S LiFePO4;Musikbox:Modul_Schutz_1S;Schutzplatine 1S LiFePO4 (>= 3 A), auf Modulplatz geklebt, 4 Draehte;z. B. HY2112-Platine
+U9;PCM5102A;Musikbox:Modul_PCM5102;I2S-DAC fuer die Kopfhoererbuchse, auf Modulplatz geklebt, 9 Draehte;GY-PCM5102, Loetbruecke XSMT (H3L) auf H
+J1;AKKU;Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;Akkuzelle LiFePO4 26650: 1 = Plus, 2 = Minus (geht an die Schutzplatine U8);JST-XH 2-pol.
 J2;SCHALTER;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Ein/Aus-Schalter (oder Jumper) zwischen Akku und Box;Schiebe-/Kippschalter >= 2 A
 J3;RFID;Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical;PN5180 ueber Flachbandkabel;Wannenstecker 2x5
 J4;SD;Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical;microSD-Breakout (SDIO, 3 V);Adafruit #4682
 J5;LED;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;WS2812-Ring;24 LEDs
 J6;TASTEN;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;Play / Vor / Zurueck gegen GND;3 Taster
 J7;DREHGEBER;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;EC11: A, C (GND), B;EC11
-J8;DAC;Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical;PCM5102A-Modul fuer die Kopfhoererbuchse (Pinfolge wie GY-PCM5102 pruefen: VIN GND LCK DIN BCK SCK);GY-PCM5102, Loetbruecke XSMT (H3L) auf H
-J9;DAC-AUSGANG;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;Linienausgang des DAC-Moduls: L / G / R;Kabel vom Modul
-J10;KLINKE;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;3,5-mm-Einbaubuchse (Vorderwand): Spitze L, Ring R, Schaft GND, Schaltkontakt;Stereo-Einbaubuchse mit isoliertem Schaltkontakt
+J8;KLINKE;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;3,5-mm-Einbaubuchse (Vorderwand): Spitze L, Ring R, Schaft GND, Schaltkontakt;Stereo-Einbaubuchse mit isoliertem Schaltkontakt
+J9;USB-5V;Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;5 V von der USB-C-Buchse an der Rueckwand zum Lader: 1 = VBUS, 2 = GND;USB-C-Breakout mit 5,1-kOhm-CC-Widerstaenden
 JP1;RFID-3V3;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Jumper: 3,3 V zum PN5180 (offen bei Modulen mit eigenem 3,3-V-Regler);Jumper gesteckt
 JP2;GAIN-12dB;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Jumper: GAIN an GND = 12 dB (offen = 9 dB);offen
 R1;470k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Akku-Teiler oben;1 %

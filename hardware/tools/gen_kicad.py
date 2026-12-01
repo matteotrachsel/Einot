@@ -68,8 +68,11 @@ SYMBOLS = {
     "Conn_LED": ([("1", "5V"), ("2", "DIN"), ("3", "GND")], []),
     "Conn_TASTEN": ([("1", "PLAY"), ("2", "NEXT"), ("3", "PREV"), ("4", "GND")], []),
     "Conn_DREHGEBER": ([("1", "A"), ("2", "C"), ("3", "B")], []),
-    "Conn_DAC": ([("1", "VIN"), ("2", "GND"), ("3", "LCK"), ("4", "DIN"), ("5", "BCK"), ("6", "SCK")], []),
-    "Conn_DAC_OUT": ([("1", "L"), ("2", "AGND"), ("3", "R")], []),
+    "Modul_PCM5102": ([("1", "VIN"), ("2", "GND"), ("3", "LCK"), ("4", "DIN"), ("5", "BCK"), ("6", "SCK")],
+                      [("7", "L"), ("8", "AGND"), ("9", "R")]),
+    "Modul_TP5000": ([("1", "IN+"), ("2", "IN-")], [("3", "B+"), ("4", "B-")]),
+    "Modul_Schutz_1S": ([("1", "B+"), ("2", "B-")], [("3", "P+"), ("4", "P-")]),
+    "Conn_USB5V": ([("1", "VBUS"), ("2", "GND")], []),
     "Conn_KLINKE": ([("1", "L"), ("2", "R"), ("3", "GND"), ("4", "DET")], []),
     "Jumper_2": ([("1", "1"), ("2", "2")], []),
     "TestPoint": ([("1", "TP")], []),
@@ -81,7 +84,7 @@ SYMBOL_OF = {
     "U1": "ESP32-S3-DevKitC-1", "U2": "Pololu_S7V8F3", "U3": "Pololu_U1V11F5", "U4": "MAX98357A_Breakout",
     "U5": "74AHCT125", "J1": "Conn_AKKU", "J2": "Conn_SCHALTER", "J3": "Conn_RFID", "J4": "Conn_SD",
     "J5": "Conn_LED", "J6": "Conn_TASTEN", "J7": "Conn_DREHGEBER", "U6": "ESP32-DevKitC",
-    "J8": "Conn_DAC", "J9": "Conn_DAC_OUT", "J10": "Conn_KLINKE",
+    "J8": "Conn_KLINKE", "J9": "Conn_USB5V", "U7": "Modul_TP5000", "U8": "Modul_Schutz_1S", "U9": "Modul_PCM5102",
     "JP1": "Jumper_2", "JP2": "Jumper_2",
 }
 
@@ -206,11 +209,12 @@ def write_symbol_lib(path):
 # Schaltplan
 # ---------------------------------------------------------------------------
 GROUPS = [
-    ("Stromversorgung", ["J1", "J2", "C1", "C2", "TP1", "U2", "C5", "C6", "TP2", "U3", "R3", "C3", "C4", "TP3", "TP4"]),
+    ("Akku und Laden", ["J1", "U8", "J9", "U7"]),
+    ("Stromversorgung", ["J2", "C1", "C2", "TP1", "U2", "C5", "C6", "TP2", "U3", "R3", "C3", "C4", "TP3", "TP4"]),
     ("Mikrocontroller", ["U1"]),
     ("Audio", ["U4", "JP2"]),
     ("Bluetooth-Kopfhoerer", ["U6", "C13"]),
-    ("Kopfhoererbuchse 3,5 mm", ["J8", "J9", "R13", "R14", "J10"]),
+    ("Kopfhoererbuchse 3,5 mm", ["U9", "R13", "R14", "J8"]),
     ("RFID und Speicherkarte", ["J3", "JP1", "J4", "R5", "R6", "R7"]),
     ("Bedienung und Akku-Messung", ["J6", "R8", "R9", "R10", "C8", "C9", "C10", "J7", "R11", "R12", "C11", "C12",
                                     "R1", "R2", "C7"]),
@@ -336,7 +340,7 @@ def place_symbol(items, ref, part, name, sx, sy, net_of, unconnected):
 # ---------------------------------------------------------------------------
 POWER_NETS = ["GND", "+3V3", "+3V3_RFID"]
 # Hauptstrompfade Akku -> Verstaerker/LED-Ring/5-V-Wandler: breiter
-TRUNK_NETS = ["VSYS", "VBAT_IN", "+5V_SW"]
+TRUNK_NETS = ["VSYS", "VBAT_IN", "+5V_SW", "BAT_P", "BAT_N", "USB_5V"]
 
 
 def netclass(name, track, clearance, prio):
