@@ -29,6 +29,85 @@ MODULES = {
     "U9": (4.0, "GY-PCM5102 (violett), AliExpress; Loetbruecken FLT L, DEMP L, XSMT H, FMT L"),
 }
 
+# Bezugslinks und Datenblaetter: Schluessel = Ref (Module) oder Anfang des Bauteilnamens, erster Treffer gilt.
+# (Bestell-Link, Datenblatt). Konkrete AliExpress-Angebote sind Beispiele (Stand 2026-12-01, Angebote verschwinden
+# oft); "ali(...)" ist eine AliExpress-Suche und veraltet nicht. Datenblaetter liegen in hardware/datenblaetter/.
+def ali(term):
+    return "https://www.aliexpress.com/w/wholesale-" + term.replace(" ", "-") + ".html"
+
+
+DB = "datenblaetter/"
+LINKS = [
+    ("U1", "https://www.aliexpress.com/item/1005004965720434.html",
+     DB + "esp32-s3-wroom-1_datasheet.pdf, " + DB + "esp32-s3-devkitc-1_v1.1_schematic.pdf"),
+    ("U2", "https://www.pololu.com/product/2122", DB + "tps63060_datasheet_s7v8f3.pdf"),
+    ("U3", "https://www.pololu.com/product/2562", "https://www.pololu.com/product/2562/specs"),
+    ("U4", "https://www.aliexpress.com/item/1005006264217290.html",
+     DB + "max98357a_datasheet.pdf, " + DB + "adafruit-max98357-guide.pdf"),
+    ("U5", "https://www.aliexpress.com/item/1005005486069256.html", DB + "sn74ahct125_datasheet.pdf"),
+    ("U6", ali("esp32 devkitc v4 wroom 32e"),
+     DB + "esp32-wroom-32e_datasheet.pdf, " + DB + "esp32-devkitc-v4_schematic.pdf"),
+    ("U7", ali("tp5000 lifepo4 charger"), "https://components101.com/sites/default/files/component_datasheet/TP5000-Datasheet.pdf"),
+    ("U8", ali("1s bms lifepo4"), ""),
+    ("U9", "https://www.aliexpress.com/item/4000049731410.html", DB + "pcm5102a_datasheet.pdf"),
+    ("JST-XH-Stiftleiste", ali("jst xh connector"), DB + "jst-xh_datasheet.pdf"),
+    ("Wannenstecker 2x5", ali("idc box header 2x5"), ""),
+    ("Widerstand", "https://www.aliexpress.com/item/1005006706508149.html", ""),
+    ("Kondensator 470u", ali("470uf 10v low esr"), ""),
+    ("Kondensator 100u", ali("100uf 10v electrolytic capacitor"), ""),
+    ("Kondensator", "https://www.aliexpress.com/i/2251832188935068.html", ""),
+    ("Leiterplatte", "https://jlcpcb.com", ""),
+    ("Buchsenleiste", "https://www.aliexpress.com/item/33036413973.html", ""),
+    ("IC-Sockel DIP-14", ali("dip 14 ic socket"), ""),
+    ("Stiftleiste 1x40", ali("2.54mm male pin header 40"), ""),
+    ("Jumper", ali("2.54mm jumper cap"), ""),
+    ("Schaumklebeband", ali("double sided foam tape 1mm"), ""),
+    ("Schaltdraht", ali("24awg solid tinned wire"), ""),
+    ("Abstandsbolzen M3", "https://www.aliexpress.com/i/4000033816348.html", ""),
+    ("Schraube M3", ali("m3 screw assortment"), ""),
+    ("Senkschraube M3", ali("m3 countersunk screw"), ""),
+    ("RFID-Leser PN5180", "https://de.aliexpress.com/item/4000268803623.html",
+     "https://www.nxp.com/docs/en/data-sheet/PN5180A0XX_C3_C4.pdf"),
+    ("Flachbandkabel", ali("idc 10 pin ribbon cable 2x5"), ""),
+    ("LED-Ring", "https://nl.aliexpress.com/item/32808302785.html", DB + "ws2812b_datasheet.pdf"),
+    ("Lautsprecher", "https://nl.aliexpress.com/item/1005005556642188.html", ""),
+    ("Arcade-Taster", "https://www.aliexpress.com/item/32807932269.html", ""),
+    ("Drehgeber EC11", ali("ec11 rotary encoder"), "https://tech.alpsalpine.com/e/products/detail/EC11E15244G1/"),
+    ("Drehknopf", ali("6mm shaft knob 30mm"), ""),
+    ("Klinkenbuchse", ali("3.5mm panel mount jack with switch"), ""),
+    ("microSD-Breakout", "https://www.adafruit.com/product/4682", DB + "adafruit-microsd-spi-sdio-guide.pdf"),
+    ("microSD-Karte", ali("micro sd card 32gb"), ""),
+    ("JST-XH-Kabelsatz", "https://www.aliexpress.com/i/3256806828232544.html", DB + "jst-xh_datasheet.pdf"),
+    ("Litze", ali("24awg silicone wire"), ""),
+    ("Akku LiFePO4", ali("lifepo4 26650 battery"), ""),
+    ("Akkuhalter", ali("26650 battery holder"), ""),
+    ("USB-C-Buchse", ali("usb c breakout board"), ""),
+    ("Kippschalter", "https://www.aliexpress.com/i/4000484206722.html", ""),
+    ("Gummifuss", ali("self adhesive rubber feet 15mm"), ""),
+    ("Abstandshalter 10 mm", ali("m3 nylon standoff 10mm"), ""),
+    ("NFC-Tag", ali("icode slix2 nfc tag"), ""),
+]
+
+# Hinweise zum Bestellen, die die Links ergaenzen
+ORDER_NOTES = {
+    "U6": "38-Pin-DevKitC mit WROOM-32E nehmen, nicht das 30-Pin-DOIT-Board",
+    "U8": "Abschaltung ~3,65 V / ~2,5 V pruefen (Beschreibung oder Datenblatt des Verkaeufers)",
+    "Widerstand": "30-Werte-Sortiment; 33 Ohm fehlt oft, dann einzeln",
+    "Buchsenleiste": "1x40 abschneiden (beim Schneiden geht ein Pin verloren)",
+    "Klinkenbuchse": "Schaltkontakt noetig (5 Loetfahnen); PJ-392 hat keinen",
+    "microSD-Breakout": "AliExpress-Module haben meist Pegelwandler (nur SPI): Adafruit #4682 oder 3,3-V-Modul ohne Wandler",
+    "Akku LiFePO4": "Markenzelle bei Akkuteile.ch/Nkon ist verlaesslicher",
+}
+
+
+def links_for(ref, name):
+    for key, url, db in LINKS:
+        if key == ref or name.startswith(key):
+            note = ORDER_NOTES.get(key, "")
+            return url, db, note
+    return "", "", ""
+
+
 # Alles ausser den Platinenbauteilen: (Gruppe, Menge, Bauteil, Spezifikation, Bezugsbeispiel, CHF/Stk, Hinweis)
 EXTRA = [
     # Traegerplatine: Leiterplatte und Steck-/Montageteile
@@ -137,34 +216,54 @@ def pcb_parts():
     return out
 
 
+def md_links(url, db, note):
+    parts = []
+    if url:
+        label = "Suche" if "/w/wholesale-" in url else (
+            "AliExpress" if "aliexpress" in url else url.split("/")[2].replace("www.", ""))
+        parts.append(f"[{label}]({url})")
+    for i, d in enumerate([x.strip() for x in db.split(",") if x.strip()]):
+        parts.append(f"[Datenblatt{' ' + str(i + 1) if ',' in db else ''}]({d})")
+    if note:
+        parts.append(note)
+    return " · ".join(parts)
+
+
 def main():
     rows = pcb_parts() + EXTRA
     order = ["Module", "Trägerplatine", "Peripherie", "Strom", "Gehäuse", "Figuren"]
     rows.sort(key=lambda r: order.index(r[0]))
-    header = ["Pos", "Gruppe", "Menge", "Bauteil", "Spezifikation", "Bezug (Beispiel)", "ca. CHF/Stk", "ca. CHF", "Hinweis / Ref"]
+    header = ["Pos", "Gruppe", "Menge", "Bauteil", "Spezifikation", "Bezug (Beispiel)", "ca. CHF/Stk", "ca. CHF",
+              "Hinweis / Ref", "Bestell-Link", "Datenblatt", "Bestellhinweis"]
     table, total, sums = [], 0.0, OrderedDict()
     for i, (grp, qty, name, spec, src, price, note) in enumerate(rows, 1):
         line = qty * price
         total += line
         sums[grp] = sums.get(grp, 0.0) + line
-        table.append([i, grp, qty, name, spec, src, f"{price:.2f}", f"{line:.2f}", note])
+        ref = name.rsplit("(", 1)[-1].rstrip(")") if name.endswith(")") else ""
+        url, db, onote = links_for(ref, name)
+        table.append([i, grp, qty, name, spec, src, f"{price:.2f}", f"{line:.2f}", note, url, db, onote])
 
     with open(os.path.join(HW, "stueckliste-box.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter=";")
         w.writerow(header)
         w.writerows(table)
-        w.writerow(["", "", "", "Summe", "", "", "", f"{total:.2f}", "grobe Schaetzung"])
+        w.writerow(["", "", "", "Summe", "", "", "", f"{total:.2f}", "grobe Schaetzung", "", "", ""])
 
     md = ["# Musikbox – komplette Stückliste", "",
           "Erzeugt von `hardware/tools/gen_bom.py` aus `stueckliste.csv` (Trägerplatine) und den Listen im Skript.",
-          "Nicht von Hand ändern. Preise sind grobe Schätzungen in CHF (Stand 2026) zur Budgetplanung.", "",
+          "Nicht von Hand ändern. Preise sind grobe Schätzungen in CHF (Stand 2026) zur Budgetplanung.",
+          "Bestell-Links: konkrete AliExpress-Angebote sind Beispiele vom 1.12.2026 (Angebote verschwinden oft, "
+          "Variante und Bewertungen vor dem Kauf prüfen); «Suche» öffnet eine AliExpress-Suche. "
+          "Datenblätter liegen in [`datenblaetter/`](datenblaetter/).", "",
           "| Gruppe | ca. CHF |", "|---|---:|"]
     md += [f"| {g} | {v:.0f} |" for g, v in sums.items()]
     md += [f"| **Total** | **{total:.0f}** |", ""]
     for grp in order:
-        md += [f"## {grp}", "", "| Pos | Menge | Bauteil | Spezifikation | Bezug (Beispiel) | ca. CHF | Hinweis / Ref |",
-               "|---:|---:|---|---|---|---:|---|"]
-        md += [f"| {r[0]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[7]} | {r[8]} |" for r in table if r[1] == grp]
+        md += [f"## {grp}", "", "| Pos | Menge | Bauteil | Spezifikation | Bezug (Beispiel) | ca. CHF | Hinweis / Ref | Links |",
+               "|---:|---:|---|---|---|---:|---|---|"]
+        md += [f"| {r[0]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[7]} | {r[8]} | {md_links(r[9], r[10], r[11])} |"
+               for r in table if r[1] == grp]
         md.append("")
     md += ["## Werkzeug (nicht in der Summe)", "",
            "Lötkolben, Seitenschneider, Abisolierzange, Multimeter, Akkuschrauber oder Ständerbohrmaschine, "

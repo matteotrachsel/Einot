@@ -43,7 +43,8 @@ Strom): ohne Stecker geschlossen, mit Stecker offen. Die Firmware schaltet dann 
 | `kicad/fp-lib-table` | bindet `Musikbox.pretty` ins Projekt ein |
 | `stueckliste.csv` | alle Bauteile der Trägerplatine mit Footprint |
 | `kicad/fertigung/musikbox-traeger-bom-jlc.csv`, `-cpl-jlc.csv` | BOM und Bestückungsliste im JLCPCB-Format für die Bestückungs-DFM bzw. Bestellung mit Bestückung (`tools/gen_jlc_assembly.py`). LCSC-Nummern eingetragen (in `gen_jlc_assembly.py` gepflegt), ausser U1/U6: zwei Buchsenleisten in einem Footprint, die von Hand einlöten |
-| `stueckliste-box.md`, `.csv` | komplette Einkaufsliste der ganzen Box mit Preisschätzung (`tools/gen_bom.py`) |
+| `stueckliste-box.md`, `.csv` | komplette Einkaufsliste der ganzen Box mit Preisschätzung, Bestell-Links (AliExpress, Pololu, Adafruit) und Datenblättern (`tools/gen_bom.py`, Links in dessen `LINKS`) |
+| `datenblaetter/` | Datenblätter der Module und ICs (PDF), Quellen in `datenblaetter/README.md` |
 | `gehaeuse/` | Holzgehäuse: 3D-Ansicht, OpenSCAD, Zuschnitt, Bohrschablonen (`gehaeuse/gen_gehaeuse.py`) |
 | `verdrahtung.csv` | jeder Stecker: Pin → Netz → Gegenstelle am Kabel |
 | `pinbelegung-devkit.csv` | alle Pins beider DevKits mit Netz |
