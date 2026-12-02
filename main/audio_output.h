@@ -16,8 +16,9 @@ esp_err_t init();
 void set_owner(AudioSource src);     // None schaltet Verstaerker und I2S ab
 AudioSource owner();
 
-// PCM 16 Bit (Mono oder Stereo, verschraenkt). Blockiert, bis die Daten im
-// DMA-Puffer liegen. Rueckgabe: verarbeitete Frames.
+// PCM 16 Bit (Mono oder Stereo, verschraenkt) mit beliebiger Abtastrate; wird auf feste 44,1 kHz
+// umgerechnet (Zustand pro Quelle). Blockiert, bis die Daten im DMA-Puffer liegen.
+// Rueckgabe: verarbeitete (Eingabe-)Frames.
 size_t write(AudioSource src, const int16_t* pcm, size_t frames, uint8_t channels, uint32_t sample_rate);
 
 void set_volume(int level);          // wird auf das aktuelle Maximum begrenzt
@@ -31,6 +32,6 @@ bool headphone();            // irgendein Kopfhoerer
 bool headphone_bluetooth();
 bool headphone_jack();
 
-// Wird bei jedem Wechsel der Abtastrate aufgerufen (Bluetooth-Modul rechnet auf 44,1 kHz um)
+// Meldet die Abtastrate auf dem I2S-Bus; die ist fest 44,1 kHz, der Aufruf erfolgt also nur einmal sofort
 void set_rate_listener(void (*fn)(uint32_t hz));
 }  // namespace audio_out

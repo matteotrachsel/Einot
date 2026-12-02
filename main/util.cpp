@@ -321,4 +321,52 @@ bool parse_bt_line(const std::string& raw, BtLine& out) {
     return false;
 }
 
+void resampler_reset(Resampler& rs, uint32_t in_rate, uint32_t out_rate, uint8_t channels) {
+    rs.in_rate = in_rate;
+    rs.out_rate = out_rate;
+    rs.channels = channels == 2 ? 2 : 1;
+    rs.primed = false;
+    rs.frac = 0;
+    rs.last[0] = rs.last[1] = 0;
+}
+
+size_t resample_linear(Resampler& rs, const int16_t* in, size_t in_frames, int16_t* out, size_t out_cap,
+                       size_t* out_frames) {
+    const size_t ch = rs.channels;
+    size_t used = 0, made = 0;
+    if (rs.in_rate == 0 || rs.out_rate == 0 || rs.in_rate == rs.out_rate) {
+        // Gleiche Rate (oder unbekannt): unveraendert durchreichen
+        made = in_frames < out_cap ? in_frames : out_cap;
+        std::memcpy(out, in, made * ch * sizeof(int16_t));
+        *out_frames = made;
+        return made;
+    }
+    if (!rs.primed && in_frames > 0) {
+        for (size_t c = 0; c < ch; ++c) rs.last[c] = in[c];
+        rs.primed = true;
+        rs.frac = 0;
+        used = 1;
+    }
+    // Ausgabeframe k liegt bei Eingabeposition k * in_rate / out_rate; frac ist der Bruchteil davon
+    // in Einheiten von out_rate. Zum Interpolieren braucht es den Frame danach (in[used]).
+    while (made < out_cap && used < in_frames) {
+        if (rs.frac >= rs.out_rate) {
+            for (size_t c = 0; c < ch; ++c) rs.last[c] = in[used * ch + c];
+            ++used;
+            rs.frac -= rs.out_rate;
+            continue;
+        }
+        const int16_t* next = in + used * ch;
+        for (size_t c = 0; c < ch; ++c) {
+            int64_t a = rs.last[c];
+            int64_t d = int64_t(next[c]) - a;
+            out[made * ch + c] = static_cast<int16_t>(a + d * rs.frac / rs.out_rate);
+        }
+        ++made;
+        rs.frac += rs.in_rate;
+    }
+    *out_frames = made;
+    return used;
+}
+
 }  // namespace util

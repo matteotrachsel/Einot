@@ -60,6 +60,24 @@ struct BtLine {
 };
 bool parse_bt_line(const std::string& line, BtLine& out);
 
+// Abtastraten-Umrechnung mit linearer Interpolation fuer PCM 16 Bit (1 oder 2 Kanaele, verschraenkt).
+// Rechnet exakt mit ganzen Zahlen (Bruchteil in Einheiten von out_rate), es gibt also keine Drift.
+// Der Zustand ueberdauert mehrere Aufrufe: Einen Strom in beliebig grosse Stuecke zu teilen,
+// ergibt dieselben Ausgabewerte. Bei gleicher Ein- und Ausgaberate wird unveraendert kopiert.
+struct Resampler {
+    uint32_t in_rate = 0, out_rate = 0;
+    uint8_t channels = 0;
+    bool primed = false;     // last[] enthaelt einen Eingabeframe
+    uint32_t frac = 0;       // Position zwischen last[] und dem naechsten Eingabeframe, 0..out_rate-1
+    int16_t last[2] = {0, 0};
+};
+// Neuer Strom (Quellen- oder Ratenwechsel): Zustand verwerfen
+void resampler_reset(Resampler& rs, uint32_t in_rate, uint32_t out_rate, uint8_t channels);
+// Verarbeitet Eingabeframes, bis entweder alle verbraucht sind oder out_cap Frames geschrieben wurden.
+// Rueckgabe: verbrauchte Eingabeframes; *out_frames = geschriebene Ausgabeframes (gleiche Kanalzahl).
+size_t resample_linear(Resampler& rs, const int16_t* in, size_t in_frames, int16_t* out, size_t out_cap,
+                       size_t* out_frames);
+
 // Ganze Zahl begrenzen
 inline int clamp_int(int v, int lo, int hi) { return v < lo ? lo : (v > hi ? hi : v); }
 

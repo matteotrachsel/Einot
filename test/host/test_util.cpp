@@ -1,8 +1,11 @@
 // Host-Tests fuer util.cpp (laufen auf dem PC, ohne ESP-IDF)
 //   g++ -std=c++17 -Wall -Wextra -I../../main ../../main/util.cpp test_util.cpp -o test_util && ./test_util
+#include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
+#include <vector>
 
 #include "util.h"
 
@@ -149,12 +152,108 @@ static void test_bt() {
     CHECK(!util::parse_bt_line("HALLO", l));
 }
 
+// Ganzen Strom in Stuecken von hoechstens in_step Eingabe- und out_cap Ausgabeframes umrechnen
+static std::vector<int16_t> resample_all(util::Resampler& rs, const std::vector<int16_t>& in, size_t in_step,
+                                         size_t out_cap) {
+    const size_t ch = rs.channels;
+    std::vector<int16_t> out, buf(out_cap * ch);
+    size_t frames = in.size() / ch, pos = 0;
+    int guard = 0;
+    while (pos < frames && ++guard < 1000000) {
+        size_t n = frames - pos < in_step ? frames - pos : in_step;
+        size_t made = 0;
+        size_t used = util::resample_linear(rs, in.data() + pos * ch, n, buf.data(), out_cap, &made);
+        out.insert(out.end(), buf.begin(), buf.begin() + made * ch);
+        pos += used;
+    }
+    return out;
+}
+
+// Nulldurchgaenge von unten nach oben zaehlen (= Frequenz bei einer Sekunde Signal)
+static int rising_crossings(const std::vector<int16_t>& s, size_t ch) {
+    int n = 0;
+    for (size_t i = ch; i < s.size(); i += ch)
+        if (s[i - ch] < 0 && s[i] >= 0) ++n;
+    return n;
+}
+
+static void test_resampler() {
+    util::Resampler rs;
+
+    // Gleiche Rate: unveraendert
+    util::resampler_reset(rs, 44100, 44100, 2);
+    std::vector<int16_t> st = {1, -1, 2, -2, 3, -3};
+    CHECK(resample_all(rs, st, 3, 16) == st);
+
+    // 22,05 -> 44,1 kHz: doppelt so viele Frames, Zwischenwerte gemittelt. Der Wert genau beim letzten
+    // Eingabeframe folgt erst mit dem naechsten Stueck (es braucht den rechten Nachbarn).
+    util::resampler_reset(rs, 22050, 44100, 1);
+    std::vector<int16_t> ramp = {0, 100, 200, 300};
+    std::vector<int16_t> exp = {0, 50, 100, 150, 200, 250};
+    CHECK(resample_all(rs, ramp, 4, 64) == exp);
+
+    // Stereo: Kanaele unabhaengig
+    util::resampler_reset(rs, 22050, 44100, 2);
+    std::vector<int16_t> lr = {0, 1000, 100, 0, 200, -1000};
+    std::vector<int16_t> lr_exp = {0, 1000, 50, 500, 100, 0, 150, -500};
+    CHECK(resample_all(rs, lr, 3, 64) == lr_exp);
+
+    // Grenzwerte ohne Ueberlauf
+    util::resampler_reset(rs, 11025, 44100, 1);
+    std::vector<int16_t> ext = {-32768, 32767, -32768};
+    std::vector<int16_t> ext_out = resample_all(rs, ext, 3, 64);
+    CHECK(ext_out.size() == 8);
+    if (ext_out.size() == 8) CHECK(ext_out[0] == -32768 && ext_out[4] == 32767 && ext_out[7] < -16000);
+    bool in_range = true;
+    for (size_t i = 1; i < 4; ++i) in_range = in_range && ext_out[i] > ext_out[i - 1];
+    CHECK(in_range);
+
+    // Stueckelung (kleine Eingabe- und Ausgabepuffer) aendert nichts am Ergebnis
+    const uint32_t rates[] = {8000, 11025, 12000, 16000, 22050, 24000, 32000, 48000};
+    for (uint32_t rate : rates) {
+        std::vector<int16_t> noise(2 * 3001);
+        std::srand(rate);
+        for (auto& v : noise) v = static_cast<int16_t>(std::rand() % 65536 - 32768);
+        util::resampler_reset(rs, rate, 44100, 2);
+        std::vector<int16_t> whole = resample_all(rs, noise, noise.size(), 100000);
+        util::resampler_reset(rs, rate, 44100, 2);
+        std::vector<int16_t> pieces = resample_all(rs, noise, 7, 5);
+        CHECK(whole == pieces);
+        // Anzahl Ausgabeframes = Eingabedauer * 44100 (auf einen Frame genau)
+        double want = (3001 - 1) * 44100.0 / rate;
+        CHECK(std::fabs(double(whole.size() / 2) - want) <= 1.0);
+    }
+
+    // Tonhoehe bleibt: 1 Sekunde 440 Hz bei 22,05 / 24 / 48 kHz ergibt 440 Schwingungen bei 44,1 kHz
+    const uint32_t tone_rates[] = {22050, 24000, 48000};
+    for (uint32_t rate : tone_rates) {
+        std::vector<int16_t> sine(rate);
+        for (size_t i = 0; i < sine.size(); ++i)
+            sine[i] = static_cast<int16_t>(10000 * std::sin(2 * M_PI * 440.0 * (i + 0.5) / rate));
+        util::resampler_reset(rs, rate, 44100, 1);
+        std::vector<int16_t> o = resample_all(rs, sine, 1152, 256);
+        CHECK(o.size() >= 44097 && o.size() <= 44100);
+        int n = rising_crossings(o, 1);
+        CHECK(n >= 439 && n <= 441);
+    }
+
+    // Zuruecksetzen verwirft den alten Strom (kein Rest des letzten Werts)
+    util::resampler_reset(rs, 22050, 44100, 1);
+    std::vector<int16_t> a = {5000, 5000};
+    resample_all(rs, a, 2, 64);
+    util::resampler_reset(rs, 22050, 44100, 1);
+    std::vector<int16_t> z = {0, 0};
+    std::vector<int16_t> zo = resample_all(rs, z, 2, 64);
+    CHECK(zo.size() == 2 && zo[0] == 0 && zo[1] == 0);
+}
+
 int main() {
     test_spotify_uri();
     test_url();
     test_base64();
     test_misc();
     test_bt();
+    test_resampler();
     std::printf("%d bestanden, %d fehlgeschlagen\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;
 }
