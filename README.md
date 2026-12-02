@@ -74,7 +74,8 @@ GPIO 26–37 sind beim N16R8 von Flash und PSRAM belegt. Schaltplan, Stückliste
 
 ## Bauen und flashen
 
-Voraussetzung: [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/) ab Version 5.3.
+Voraussetzung: [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/) ab Version 5.3, gebaut mit 6.1.1
+(ohne cspot, 2. Dezember 2026).
 
 ```bash
 git clone <dein-repo> musikbox && cd musikbox
@@ -83,8 +84,17 @@ idf.py menuconfig          # Pins pruefen, ggf. Spotify-Empfaenger ausschalten
 idf.py build flash monitor
 ```
 
-Die Bibliotheken MP3-Decoder, LED-Treiber und mDNS lädt ESP-IDF beim ersten Build automatisch
-aus der Component Registry.
+Die Bibliotheken MP3-Decoder, LED-Treiber und mDNS (ab ESP-IDF 6 auch cJSON) lädt ESP-IDF beim
+ersten Build automatisch aus der Component Registry.
+
+Unter Windows mit dem ESP-IDF Installation Manager (oder der VS-Code-Erweiterung) in PowerShell bauen,
+nicht in Git Bash (idf.py verweigert MSYS):
+
+```powershell
+. C:\Espressif\tools\Microsoft.v6.1.1.PowerShell_profile.ps1
+idf.py set-target esp32s3
+idf.py build
+```
 
 ### cspot einbinden (Spotify-Empfänger)
 

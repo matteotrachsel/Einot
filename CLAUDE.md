@@ -8,7 +8,7 @@ German (Swiss spelling: "ss", never "ß"); the user writes German or English.
 
 | Path | What |
 |---|---|
-| `main/` | ESP32-S3 firmware (ESP-IDF >= 5.3, C++20). Pin defaults in `main/Kconfig.projbuild` |
+| `main/` | ESP32-S3 firmware (ESP-IDF >= 5.3, built with 6.1.1, C++20). Pin defaults in `main/Kconfig.projbuild` |
 | `components/spotify_receiver/` | Spotify Connect behind an interface; cspot adapter + stub |
 | `bt_bridge/` | firmware for the classic ESP32 co-processor (A2DP source for Bluetooth headphones), target esp32 |
 | `sim/` | PC simulation of the unmodified firmware (shims for ESP-IDF, browser panel on :8081) |
@@ -18,8 +18,12 @@ German (Swiss spelling: "ss", never "ß"); the user writes German or English.
 | `docs/` | tag file example |
 
 Build/test commands:
-- Firmware: `idf.py set-target esp32s3 && idf.py build` (cspot as submodule, see `third_party/README.md`)
-- Host tests: `g++ -std=c++20 -Imain test/host/test_util.cpp main/util.cpp -o /tmp/tu && /tmp/tu` (91 checks)
+- Firmware: `idf.py set-target esp32s3 && idf.py build` (cspot as submodule, see `third_party/README.md`).
+  On this PC: ESP-IDF v6.1.1 via EIM at `C:\esp\v6.1.1\esp-idf`; activate in **PowerShell** with
+  `. C:\Espressif\tools\Microsoft.v6.1.1.PowerShell_profile.ps1` (idf.py refuses Git Bash/MSYS). First full build ~10 min.
+  IDF 6 notes: cJSON comes from the registry (`espressif/cjson`, rule in `main/idf_component.yml`), led_strip 3.x,
+  mbedTLS 4 has no `mbedtls/sha256.h` (PSA fallback in `spotify_auth.cpp`), `-Werror=missing-field-initializers`.
+- Host tests: `g++ -std=c++20 -Imain test/host/test_util.cpp main/util.cpp -o /tmp/tu && /tmp/tu` (120 checks)
 - BT co-processor: `cd bt_bridge && idf.py set-target esp32 && idf.py build flash` (not yet built/tested on hardware)
 - Enclosure / full BOM: `python hardware/gehaeuse/gen_gehaeuse.py`, `python hardware/tools/gen_bom.py` (reads `stueckliste.csv`; rerun after `gen_netlist.py`)
 - Simulation: `cmake -S sim -B build-sim && cmake --build build-sim -j && ./build-sim/musikbox_sim`
@@ -27,10 +31,20 @@ Build/test commands:
 
 ## Hardware (current focus)
 
-Design: finished modules on a hand-solderable 2-layer THT carrier board, 144.5 x 99.5 mm (x from X0 = -45 to 99.5
-in `build_pcb.py`: the left 45 mm were added 2026-12-01 for charger, protection board and DAC).
+Design: finished modules on a hand-solderable 2-layer THT carrier board v1.3, 139.5 x 99.5 mm (x from X0 = -40 to
+99.5 in `build_pcb.py`: the left 40 mm hold charger, protection board and DAC).
+Review fixes 2026-12-02 (external review + own checks): U1 row pitch 22.86 mm (verified from Espressif's
+DXF_ESP32-S3-DevKitC-1_V1.1: board 25.40 wide, pins 1.27 from each edge; 25.4 was wrong), so column-B parts under
+U1 are vertical resistors (FP_RV); board narrowed 5 mm and moved in the enclosure (PX -32, PY 60, battery holder
+4 mm forward) so U6's antenna and the rear corner posts clear; JLC CPL uses pad-bbox centre, not pin 1;
+R13/R14 = 0 ohm (GY-PCM5102 already has 470 ohm); series R: 33 ohm I2S (R15-17), 2k2 SD_MODE (R18), 1k HP_DET
+(R19), 1k BT_EN/TX/RX (R20-22); JP3 isolates U6 5V (BT_5V) for USB flashing; extra decoupling C16-C18.
+Debug: J10/J11 2x3 ESP-Prog pinout (EN 3V3 TXD0 GND RXD0 IO0) for S3 (GPIO43/44/0, EN) and U6; J12 1x8 logic
+analyser header. Firmware: SD 20 MHz (10 MHz fallback), I2S pins GPIO_DRIVE_CAP_1.
+Uncommitted v1.3 edits from another tool (teardrops, JLC serial placeholder, real module outlines for U2-U4,
+1.0 mm text) were kept; its reversed S7V8F3 pin order was rejected (Matteo: SHDN VIN GND VOUT, check on module).
 - U1 ESP32-S3-DevKitC-1 compatible with WROOM-1-**N16R8** (e.g. Waveshare ESP32-S3-DEV-KIT-N16R8),
-  on 2 x 1x22 sockets, rows 25.4 mm apart; fed at the 3V3 pin, its 5V pin stays open
+  on 2 x 1x22 sockets, rows 22.86 mm apart; fed at the 3V3 pin, its 5V pin stays open
 - U2 Pololu S7V8F3 -> +3V3 (always on); U3 Pololu U1V11F5 -> +5V_SW, SHDN on GPIO42, off in deep sleep
 - U4 Adafruit MAX98357A on VSYS (battery); SD pin driven by GPIO7 -> left channel only, firmware mixes mono
 - U5 74AHCT125 level shifter for the WS2812 ring data (GPIO21)
@@ -45,7 +59,7 @@ in `build_pcb.py`: the left 45 mm were added 2026-12-01 for charger, protection 
   -> switch J2 -> VSYS; **P- is board GND**. U7 charger B+/B- on VBAT_IN/GND (charges with the switch off),
   IN+ from J9 (USB_5V, from the USB-C breakout on the back wall).
 - 3.5 mm headphone jack (redesign 2026-12-01, both BT and wired): U9 on the same I2S bus (SCK pad to GND), its
-  L/R out through R13/R14 220 ohm to J8 (L R GND DET) -> panel-mount jack in the front wall (left, above the
+  L/R out through R13/R14 (0 ohm bridges) to J8 (L R GND DET) -> panel-mount jack in the front wall (left, above the
   battery holder, enclosure `JACK`).
   Jack switch between GND and GPIO3 (HP_DET), internal pull-up only (disabled before deep sleep):
   closed = no plug (LOW), open = plugged (HIGH). Module solder jumper XSMT must be H.

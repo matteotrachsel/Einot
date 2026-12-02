@@ -118,7 +118,6 @@ esp_err_t init() {
     led_strip_config_t scfg = {};
     scfg.strip_gpio_num = CONFIG_MB_LED_PIN;
     scfg.max_leds = N;
-    scfg.led_pixel_format = LED_PIXEL_FORMAT_GRB;
     scfg.led_model = LED_MODEL_WS2812;
 
     led_strip_rmt_config_t rcfg = {};

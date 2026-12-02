@@ -1,3 +1,10 @@
+# cJSON: bis ESP-IDF 5 Kernkomponente "json", ab 6 aus der Registry (espressif/cjson)
+if(IDF_VERSION_MAJOR GREATER_EQUAL 6)
+    set(MB_JSON cjson)
+else()
+    set(MB_JSON json)
+endif()
+
 idf_component_register(
     SRCS
         "main.cpp"
@@ -41,7 +48,7 @@ idf_component_register(
         nvs_flash
         fatfs
         sdmmc
-        json
+        ${MB_JSON}
         mbedtls
         esp_timer
         spotify_receiver

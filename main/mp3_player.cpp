@@ -7,6 +7,7 @@
 #include <cstring>
 #include <memory>
 #include <mutex>
+#include <utility>
 #include <vector>
 
 #include "audio_output.h"
@@ -198,6 +199,9 @@ private:
 // ---------------------------------------------------------------- Befehle
 enum class CmdType { PlayFolder, PlayStream, Pause, Resume, Stop, Next, Prev };
 struct Cmd {
+    // Konstruktor statt Aggregat: ESP-IDF 6 baut mit -Werror=missing-field-initializers
+    explicit Cmd(CmdType t, std::string u = {}, std::string tg = {})
+        : type(t), uid(std::move(u)), target(std::move(tg)) {}
     CmdType type;
     std::string uid, target;
     bool shuffle = false;

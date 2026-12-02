@@ -7,11 +7,30 @@
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "http_util.h"
+// SHA-256: mbedTLS 3 (ESP-IDF 5) hat mbedtls/sha256.h, mbedTLS 4 (ESP-IDF 6) nur noch PSA
+#if __has_include("mbedtls/sha256.h")
 #include "mbedtls/sha256.h"
+#define MB_SHA256_LEGACY 1
+#else
+#include "psa/crypto.h"
+#endif
 #include "settings.h"
 #include "util.h"
 
 namespace spotify_auth {
+
+namespace {
+void sha256(const std::string& in, uint8_t out[32]) {
+    const auto* p = reinterpret_cast<const unsigned char*>(in.data());
+#ifdef MB_SHA256_LEGACY
+    mbedtls_sha256(p, in.size(), out, 0);
+#else
+    psa_crypto_init();  // mehrfach aufrufen ist erlaubt
+    size_t len = 0;
+    psa_hash_compute(PSA_ALG_SHA_256, p, in.size(), out, 32, &len);
+#endif
+}
+}  // namespace
 namespace {
 const char* TAG = "sp_auth";
 #ifndef MB_SPOTIFY_ACCOUNTS_BASE
@@ -85,7 +104,7 @@ std::string begin_login() {
     s_verifier = random_b64url(64);  // 86 Zeichen, erlaubt sind 43..128
     s_state = random_b64url(16);
     uint8_t hash[32];
-    mbedtls_sha256(reinterpret_cast<const unsigned char*>(s_verifier.data()), s_verifier.size(), hash, 0);
+    sha256(s_verifier, hash);
     std::string challenge = util::base64url_encode(hash, sizeof(hash));
 
     return std::string(MB_SPOTIFY_ACCOUNTS_BASE) + "/authorize?response_type=code" +

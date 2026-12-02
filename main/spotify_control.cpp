@@ -3,6 +3,7 @@
 #include <atomic>
 #include <cstdint>
 #include <mutex>
+#include <utility>
 
 #include "audio_output.h"
 #include "esp_log.h"
@@ -22,6 +23,9 @@ const char* TAG = "sp_ctl";
 
 enum class CmdType { PlayTag, PauseTag, Resume, Pause, Next, Prev };
 struct Cmd {
+    // Konstruktor statt Aggregat: ESP-IDF 6 baut mit -Werror=missing-field-initializers
+    explicit Cmd(CmdType t, std::string u = {}, std::string r = {})
+        : type(t), uid(std::move(u)), uri(std::move(r)) {}
     CmdType type;
     std::string uid, uri;
     TagMode mode = TagMode::Audiobook;
