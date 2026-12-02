@@ -107,6 +107,11 @@ esp_err_t init() {
     cfg.gpio_cfg.din = I2S_GPIO_UNUSED;
     err = i2s_channel_init_std_mode(s_tx, &cfg);
     if (err != ESP_OK) return err;
+    // Schwache Treiber (~10 mA statt 20 mA): flachere Flanken auf dem langen I2S-Bus zu Verstaerker, DAC und
+    // Bluetooth-Modul, zusammen mit den 33-Ohm-Serienwiderstaenden auf der Platine (weniger Ueberschwingen und Stoerungen)
+    for (int pin : {CONFIG_MB_I2S_BCLK, CONFIG_MB_I2S_LRCK, CONFIG_MB_I2S_DOUT}) {
+        gpio_set_drive_capability(static_cast<gpio_num_t>(pin), GPIO_DRIVE_CAP_1);
+    }
     ESP_LOGI(TAG, "I2S bereit");
     return ESP_OK;
 }

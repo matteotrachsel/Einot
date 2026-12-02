@@ -21,7 +21,9 @@ esp_err_t mount() {
     mcfg.allocation_unit_size = 16 * 1024;
 
     sdmmc_host_t host = SDMMC_HOST_DEFAULT();
-    host.max_freq_khz = SDMMC_FREQ_HIGHSPEED;
+    // 20 MHz statt 40: ~10 cm Platine plus ~15 cm ungeschirmtes Kabel; WLAN-Sendepulse fuehrten bei 40 MHz zu
+    // CRC-Fehlern im Betrieb. 20 MHz sind immer noch ein Vielfaches dessen, was MP3 braucht.
+    host.max_freq_khz = SDMMC_FREQ_DEFAULT;
 
     sdmmc_slot_config_t slot = SDMMC_SLOT_CONFIG_DEFAULT();
     slot.width = 1;
@@ -32,9 +34,9 @@ esp_err_t mount() {
 
     esp_err_t err = esp_vfs_fat_sdmmc_mount(MOUNT, &host, &slot, &mcfg, &s_card);
     if (err != ESP_OK) {
-        // Manche Karten/Verdrahtungen laufen nur mit 20 MHz stabil
-        ESP_LOGW(TAG, "Mount mit 40 MHz fehlgeschlagen (%s), versuche 20 MHz", esp_err_to_name(err));
-        host.max_freq_khz = SDMMC_FREQ_DEFAULT;
+        // Lange oder schlechte Kabel: mit 10 MHz nochmals versuchen
+        ESP_LOGW(TAG, "Mount mit 20 MHz fehlgeschlagen (%s), versuche 10 MHz", esp_err_to_name(err));
+        host.max_freq_khz = 10000;
         err = esp_vfs_fat_sdmmc_mount(MOUNT, &host, &slot, &mcfg, &s_card);
     }
     if (err != ESP_OK) {

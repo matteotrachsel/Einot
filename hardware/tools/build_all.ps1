@@ -69,7 +69,7 @@ $Fab = Join-Path $KiCadDir "fertigung"
 $Gerb = Join-Path $Fab "gerber"
 if (Test-Path $Gerb) { Remove-Item -Recurse -Force $Gerb }
 New-Item -ItemType Directory -Force $Gerb | Out-Null
-& $Cli pcb export gerbers --layers "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" -o "$Gerb\" $pcb
+& $Cli pcb export gerbers --subtract-soldermask --layers "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" -o "$Gerb\" $pcb
 # PTH und NPTH in getrennten Dateien (JLCPCB); Bohrplan nur als Bericht, nicht im Upload-ZIP
 & $Cli pcb export drill --format excellon --excellon-units mm --excellon-separate-th --generate-map --map-format pdf -o "$Gerb\" $pcb
 Get-ChildItem $Gerb -Filter "*-drl_map.pdf" | Move-Item -Destination $Reports -Force

@@ -31,6 +31,26 @@ J7 DREHGEBER;3;ENC_B;EC11 B
 J8 KLINKE;1;HP_L;Buchse Spitze (L)
 J8 KLINKE;2;HP_R;Buchse Ring (R)
 J8 KLINKE;3;GND;Buchse Schaft (GND) und eine Seite des Schaltkontakts
-J8 KLINKE;4;HP_DET;Buchse Schaltkontakt, andere Seite (ohne Stecker geschlossen)
+J8 KLINKE;4;HP_DET_J;Buchse Schaltkontakt, andere Seite (ohne Stecker geschlossen)
 J9 USB-5V;1;USB_5V;USB-C-Breakout VBUS (5 V)
 J9 USB-5V;2;GND;USB-C-Breakout GND
+J10 PROG-S3;1;S3_EN;ESP-Prog EN
+J10 PROG-S3;2;+3V3;"ESP-Prog VDD (nur Pegel; die Box nicht darueber speisen)"
+J10 PROG-S3;3;S3_TXD0;ESP-Prog TXD0
+J10 PROG-S3;4;GND;ESP-Prog GND
+J10 PROG-S3;5;S3_RXD0;ESP-Prog RXD0
+J10 PROG-S3;6;S3_IO0;ESP-Prog IO0 (Boot)
+J11 PROG-BT;1;BT_EN;ESP-Prog EN
+J11 PROG-BT;2;BT_3V3;ESP-Prog VDD (3,3 V von U6)
+J11 PROG-BT;3;BT_TXD0;ESP-Prog TXD0
+J11 PROG-BT;4;GND;ESP-Prog GND
+J11 PROG-BT;5;BT_RXD0;ESP-Prog RXD0
+J11 PROG-BT;6;BT_IO0;ESP-Prog IO0 (Boot)
+J12 SIGNALE;1;I2S_BCLK;Logikanalysator I2S BCLK
+J12 SIGNALE;2;I2S_LRCK;Logikanalysator I2S LRCK
+J12 SIGNALE;3;I2S_DOUT;Logikanalysator I2S DOUT
+J12 SIGNALE;4;BT_TX;Logikanalysator UART S3 -> U6
+J12 SIGNALE;5;BT_RX;Logikanalysator UART U6 -> S3
+J12 SIGNALE;6;HP_DET;Logikanalysator Kopfhoerer-Erkennung
+J12 SIGNALE;7;AMP_EN;Logikanalysator Verstaerker-Enable
+J12 SIGNALE;8;GND;Logikanalysator GND

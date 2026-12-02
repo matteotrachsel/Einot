@@ -14,7 +14,7 @@ Schritte:
 Ohne Argument: nur "place".
 
 Koordinaten in mm, Ursprung = Ecke oben links des urspruenglichen 99,5-mm-Bereichs. Die Platine ist nach links
-bis x = X0 erweitert (Modulplaetze fuer Lader, Schutzplatine und DAC): 144,5 x 99,5 mm.
+bis x = X0 erweitert (Modulplaetze fuer Lader, Schutzplatine und DAC): 139,5 x 99,5 mm.
 """
 import os
 import sys
@@ -32,79 +32,101 @@ DSN = os.path.join(KICAD_DIR, "musikbox-traeger.dsn")
 SES = os.path.join(KICAD_DIR, "musikbox-traeger.ses")
 OX, OY = 50.0, 50.0          # Lage der Platinenecke auf dem Blatt
 W, H, R_CORNER = 99.5, 99.5, 2.0     # rechter Rand / Hoehe
-X0 = -45.0                    # linker Rand: Platz fuer Lader U7, Schutzplatine U8 und DAC U9
+X0 = -40.0                    # linker Rand: Platz fuer Lader U7, Schutzplatine U8 und DAC U9 (139,5 mm breit:
+                              # Antenne von U6 bleibt im Gehaeuse, Platine passt zwischen die Eckleisten)
 SILK_W = 0.2                  # JLCPCB-DFM warnt unter 0,2 mm Strichstaerke
 SILK_PAD_CLEAR = 0.2          # Bestueckungsdruck -> Pad-Kupfer (JLCPCB-DFM)
 SILK_VIA_CLEAR = 0.15         # Bestueckungsdruck -> Via-Kupfer, also >= 0,35 mm zur Bohrung
 
 # Ref: (x, y, Drehung in Grad gegen den Uhrzeigersinn)
 PLACE = {
-    # ESP32-S3-DevKitC-1: J1 bei x=10, J3 bei x=35,4; Antenne ragt oben ueber den Rand
+    # ESP32-S3-DevKitC-1: J1 bei x=10, J3 bei x=32,86 (Reihen 22,86 mm, Espressif-DXF); Antenne ragt oben ueber den Rand
     "U1": (10.0, 2.0, 0),
-    # Unter dem DevKit, Spalte A (Signale von J1): Pull-ups und Entprellung
+    # Unter dem DevKit, Spalte A (Signale von J1): 3,3-V-Entkopplung nahe Pin 1/2, Pull-ups und Entprellung
+    "C6": (13.5, 6.0, 0),
     "R11": (20.62, 17.0, 180), "C11": (13.0, 20.0, 0),
     "R12": (20.62, 23.0, 180), "C12": (13.0, 26.0, 0),
     "R9": (20.62, 29.0, 180), "C9": (13.0, 32.0, 0),
     "R10": (20.62, 35.0, 180), "C10": (13.0, 38.0, 0),
     "R8": (20.62, 44.0, 180), "C8": (13.0, 47.0, 0),
-    # Spalte B (Signale von J3): Akku-Teiler, Pull-ups SD, 5-V-Freigabe
-    "R1": (24.5, 6.0, 0), "R2": (32.12, 9.0, 180), "C7": (32.12, 12.0, 180),
-    "R3": (32.12, 18.0, 180), "R6": (24.5, 21.0, 0),
-    "R7": (24.5, 24.0, 0), "R5": (32.12, 27.0, 180),
-    # Stromversorgung oben rechts
+    # Spalte B (Signale von J3): Akku-Teiler, Pull-ups SD, 5-V-Freigabe. Stehende Widerstaende: zwischen den
+    # Reihen (22,86 mm) passen nicht zwei liegende Spalten
+    "R1": (24.2, 6.0, 0), "R2": (24.2, 9.5, 0), "C7": (24.6, 13.0, 0),
+    "R3": (24.2, 18.0, 0), "R6": (24.2, 21.5, 0),
+    "R7": (24.2, 25.0, 0), "R5": (24.2, 28.5, 0),
+    # Rechts neben J3: Serienwiderstaende zum Bluetooth-Modul (1 kOhm) und zum Verstaerker-SD (2,2 kOhm)
+    "R22": (37.0, 22.0, 0), "R20": (37.0, 53.5, 0), "R21": (37.0, 57.0, 0), "R18": (40.5, 41.0, 90),
+    "C16": (36.5, 29.0, 0),
+    # 33 Ohm in den I2S-Leitungen, stehend links neben J1 (GPIO4/5/6)
+    "R15": (3.0, 6.0, 0), "R16": (3.0, 9.1, 0), "R17": (3.0, 12.2, 0),
+    # Stromversorgung oben rechts (Kondensatoren direkt an den Wandler-Pins, frei vor U4-Lautsprecherklemme)
     "U2": (46.0, 18.0, 90), "U3": (61.0, 18.0, 90),
-    "C5": (46.0, 23.0, 0), "C6": (46.0, 26.0, 0),
-    "C3": (63.5, 24.0, 0), "C2": (74.0, 12.0, 0),
+    "C5": (44.5, 25.0, 0), "C2": (58.5, 25.0, 180), "C3": (68.6, 25.5, 180),
     "TP1": (85.0, 20.0, 0), "TP2": (88.7, 20.0, 0), "TP3": (92.4, 20.0, 0), "TP4": (96.1, 20.0, 0),
-    # Verstaerker (Modul ragt nach oben bis y = 30)
+    # Verstaerker (Modul 19,1 x 17,8 mm ragt nach oben bis y = 33,5; Klemme oben hat freien Drahtzugang)
     "U4": (44.0, 50.0, 90), "C1": (65.0, 48.0, 0), "JP2": (50.0, 55.0, 90),
-    # LED-Pegelwandler
-    "U5": (74.0, 28.0, 0), "C4": (77.0, 24.5, 0), "R4": (81.5, 47.0, 0),
+    # LED-Pegelwandler (C4 direkt an U5 Pin 14, R4 direkt zwischen U5 Pin 3 und J5 Pin 2)
+    "U5": (74.0, 28.0, 0), "C4": (81.62, 23.5, 180), "R4": (86.5, 30.0, 270),
     # Stecker rechter Rand (Pins nach unten)
     "J5": (96.0, 30.0, 270),
     # Bluetooth-Modul ESP32-DevKitC V4 quer unten rechts: Pin 1 rechts, Antenne ragt ueber den rechten Rand,
     # USB zeigt nach links (frei zugaenglich zum Flashen). Leisten bei y = 60 und y = 85,4.
-    "U6": (97.3, 60.0, 270), "C13": (53.5, 64.0, 0),
+    "U6": (97.3, 60.0, 270), "C13": (53.5, 64.0, 0), "JP3": (49.0, 64.0, 0),
     # Linke Erweiterung: Akku (J1) -> Schutzplatine U8 -> Schalter J2; USB-5V (J9) -> Lader U7; DAC U9 -> 220 Ohm
     # (R13/R14) -> Klinke J8. Module kleben im Umriss, Draehte zu den Pads.
-    "J1": (-33.0, 4.0, 0), "J9": (-22.0, 4.0, 0), "J2": (-10.0, 4.0, 0),
-    "U8": (-42.0, 15.0, 0), "U7": (-42.0, 36.0, 0), "U9": (-42.0, 56.0, 0),
-    "R13": (-2.0, 78.0, 0), "R14": (-2.0, 82.0, 0), "J8": (-40.0, 88.0, 0),
-    # Stecker unterer Rand
+    "J1": (-28.0, 4.0, 0), "J9": (-17.0, 4.0, 0), "J2": (-9.0, 4.0, 0),
+    "U8": (-37.0, 15.0, 0), "U7": (-37.0, 33.5, 0), "C14": (-36.0, 47.0, 0), "U9": (-37.0, 56.0, 0),
+    "R13": (-12.0, 77.5, 180), "R14": (-12.0, 81.5, 180), "J8": (-35.0, 88.0, 0), "R19": (-12.0, 88.0, 0),
+    # Debug: Logikanalysator-Leiste links neben U1, ESP-Prog-Stecker oben rechts
+    "J12": (5.0, 22.0, 0), "J10": (76.0, 6.0, 0), "J11": (86.5, 6.0, 0),
+    # Stecker unterer Rand (C15 direkt am SD-Stecker J4 fuer 40-MHz-SDIO-Spitzenstroeme)
     "J6": (11.0, 94.0, 0), "J7": (25.0, 94.0, 0), "J3": (39.0, 93.5, 90), "JP1": (40.0, 84.0, 90),
-    "J4": (62.0, 94.0, 0),
+    "C15": (57.0, 91.5, 270), "J4": (62.0, 94.0, 0), "C17": (77.0, 93.0, 0), "C18": (27.5, 85.0, 0),
     # Befestigung
     "H1": (X0 + 4.0, 4.0, 0), "H2": (96.0, 4.0, 0), "H3": (X0 + 4.0, 95.5, 0), "H4": (96.0, 95.5, 0),
 }
 
-# Platz fuer aufgesteckte Module (Bestueckungsdruck): Ref -> (x0, y0, x1, y1, Text)
+# Platz fuer aufgesteckte Module (echte Platinenmasse, Bauteile zeigen nach oben): Ref -> (x0, y0, x1, y1, Text)
 MODULE_OUTLINES = {
-    "U2": (43.0, 4.5, 56.6, 19.6, "U2 S7V8F3 3,3 V"),
-    "U3": (58.0, 4.5, 71.6, 19.6, "U3 U1V11F5 5 V"),
-    "U4": (42.0, 30.5, 61.2, 51.6, "U4 MAX98357A"),
+    "U2": (44.1, 2.8, 55.5, 19.8, "U2 S7V8F3"),
+    "U3": (59.1, 4.0, 70.5, 19.8, "U3 U1V11F5"),
+    "U4": (42.1, 33.5, 61.2, 52.0, "U4 MAX98357A"),
 }
 
+# Alle Schrifthoehen >= 1,0 mm (JLCPCB-Empfehlung fuer sauberen Druck bei 0,2 mm Strichstaerke)
 LABELS = [  # (Text, x, y, Groesse[, Drehung])  Steckerbeschriftung enthaelt die Referenz
-    ("J1 AKKU + -", -31.75, 9.0, 0.8),
-    ("J9 USB 5V G", -20.75, 9.0, 0.8),
-    ("J2 SCHALTER", -8.73, 9.0, 0.8),
-    ("J3 RFID", 44.0, 86.4, 1.0),
-    ("J4 SD 3V3 G CLK CMD D0", 67.0, 89.6, 0.8),
-    ("J5 LED 5V DIN G", 91.0, 32.5, 0.8, 90),
-    ("J6 PLAY NEXT PREV G", 14.75, 89.6, 0.8),
-    ("J7 DREH A C B", 27.5, 89.6, 0.8),
-    ("J8 KLINKE L R G DET", -36.25, 84.4, 0.8),
-    ("JP1 3V3 RFID", 41.3, 81.4, 0.8),
-    ("U6 BLUETOOTH", 74.0, 66.0, 1.0),
-    ("JP2 12dB", 51.3, 57.6, 0.8),
-    ("VSYS 3V3 5V GND", 90.55, 23.0, 0.8),
-    ("ANTENNE: kein Kupfer", 23.0, 0.9, 0.8),
-    ("ANTENNE", 98.4, 72.7, 0.8, 90),
+    ("J1 AKKU + -", -27.5, 9.2, 1.0),
+    ("J9 USB 5V G", -16.0, 9.2, 1.0),
+    ("J2 EIN", -8.5, 9.8, 1.0),
+    ("J3 RFID", 47.0, 85.8, 1.0),
+    ("J4 SD 3V3 G CLK CMD D0", 69.5, 89.2, 1.0),
+    ("J5 LED 5V DIN G", 90.5, 32.5, 1.0, 90),
+    ("J6 PLY NXT PRV G", 14.75, 89.2, 1.0),
+    ("J7 A C B", 27.5, 89.2, 1.0),
+    ("J8 KLINKE L R G DET", -30.0, 83.6, 1.0),
+    ("JP3 BT-5V", 49.0, 69.6, 1.0),
+    # ESP-Prog-Stecker: Pin 1 = quadratisches Pad, Belegung auf der Rueckseite
+    ("J10 PROG S3", 77.27, 13.8, 1.0), ("J11 PROG BT", 87.77, 15.4, 1.0),
+    ("J12", 5.0, 19.6, 1.0), ("BCK", 1.9, 22.0, 1.0), ("LRC", 1.9, 24.54, 1.0), ("DAT", 1.9, 27.08, 1.0),
+    ("BTX", 1.9, 29.62, 1.0), ("BRX", 1.9, 32.16, 1.0), ("DET", 1.9, 34.7, 1.0), ("AMP", 1.9, 37.24, 1.0),
+    ("G", 1.9, 39.78, 1.0),
+    ("JP1 3V3 RFID", 41.3, 80.8, 1.0),
+    ("U6 BLUETOOTH", 74.0, 68.0, 1.0),
+    ("JP2 12dB", 51.3, 57.3, 1.0),
+    ("U1 ESP32-S3-DevKitC-1", 21.43, 61.0, 1.0),
+    ("SHDN VIN G 3V3", 49.8, 21.0, 1.0),
+    ("SHDN VIN G 5V", 64.8, 21.0, 1.0),
+    ("LRC BCK DIN GAIN SD G VIN", 51.6, 31.6, 1.0),
+    ("VSYS 3V3 5V GND", 90.55, 23.2, 1.0),
+    ("ANTENNE: kein Kupfer", 21.4, 1.5, 1.0),
+    ("ANTENNE", 97.4, 72.7, 1.0, 90),
 ]
-# Rueckseite (gespiegelt), dort ist Platz
+# Rueckseite (gespiegelt), inkl. Platzhalter fuer die JLCPCB-Fertigungsnummer (kostenlos an fester Stelle)
 LABELS_BACK = [
-    ("Musikbox Traeger v1.2", 75.0, 72.0, 1.5),
-    ("github.com/matteotrachsel/Einot", 75.0, 74.5, 1.0),
+    ("Musikbox Traeger v1.3", 75.0, 71.5, 1.5),
+    ("github.com/matteotrachsel/Einot", 75.0, 74.2, 1.0),
+    ("JLCJLCJLCJLC", 75.0, 77.0, 1.0),
+    ("J10/J11 ESP-Prog: 1 EN  2 3V3  3 TX  4 G  5 RX  6 IO0", 70.0, 80.0, 1.0),
 ]
 
 
@@ -230,13 +252,13 @@ def add_gnd_zones(board, gnd):
         board.Add(z)
 
 
-# Antenne des WROOM-1 (18 mm breit, mittig auf dem DevKit bei x = 22,7): die Modul-Oberkante liegt
+# Antenne des WROOM-1 (18 mm breit, mittig auf dem DevKit bei x = 21,43): die Modul-Oberkante liegt
 # 6,5 mm ueber Pin 1, also bei y = -4,5. Die Antenne ragt damit ueber den Platinenrand, ihr unteres
 # Ende (~6 mm Antennenlaenge -> y ~ 1,5) liegt aber noch ueber der Platine. Sperrflaeche mit Reserve
 # bis y = 3, seitlich zwischen den Buchsenleisten (deren Pads bleiben ausserhalb).
 # U6 (ESP32-DevKitC V4, um 270 Grad gedreht): Antenne zeigt nach rechts ueber den Rand. Pin 1 liegt bei x = 97,3,
 # das Modul ragt ca. 7 mm darueber hinaus; Sperrflaeche vom Pin-1-Ende bis zum Rand, zwischen den Leisten.
-ANTENNA_KEEPOUTS = [(12.5, 0.0, 33.0, 3.0), (95.5, 62.5, 99.5, 82.9)]
+ANTENNA_KEEPOUTS = [(11.0, 0.0, 31.8, 3.0), (95.5, 62.5, 99.5, 82.9)]
 
 
 def add_keepouts(board):
@@ -270,26 +292,35 @@ def add_keepout(board, rect, name):
     board.Add(z)
 
 
+VREF_LEFT = {"R15", "R16", "R17", "R18"}   # stehende Widerstaende mit Referenz links statt rechts
+
+
 def place_reference(fp, ref, x, y, rot):
     """Referenz auf den Bauteilkoerper legen, damit sie weder Pads noch Nachbarn ueberdeckt.
     Stecker, Jumper, Module und Bohrungen sind in LABELS/MODULE_OUTLINES beschriftet."""
     t = fp.Reference()
-    t.SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
+    t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
     t.SetTextThickness(mm(SILK_W))
-    if ref.startswith(("J", "H", "U2", "U3", "U4", "U7", "U8", "U9")):
+    if ref.startswith(("J", "H", "U1", "U2", "U3", "U4", "U6", "U7", "U8", "U9")):
         t.SetVisible(False)
         return
-    import math
+    if "_Vertical" in str(fp.GetFPID().GetLibItemName()) and ref.startswith("R"):
+        xs = [pcbnew.ToMM(p.GetPosition().x) - OX for p in fp.Pads()]
+        ys = [pcbnew.ToMM(p.GetPosition().y) - OY for p in fp.Pads()]
+        x = min(xs) - 3.2 if ref in VREF_LEFT else max(xs) + 2.4
+        t.SetPosition(pt(x, sum(ys) / len(ys)))
+        t.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))
+        return
     pads = list(fp.Pads())
     cx = sum(pcbnew.ToMM(p.GetPosition().x) for p in pads) / len(pads) - OX
     cy = sum(pcbnew.ToMM(p.GetPosition().y) for p in pads) / len(pads) - OY
     if ref.startswith("TP"):
-        cy -= 2.3                      # ueber dem Messpunkt
+        cy -= 2.4                      # ueber dem Messpunkt
     elif str(fp.GetFPID().GetLibItemName()).startswith("CP_Radial"):
         d = float(str(fp.GetFPID().GetLibItemName()).split("_D")[1].split("mm")[0])
-        cy += d / 2 + 0.9              # unter dem Kreis (im Kreis liegt die Polaritaetsschraffur)
+        cy += d / 2 + 1.0              # unter dem Kreis (im Kreis liegt die Polaritaetsschraffur)
     t.SetPosition(pt(cx, cy))
-    t.SetTextAngle(pcbnew.EDA_ANGLE(90 if ref == "U5" else 0, pcbnew.DEGREES_T))
+    t.SetTextAngle(pcbnew.EDA_ANGLE(90 if (ref == "U5" or rot in (90, 270)) else 0, pcbnew.DEGREES_T))
 
 
 def widen_silk(fp):
@@ -376,6 +407,7 @@ def place(board):
         add_text(board, text, x, y, size, layer=pcbnew.B_SilkS)
     add_keepouts(board)
     add_gnd_zones(board, nets["GND"])
+    board.GetPlotOptions().SetSubtractMaskFromSilk(True)
 
 
 def fill(board):
@@ -643,6 +675,17 @@ def nudge_texts(board):
           + (f", kein Platz fuer {', '.join(stuck)}" if stuck else ""))
 
 
+def enable_teardrops(board):
+    """Teardrops an allen durchkontaktierten Pads und Vias aktivieren (mechanische Stabilitaet beim Handloeten,
+    Fertigungsreserve gegen Restring-Ausbruch bei JLCPCB und Vermeidung spitzer Winkel am Pad-Uebergang)."""
+    for pad in board.GetPads():
+        if pad.HasHole():
+            pad.SetTeardropsEnabled(True)
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            t.SetTeardropsEnabled(True)
+
+
 def main():
     step = sys.argv[1] if len(sys.argv) > 1 else "place"
     if step == "place":
@@ -671,10 +714,11 @@ def main():
         if not ok or not any(t.GetClass() != "PCB_VIA" for t in board.GetTracks()):
             raise SystemExit("SES-Import fehlgeschlagen (keine Leiterbahnen importiert)")
         add_stitching(board)
+        enable_teardrops(board)
         clip_silk(board)
         nudge_texts(board)
         fill_and_save(board, PCB)
-        print(f"Leiterbahnen importiert, GND-Stitching gesetzt, Flaechen gefuellt: {PCB}")
+        print(f"Leiterbahnen importiert, GND-Stitching und Teardrops gesetzt, Flaechen gefuellt: {PCB}")
     elif step == "stitch":   # nur Stitching-Vias neu setzen (z. B. nach Handrouting)
         board = pcbnew.LoadBoard(PCB)
         gnd = board.FindNet("GND").GetNetCode()
@@ -682,6 +726,7 @@ def main():
             if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd:
                 board.Remove(t)
         add_stitching(board)
+        enable_teardrops(board)
         clip_silk(board)
         nudge_texts(board)
         fill_and_save(board, PCB)

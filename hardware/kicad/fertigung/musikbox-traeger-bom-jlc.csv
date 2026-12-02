@@ -1,21 +1,27 @@
 Comment,Designator,Footprint,LCSC Part #
 470uF 10V electrolytic,C1,CP_Radial_D8.0mm_P3.50mm,C713361
-10uF ceramic X7R,"C2,C5,C13",C_Disc_D5.0mm_W2.5mm_P5.00mm,C531341
+10uF ceramic X7R,"C2,C5,C13,C14,C17,C18",C_Disc_D5.0mm_W2.5mm_P5.00mm,C531341
 100uF 10V electrolytic,C3,CP_Radial_D6.3mm_P2.50mm,C1593987
-100nF ceramic X7R,"C4,C6,C7",C_Disc_D5.0mm_W2.5mm_P5.00mm,C5632426
+100nF ceramic X7R,"C4,C6,C7,C15,C16",C_Disc_D5.0mm_W2.5mm_P5.00mm,C5632426
 10nF ceramic X7R,"C8,C9,C10,C11,C12",C_Disc_D5.0mm_W2.5mm_P5.00mm,C5632432
-Male header 1x2 2.54mm vertical,"JP1,J2,JP2",PinHeader_1x02_P2.54mm_Vertical,C492401
 JST XH 2P vertical B2B-XH-A,"J1,J9",JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C158012
+Male header 1x2 2.54mm vertical,"JP1,JP2,J2,JP3",PinHeader_1x02_P2.54mm_Vertical,C492401
 Box header 2x5 2.54mm vertical,J3,IDC-Header_2x05_P2.54mm_Vertical,C5665
 JST XH 5P vertical B5B-XH-A,J4,JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,C157991
 JST XH 3P vertical B3B-XH-A,"J5,J7",JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C144394
 JST XH 4P vertical B4B-XH-A,"J6,J8",JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395
-470k 1% 0.25W metal film,"R1,R2",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C58640
-4k7 1% 0.25W metal film,R3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C57204
+Male header 2x3 2.54mm vertical,"J10,J11",PinHeader_2x03_P2.54mm_Vertical,
+Male header 1x8 2.54mm vertical,J12,PinHeader_1x08_P2.54mm_Vertical,
+470k 1% 0.25W metal film,"R1,R2",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,C58640
+4k7 1% 0.25W metal film,R3,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,C57204
 330 1% 0.25W metal film,R4,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C58608
-33 1% 0.25W metal film,R5,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C58650
-10k 1% 0.25W metal film,"R6,R7,R8,R9,R10,R11,R12",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C57436
-220 1% 0.25W metal film,"R13,R14",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C57439
+33 1% 0.25W metal film,"R5,R15,R16,R17",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,C58650
+10k 1% 0.25W metal film,"R6,R7",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,C57436
+10k 1% 0.25W metal film,"R8,R9,R10,R11,R12",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C57436
+0 1% 0.25W metal film,"R13,R14",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C95441
+2k2 1% 0.25W metal film,R18,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,C58595
+1k 1% 0.25W metal film,R19,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,C57435
+1k 1% 0.25W metal film,"R20,R21,R22",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,C57435
 Male header 1x1 2.54mm vertical,"TP1,TP2,TP3,TP4",PinHeader_1x01_P2.54mm_Vertical,C81276
 Female header 1x22 2.54mm x2 (socket for ESP32-S3-DevKitC-1),U1,ESP32-S3-DevKitC-1_Socket,
 Female header 1x4 2.54mm (socket for Pololu S7V8F3),U2,PinSocket_1x04_P2.54mm_Vertical,C2718488

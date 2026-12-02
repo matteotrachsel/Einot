@@ -46,6 +46,8 @@ def part_comment(ref, value, footprint):
     if footprint.startswith("PinHeader_1x"):
         n = footprint.split("_1x")[1][:2].lstrip("0")
         return f"Male header 1x{n} 2.54mm vertical"
+    if footprint.startswith("PinHeader_2x03"):
+        return "Male header 2x3 2.54mm vertical"
     if footprint.startswith("IDC-Header_2x05"):
         return "Box header 2x5 2.54mm vertical"
     if footprint.startswith("DIP-14"):
@@ -73,6 +75,9 @@ LCSC = {
     "33 1% 0.25W metal film": "C58650",              # UNI-ROYAL MFR0W4F330JA50
     "10k 1% 0.25W metal film": "C57436",             # UNI-ROYAL MFR0W4F1002A50
     "220 1% 0.25W metal film": "C57439",             # UNI-ROYAL MFR0W4F2200A50
+    "1k 1% 0.25W metal film": "C57435",              # UNI-ROYAL MFR0W4F1001A50
+    "2k2 1% 0.25W metal film": "C58595",             # UNI-ROYAL MFR0W4F2201A50
+    "0 1% 0.25W metal film": "C95441",               # UNI-ROYAL MFR0W4F0000A50 (0 Ohm)
     "JST XH 2P vertical B2B-XH-A": "C158012",        # JST B2B-XH-A(LF)(SN)
     "JST XH 3P vertical B3B-XH-A": "C144394",        # JST B3B-XH-A(LF)(SN)
     "JST XH 4P vertical B4B-XH-A": "C144395",        # JST B4B-XH-A(LF)(SN)
@@ -100,8 +105,12 @@ def main():
         footprint = str(fp.GetFPID().GetLibItemName())
         comment = SOCKET_COMMENT.get(ref) or part_comment(ref, fp.GetValue(), footprint)
         groups.setdefault((comment, footprint), []).append(ref)
-        pos = fp.GetPosition()
-        cpl.append([ref, f"{pcbnew.ToMM(pos.x):.4f}mm", f"{-pcbnew.ToMM(pos.y):.4f}mm",
+        # JLCPCB erwartet die Bauteilmitte; der Ursprung der THT-Footprints liegt aber auf Pin 1.
+        # Mitte = Mitte des Pad-Rechtecks (bei allen Teilen hier symmetrisch zum Koerper).
+        xs = [pcbnew.ToMM(p.GetPosition().x) for p in fp.Pads()]
+        ys = [pcbnew.ToMM(p.GetPosition().y) for p in fp.Pads()]
+        cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        cpl.append([ref, f"{cx:.4f}mm", f"{-cy:.4f}mm",
                     "Bottom" if fp.IsFlipped() else "Top", f"{fp.GetOrientationDegrees() % 360:g}"])
 
     os.makedirs(OUT, exist_ok=True)

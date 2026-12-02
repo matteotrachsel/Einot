@@ -28,11 +28,14 @@ POST = 12.0                       # Eckleisten 12 x 12 innen in den vier senkrec
 XI, YI = W / 2 - T, D / 2 - T     # Innenmass halbe Breite / Tiefe (76)
 Z_TOP_IN = H - T                  # Unterseite Deckel (131)
 
-# Traegerplatine (144,5 x 99,5, mit Lader, Schutzplatine und DAC) liegt auf 10-mm-Abstandsbolzen auf dem Boden.
+# Traegerplatine (139,5 x 99,5, mit Lader, Schutzplatine und DAC) liegt auf 10-mm-Abstandsbolzen auf dem Boden.
 # Platinenkoordinaten (KiCad: x rechts von PCB_X0 bis PCB_X1, y nach unten) -> Box: x = PX + bx, y = PY - by
-PCB_X0, PCB_X1, PCB_H = -45.0, 99.5, 99.5
-PCB_HOLES = ((-41.0, 4.0), (96.0, 4.0), (-41.0, 95.5), (96.0, 95.5))
-PX, PY = -27.0, 63.5              # linke Kante bei x = -72, Antenne von U6 endet 1,5 mm vor der rechten Wand
+PCB_X0, PCB_X1, PCB_H = -40.0, 99.5, 99.5
+PCB_HOLES = ((-36.0, 4.0), (96.0, 4.0), (-36.0, 95.5), (96.0, 95.5))
+# Linke Kante bei x = -72; hintere Kante 4 mm vor den Eckleisten (y = 64); Antenne von U6 (ca. 7,5 mm ueber Pin 1
+# hinaus, Platinen-x 104,8) endet 3,2 mm vor der rechten Wand
+PX, PY = -32.0, 60.0
+U6_END = 104.8
 PCB_Z = T + 10.0                  # Unterseite Platine
 
 # Lage der Bedienelemente
@@ -201,21 +204,21 @@ def build_parts():
                          [sx * (XI - POST / 2), sy * (YI - POST / 2), (T + Z_TOP_IN) / 2],
                          [POST, POST, Z_TOP_IN - T]))
     # Traegerplatine mit Modulen
-    P.append(pcb_box("Trägerplatine 144,5 x 99,5", "#1f6f4a", PCB_X0, 0, PCB_X1, PCB_H, PCB_Z, zt))
+    P.append(pcb_box("Trägerplatine 139,5 x 99,5", "#1f6f4a", PCB_X0, 0, PCB_X1, PCB_H, PCB_Z, zt))
     for bx, by in PCB_HOLES:
         x, y = pcb_xy(bx, by)
         P.append(cyl("Abstandsbolzen M3 x 10", "boden", "#c8a24a", [x, y, T], "z", 5.5, 10))
     s = zt + 8.5                     # Oberkante Buchsenleisten
-    # U1 ESP32-S3-DevKitC-1: Reihen 25,4 mm, Antenne an der hinteren Kante (Platinen-y = 0)
-    for bx in (10.0, 35.4):
+    # U1 ESP32-S3-DevKitC-1: Reihen 22,86 mm (Espressif-DXF), Board 25,4 mm breit, Antenne an der hinteren Kante
+    for bx in (10.0, 32.86):
         P.append(pcb_box("Buchsenleiste 1x22", "#202020", bx - 1.25, 6, bx + 1.25, 62, zt, s))
-    P.append(pcb_box("ESP32-S3-DevKitC-1 (U1)", "#2a2a2e", 8.5, -1.0, 36.9, 62.5, s + 2.5, s + 4.1))
-    P.append(pcb_box("ESP32-S3-DevKitC-1 (U1)", "#b8bcc2", 13.5, 0.0, 31.5, 18.0, s + 4.1, s + 7.2))
+    P.append(pcb_box("ESP32-S3-DevKitC-1 (U1)", "#2a2a2e", 8.73, -1.0, 34.13, 62.5, s + 2.5, s + 4.1))
+    P.append(pcb_box("ESP32-S3-DevKitC-1 (U1)", "#b8bcc2", 12.43, 0.0, 30.43, 18.0, s + 4.1, s + 7.2))
     # U6 ESP32-DevKitC V4 (Bluetooth): gedreht, Antenne ueber der rechten Kante
     for by in (60.0, 85.4):
         P.append(pcb_box("Buchsenleiste 1x19", "#202020", 50, by - 1.25, 98, by + 1.25, zt, s))
-    P.append(pcb_box("ESP32-DevKitC V4 (U6, Bluetooth)", "#2a2a2e", 47.0, 58.75, 101.5, 86.65, s + 2.5, s + 4.1))
-    P.append(pcb_box("ESP32-DevKitC V4 (U6, Bluetooth)", "#b8bcc2", 81.5, 63.7, 101.5, 81.7, s + 4.1, s + 7.2))
+    P.append(pcb_box("ESP32-DevKitC V4 (U6, Bluetooth)", "#2a2a2e", 47.0, 58.75, U6_END, 86.65, s + 2.5, s + 4.1))
+    P.append(pcb_box("ESP32-DevKitC V4 (U6, Bluetooth)", "#b8bcc2", U6_END - 20, 63.7, U6_END, 81.7, s + 4.1, s + 7.2))
     # kleine Module und Bauteile
     P.append(pcb_box("Pololu S7V8F3 3,3 V (U2)", "#3a6fb5", 43.0, 4.5, 56.6, 19.6, s, s + 1.6))
     P.append(pcb_box("Pololu U1V11F5 5 V (U3)", "#3a6fb5", 58.0, 4.5, 71.6, 19.6, s, s + 1.6))
@@ -225,19 +228,20 @@ def build_parts():
     for bx, label in ((11.0, "JST-XH Tasten (J6)"), (25.0, "JST-XH Drehgeber (J7)"), (62.0, "JST-XH SD (J4)")):
         P.append(pcb_box(label, "#f2efe6", bx - 6, 90.5, bx + 6, 96.5, zt, zt + 7))
     # Modulplaetze links: aufgeklebt auf Schaumklebeband (ca. 1 mm), Koerper wie in gen_netlist.PAD_MODULES
-    P.append(pcb_box("Schutzplatine 1S LiFePO4 (U8)", "#2453a6", -39.8, 11.27, -5.8, 21.27, zt + 1, zt + 2.6))
-    P.append(pcb_box("TP5000 Lademodul 3,6 V (U7)", "#2453a6", -39.8, 28.27, -13.8, 46.27, zt + 1, zt + 2.6))
-    P.append(pcb_box("TP5000 Lademodul 3,6 V (U7)", "#151515", -30.0, 34.0, -24.0, 40.0, zt + 2.6, zt + 3.6))
-    P.append(pcb_box("DAC PCM5102A (U9)", "#5b2a86", -39.8, 50.35, -6.8, 74.35, zt + 1, zt + 2.6))
-    P.append(pcb_box("JST-XH Klinke (J8)", "#f2efe6", -42.5, 85.0, -30.0, 91.0, zt, zt + 7))
-    for bx, label in ((-33.0, "JST-XH Akku (J1)"), (-22.0, "JST-XH USB 5 V (J9)")):
+    P.append(pcb_box("Schutzplatine 1S LiFePO4 (U8)", "#2453a6", -34.7, 11.27, -4.7, 21.27, zt + 1, zt + 2.6))
+    P.append(pcb_box("TP5000 Lademodul 3,6 V (U7)", "#2453a6", -34.7, 25.77, -8.7, 43.77, zt + 1, zt + 2.6))
+    P.append(pcb_box("TP5000 Lademodul 3,6 V (U7)", "#151515", -24.7, 31.8, -18.7, 37.8, zt + 2.6, zt + 3.6))
+    P.append(pcb_box("DAC PCM5102A (U9)", "#5b2a86", -34.7, 50.35, -1.7, 74.35, zt + 1, zt + 2.6))
+    P.append(pcb_box("JST-XH Klinke (J8)", "#f2efe6", -37.5, 85.0, -25.0, 91.0, zt, zt + 7))
+    for bx, label in ((-28.0, "JST-XH Akku (J1)"), (-17.0, "JST-XH USB 5 V (J9)")):
         P.append(pcb_box(label, "#f2efe6", bx - 2.5, 1.0, bx + 5.0, 7.0, zt, zt + 7))
     x, y = pcb_xy(65.0, 48.0)
     P.append(cyl("Elko 470 µF (C1)", "boden", "#1c3f7a", [x, y, zt], "z", 8, 12))
 
     # Akku, Laden, Schutz
-    P.append(box("Akkuhalter 26650", "boden", "#1a1a1a", [-10, -55, T + 11], [80, 30, 22]))
-    P.append(cyl("LiFePO4-Zelle 26650", "boden", "#2f8f9d", [-42.5, -55, T + 15], "x", 26, 65))
+    # Akkuhalter 4 mm weiter vorne (y -74 ... -44): 4,5 mm Luft zur Vorderkante der Platine (y = -39,5)
+    P.append(box("Akkuhalter 26650", "boden", "#1a1a1a", [-10, -59, T + 11], [80, 30, 22]))
+    P.append(cyl("LiFePO4-Zelle 26650", "boden", "#2f8f9d", [-42.5, -59, T + 15], "x", 26, 65))
     P.append(box("USB-C-Buchse (Breakout)", "rueck", "#2453a6", [USB[0], YI - 1.5, USB[1]], [14, 3, 16]))
     P.append(box("microSD-Breakout", "rueck", "#2b2b2b", [SD[0], YI - 1.5, SD[1]], [18, 3, 22]))
     P.append(cyl("Kippschalter Ein/Aus", "rueck", "#9aa0a6", [SWITCH[0], YI + 3, SWITCH[1]], "y", 13, -18))

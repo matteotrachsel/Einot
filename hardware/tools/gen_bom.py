@@ -57,6 +57,9 @@ LINKS = [
     ("Kondensator 100u", ali("100uf 10v electrolytic capacitor"), ""),
     ("Kondensator", "https://www.aliexpress.com/i/2251832188935068.html", ""),
     ("Leiterplatte", "https://jlcpcb.com", ""),
+    ("Stiftleiste 2x40", ali("2.54mm double row male pin header 2x40"), ""),
+    ("Waermeleitpad", ali("thermal pad double sided adhesive"), ""),
+    ("Sicherungshalter", ali("inline mini blade fuse holder"), ""),
     ("Buchsenleiste", "https://www.aliexpress.com/item/33036413973.html", ""),
     ("IC-Sockel DIP-14", ali("dip 14 ic socket"), ""),
     ("Stiftleiste 1x40", ali("2.54mm male pin header 40"), ""),
@@ -92,11 +95,12 @@ LINKS = [
 ORDER_NOTES = {
     "U6": "38-Pin-DevKitC mit WROOM-32E nehmen, nicht das 30-Pin-DOIT-Board",
     "U8": "Abschaltung ~3,65 V / ~2,5 V pruefen (Beschreibung oder Datenblatt des Verkaeufers)",
-    "Widerstand": "30-Werte-Sortiment; 33 Ohm fehlt oft, dann einzeln",
+    "Widerstand": "30-Werte-Sortiment; 33 Ohm und 0 Ohm fehlen oft (0 Ohm: Drahtbruecke geht auch)",
     "Buchsenleiste": "1x40 abschneiden (beim Schneiden geht ein Pin verloren)",
     "Klinkenbuchse": "Schaltkontakt noetig (5 Loetfahnen); PJ-392 hat keinen",
     "microSD-Breakout": "AliExpress-Module haben meist Pegelwandler (nur SPI): Adafruit #4682 oder 3,3-V-Modul ohne Wandler",
     "Akku LiFePO4": "Markenzelle bei Akkuteile.ch/Nkon ist verlaesslicher",
+    "Akkuhalter": "vorgecrimpte JST-Kabel haben oft vertauschte Farben: Polaritaet vor dem Stecken messen",
 }
 
 
@@ -111,7 +115,7 @@ def links_for(ref, name):
 # Alles ausser den Platinenbauteilen: (Gruppe, Menge, Bauteil, Spezifikation, Bezugsbeispiel, CHF/Stk, Hinweis)
 EXTRA = [
     # Traegerplatine: Leiterplatte und Steck-/Montageteile
-    ("Trägerplatine", 1, "Leiterplatte", "2 Lagen, 144,5 x 99,5 mm, 1,6 mm, HASL", "JLCPCB (5 Stk. Mindestmenge)", 35.0,
+    ("Trägerplatine", 1, "Leiterplatte", "2 Lagen, 139,5 x 99,5 mm, 1,6 mm, HASL", "JLCPCB (5 Stk. Mindestmenge)", 35.0,
      "Gerber-ZIP: hardware/kicad/fertigung/; Preis fuer 5 Stk. inkl. Versand"),
     ("Trägerplatine", 4, "Buchsenleiste 1x22", "2,54 mm, gerade", "AliExpress / Distrelec", 0.6, "U1 (2) + Reserve"),
     ("Trägerplatine", 2, "Buchsenleiste 1x19", "2,54 mm, gerade", "AliExpress / Distrelec", 0.6, "U6; oder 1x22 kuerzen"),
@@ -119,10 +123,14 @@ EXTRA = [
     ("Trägerplatine", 1, "Buchsenleiste 1x7", "2,54 mm", "AliExpress / Distrelec", 0.3, "U4"),
     ("Trägerplatine", 1, "IC-Sockel DIP-14", "Praezision oder Federkontakt", "Distrelec", 0.4, "U5"),
     ("Trägerplatine", 1, "Stiftleiste 1x40", "2,54 mm, abbrechbar", "AliExpress / Distrelec", 0.5,
-     "J2, JP1, JP2, TP1-TP4"),
-    ("Trägerplatine", 2, "Jumper", "2,54 mm", "AliExpress", 0.1, "JP1 gesteckt, JP2 Reserve"),
+     "J2, JP1-JP3, TP1-TP4, J12 (1x8)"),
+    ("Trägerplatine", 1, "Stiftleiste 2x40", "2,54 mm, zweireihig, abbrechbar", "AliExpress / Distrelec", 0.6,
+     "J10, J11 (je 2x3, ESP-Prog-Belegung)"),
+    ("Trägerplatine", 3, "Jumper", "2,54 mm", "AliExpress", 0.1, "JP1 und JP3 gesteckt, JP2 Reserve"),
     ("Trägerplatine", 1, "Schaumklebeband doppelseitig", "ca. 1 mm, 20 cm", "Baumarkt", 2.0,
-     "Module U7, U8, U9 auf ihre Plaetze kleben"),
+     "U8 und U9 aufkleben; U7 (Lader wird warm) auf Waermeleitpad oder Nylon-Abstandshalter"),
+    ("Trägerplatine", 1, "Waermeleitpad doppelseitig klebend", "ca. 20 x 20 mm, 1 mm", "AliExpress", 1.5,
+     "Lader U7 auf die Platine (Schaumband isoliert die Waerme)"),
     ("Trägerplatine", 1, "Schaltdraht 0,25 mm²", "verzinnt, 1 m", "Sortiment", 1.0, "Module an ihre Loetpads (17 kurze Draehte)"),
     ("Trägerplatine", 4, "Abstandsbolzen M3 x 10", "Messing, Innen/Innen", "AliExpress-Sortiment", 0.2, ""),
     ("Trägerplatine", 4, "Schraube M3 x 6", "Zylinderkopf", "Sortiment", 0.05, "Platine auf Bolzen"),
@@ -141,7 +149,8 @@ EXTRA = [
      "Gewinde muss fuer 9 mm Holz reichen"),
     ("Peripherie", 1, "Drehgeber EC11", "20 Rastungen, 6-mm-Achse (D oder geriffelt)", "AliExpress / Distrelec", 1.5,
      "Taster im Drehgeber bleibt unbenutzt"),
-    ("Peripherie", 1, "Drehknopf Ø30", "fuer 6-mm-Achse, Holz oder Kunststoff", "AliExpress / Etsy", 3.0, ""),
+    ("Peripherie", 1, "Drehknopf Ø30", "fuer 6-mm-Achse, MIT Madenschraube", "AliExpress / Etsy", 3.0,
+     "nicht nur aufgesteckt: Kleinteil, darf sich nicht abziehen lassen (EN 71-1)"),
     ("Peripherie", 1, "Klinkenbuchse 3,5 mm stereo", "Einbau, Gewinde M6 (Loch Ø6,2), mit Schaltkontakt", "Distrelec / AliExpress",
      2.0, "J8, Vorderwand; Kontakt muss beim Einstecken oeffnen (siehe README)"),
     ("Peripherie", 1, "microSD-Breakout", "3,3 V, ohne Pegelwandler", "Adafruit #4682", 4.0, "J4"),
@@ -153,6 +162,8 @@ EXTRA = [
     # Strom
     ("Strom", 1, "Akku LiFePO4 26650", "3,2 V, 3000-4000 mAh", "Akkuteile.ch / Nkon", 10.0, "nur LiFePO4, kein Li-Ion"),
     ("Strom", 1, "Akkuhalter 1 x 26650", "mit Litzen", "AliExpress", 2.0, "Litzen mit JST-XH-Stecker an J1"),
+    ("Strom", 1, "Sicherungshalter fliegend + Flachsicherung 3 A", "Mini-Flachsicherung (ATM) oder 5x20-Halter", "AliExpress / Distrelec", 1.5,
+     "direkt am Plus des Akkuhalters: schuetzt Litzen und J1 (die Zelle liefert im Kurzschluss 30-50 A)"),
     ("Strom", 1, "USB-C-Buchse (Breakout)", "nur Strom, MIT 5,1-kOhm-CC-Widerstaenden", "AliExpress", 1.5,
      "ohne CC-Widerstaende liefern USB-C-Netzteile keinen Strom"),
     ("Strom", 1, "Kippschalter Ein/Aus", "1-polig, >= 2 A, Gewinde M6", "Distrelec / AliExpress", 2.0, "an J2"),

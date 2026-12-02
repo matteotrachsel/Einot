@@ -75,6 +75,9 @@ SYMBOLS = {
     "Conn_USB5V": ([("1", "VBUS"), ("2", "GND")], []),
     "Conn_KLINKE": ([("1", "L"), ("2", "R"), ("3", "GND"), ("4", "DET")], []),
     "Jumper_2": ([("1", "1"), ("2", "2")], []),
+    "Conn_PROG": ([("1", "EN"), ("3", "TXD0"), ("5", "RXD0")], [("2", "VDD"), ("4", "GND"), ("6", "IO0")]),
+    "Conn_SIGNALE": ([("1", "BCLK"), ("2", "LRCK"), ("3", "DOUT"), ("4", "BT_TX"), ("5", "BT_RX"), ("6", "HP_DET"),
+                      ("7", "AMP_EN"), ("8", "GND")], []),
     "TestPoint": ([("1", "TP")], []),
     "MountingHole": ([("1", "1")], []),
 }
@@ -85,7 +88,8 @@ SYMBOL_OF = {
     "U5": "74AHCT125", "J1": "Conn_AKKU", "J2": "Conn_SCHALTER", "J3": "Conn_RFID", "J4": "Conn_SD",
     "J5": "Conn_LED", "J6": "Conn_TASTEN", "J7": "Conn_DREHGEBER", "U6": "ESP32-DevKitC",
     "J8": "Conn_KLINKE", "J9": "Conn_USB5V", "U7": "Modul_TP5000", "U8": "Modul_Schutz_1S", "U9": "Modul_PCM5102",
-    "JP1": "Jumper_2", "JP2": "Jumper_2",
+    "JP1": "Jumper_2", "JP2": "Jumper_2", "JP3": "Jumper_2",
+    "J10": "Conn_PROG", "J11": "Conn_PROG", "J12": "Conn_SIGNALE",
 }
 
 
@@ -212,10 +216,11 @@ GROUPS = [
     ("Akku und Laden", ["J1", "U8", "J9", "U7"]),
     ("Stromversorgung", ["J2", "C1", "C2", "TP1", "U2", "C5", "C6", "TP2", "U3", "R3", "C3", "C4", "TP3", "TP4"]),
     ("Mikrocontroller", ["U1"]),
-    ("Audio", ["U4", "JP2"]),
-    ("Bluetooth-Kopfhoerer", ["U6", "C13"]),
-    ("Kopfhoererbuchse 3,5 mm", ["U9", "R13", "R14", "J8"]),
-    ("RFID und Speicherkarte", ["J3", "JP1", "J4", "R5", "R6", "R7"]),
+    ("Audio", ["U4", "JP2", "R15", "R16", "R17", "R18", "C16"]),
+    ("Bluetooth-Kopfhoerer", ["U6", "C13", "JP3", "R20", "R21", "R22"]),
+    ("Debug", ["J10", "J11", "J12"]),
+    ("Kopfhoererbuchse 3,5 mm", ["U9", "C14", "R13", "R14", "R19", "J8"]),
+    ("RFID und Speicherkarte", ["J3", "JP1", "C18", "J4", "C15", "C17", "R5", "R6", "R7"]),
     ("Bedienung und Akku-Messung", ["J6", "R8", "R9", "R10", "C8", "C9", "C10", "J7", "R11", "R12", "C11", "C12",
                                     "R1", "R2", "C7"]),
     ("LED-Ring", ["U5", "R4", "J5"]),
@@ -362,7 +367,7 @@ def write_project(path):
                 "rules": {"min_clearance": 0.2, "min_connection": 0.2, "min_copper_edge_clearance": 0.3,
                           "min_hole_clearance": 0.25, "min_hole_to_hole": 0.5, "min_microvia_diameter": 0.2,
                           "min_microvia_drill": 0.1, "min_resolved_spokes": 1, "min_silk_clearance": 0.0,
-                          "min_text_height": 0.8, "min_text_thickness": 0.2, "min_through_hole_diameter": 0.3,
+                          "min_text_height": 1.0, "min_text_thickness": 0.2, "min_through_hole_diameter": 0.3,
                           "min_track_width": 0.2, "min_via_annular_width": 0.13, "min_via_diameter": 0.6,
                           "solder_mask_to_copper_clearance": 0.0, "use_height_for_length_calcs": True},
                 # build_pcb.py kuerzt den Bestueckungsdruck der Footprints an Pads/Vias (JLCPCB-DFM) und

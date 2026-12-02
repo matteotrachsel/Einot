@@ -171,6 +171,7 @@ esp_err_t gpio_hold_dis(gpio_num_t) { return ESP_OK; }
 void gpio_deep_sleep_hold_en() {}
 esp_err_t gpio_pullup_en(gpio_num_t) { return ESP_OK; }
 esp_err_t gpio_pullup_dis(gpio_num_t) { return ESP_OK; }
+esp_err_t gpio_set_drive_capability(gpio_num_t, gpio_drive_cap_t) { return ESP_OK; }
 esp_err_t rtc_gpio_pullup_en(gpio_num_t) { return ESP_OK; }
 esp_err_t rtc_gpio_pullup_dis(gpio_num_t) { return ESP_OK; }
 esp_err_t rtc_gpio_pulldown_dis(gpio_num_t) { return ESP_OK; }
