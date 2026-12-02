@@ -30,7 +30,7 @@ void clear_ignored_uid();
 void save_volume(int level);
 int saved_volume();
 
-// 5-V-Schiene der Traegerplatine (PN5180-Sender, LED-Ring, Kopfhoerer-DAC).
+// 5-V-Schiene der Traegerplatine (PN5180-Sender, LED-Ring, Bluetooth-Modul).
 // on=true wartet kurz, bis Wandler und Verbraucher stabil laufen.
 void rail_5v(bool on);
 

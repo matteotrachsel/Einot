@@ -12,8 +12,10 @@ struct Settings {
     std::string spotify_client_id;           // eigene App im Spotify-Developer-Dashboard
     uint8_t volume_start = 6;                // Lautstaerke nach dem Einschalten (0..20)
     uint8_t volume_max_speaker = 14;         // Obergrenze Lautsprecher
-    uint8_t volume_max_headphone = 8;        // Obergrenze Kopfhoerer
+    uint8_t volume_max_headphone = 8;        // Obergrenze Kopfhoerer (Bluetooth und Buchse)
     uint16_t idle_sleep_min = 30;            // ohne Wiedergabe nach X Minuten schlafen
+    std::string bt_mac;                      // gekoppelte Bluetooth-Kopfhoerer, leer = keine
+    std::string bt_name;
 };
 
 namespace settings {

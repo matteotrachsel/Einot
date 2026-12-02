@@ -1,0 +1,8 @@
+Teil;Anzahl;Laenge mm;Breite mm;Dicke mm;Material;Hinweis
+Deckel;1;170;170;9;Birke-Multiplex;"aufgeleimt; Kanten mit 6-mm-Radius abrunden"
+Front;1;170;131;9;Birke-Multiplex;volle Breite, Seiten liegen dazwischen
+Rückwand;1;170;131;9;Birke-Multiplex;volle Breite
+Seite links;1;152;131;9;Birke-Multiplex;zwischen Front und Rueckwand
+Seite rechts;1;152;131;9;Birke-Multiplex;zwischen Front und Rueckwand
+Boden;1;152;152;9;Birke-Multiplex;"eingelegt, mit 4 Schrauben in die Eckleisten; abnehmbar fuer Wartung"
+Eckleiste;4;122;12;12;Buche/Kiefer Vierkant;"in die senkrechten Ecken leimen; Boden wird von unten hineingeschraubt"

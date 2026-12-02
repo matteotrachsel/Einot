@@ -107,6 +107,18 @@
 </section>
 
 <section>
+  <h2>Bluetooth-Kopfhoerer</h2>
+  <div id="btstatus" class="hint"></div>
+  <p class="hint">Kopfhoerer einschalten und in den Kopplungsmodus bringen (meist die Einschalttaste lange
+    druecken, bis die LED schnell blinkt). Dann "Kopfhoerer suchen". Danach verbindet die Box sie von selbst,
+    sobald sie eingeschaltet sind. Werden sie waehrend der Wiedergabe getrennt, pausiert die Box.</p>
+  <button class="primary" id="btscan" onclick="btScan()">Kopfhoerer suchen</button>
+  <button class="danger" id="btforget" onclick="btForget()" hidden>Kopfhoerer vergessen</button>
+  <table id="btfound" hidden><thead><tr><th>Gefunden</th><th>Signal</th><th></th></tr></thead><tbody id="btlist"></tbody></table>
+  <div class="msg" id="btmsg"></div>
+</section>
+
+<section>
   <h2>Spotify</h2>
   <div id="spstatus" class="hint"></div>
   <ol>
@@ -141,7 +153,7 @@
   <div class="row">
     <div><label for="c_vstart">Startlautstaerke (0-20)</label><input id="c_vstart" type="number" min="0" max="20"></div>
     <div><label for="c_vsp">Max. Lautsprecher</label><input id="c_vsp" type="number" min="1" max="20"></div>
-    <div><label for="c_vhp">Max. Kopfhoerer</label><input id="c_vhp" type="number" min="1" max="20"></div>
+    <div><label for="c_vhp">Max. Kopfhoerer (Bluetooth und Kabel)</label><input id="c_vhp" type="number" min="1" max="20"></div>
   </div>
   <button class="primary" onclick="saveSettings()">Speichern</button>
   <button onclick="restartBox()">Neu starten</button>
@@ -176,7 +188,8 @@ async function refreshStatus() {
   if (s.battery >= 0) p += pill('Akku ' + s.battery + ' %', s.battery < 15 ? 'bad' : 'ok');
   p += pill(s.sd ? 'SD-Karte' : 'keine SD-Karte', s.sd ? 'ok' : 'bad');
   p += pill('Spotify: ' + (s.spotify.linked ? 'verbunden' : 'nicht verbunden'), s.spotify.linked ? 'ok' : '');
-  if (s.headphone) p += pill('Kopfhoerer');
+  if (s.headphone_bt) p += pill('Kopfhoerer (Bluetooth)', 'ok');
+  if (s.headphone_jack) p += pill('Kopfhoerer (Kabel)', 'ok');
   if (s.sleep_timer_min) p += pill('Schlaf in ' + s.sleep_timer_min + ' min');
   $('pills').innerHTML = p;
 
@@ -197,6 +210,8 @@ async function refreshStatus() {
     const known = tagsCache.find(t => t.uid === s.last_uid);
     if (known) editTag(known.uid); else { clearForm(); $('f_uid').value = s.last_uid; $('f_name').focus(); }
   }
+
+  if (s.bt) showBt(s.bt);
 
   const sp = s.spotify;
   $('redir').textContent = sp.redirect_uri;
@@ -306,6 +321,47 @@ async function spCallback() {
 async function spUnlink() {
   if (!confirm('Spotify-Verbindung trennen?')) return;
   await post('/api/spotify/unlink'); refreshStatus();
+}
+
+const btStateName = { off: 'aus', starting: 'startet', idle: 'bereit', connecting: 'verbindet ...',
+  connected: 'verbunden', no_module: 'kein Bluetooth-Modul' };
+let btScanning = false;
+function showBt(b) {
+  let t = 'Modul: ' + (btStateName[b.state] || b.state) + '. ';
+  t += b.paired_mac ? 'Gekoppelt: ' + (b.paired_name || b.paired_mac) + (b.state === 'connected' ? ' (verbunden)' : '') + '.'
+                    : 'Keine Kopfhoerer gekoppelt.';
+  if (b.scanning) t += ' Suche laeuft ...';
+  if (b.error) t += ' Fehler: ' + b.error;
+  $('btstatus').textContent = t;
+  $('btforget').hidden = !b.paired_mac;
+  $('btscan').disabled = b.scanning;
+  if (btScanning && !b.scanning) { btScanning = false; loadBt(); }
+  if (b.scanning) { btScanning = true; loadBt(); }
+}
+async function loadBt() {
+  const b = await api('/api/bt');
+  const f = b.found || [];
+  $('btfound').hidden = f.length === 0;
+  $('btlist').innerHTML = f.map((d, i) =>
+    '<tr><td>' + esc(d.name || '(ohne Namen)') + '<div class="hint uid">' + esc(d.mac) + '</div></td>' +
+    '<td>' + d.rssi + ' dBm</td><td class="actions"><button class="primary" onclick="btPair(' + i + ')">Koppeln</button></td></tr>').join('');
+  window.btFound = f;
+}
+async function btScan() {
+  const r = await post('/api/bt/scan');
+  msg('btmsg', r.ok ? 'Suche laeuft (ca. 15 s) ...' : r.error, r.ok);
+  btScanning = true;
+  refreshStatus();
+}
+async function btPair(i) {
+  const d = (window.btFound || [])[i]; if (!d) return;
+  const r = await post('/api/bt/pair', { mac: d.mac, name: d.name });
+  msg('btmsg', r.ok ? 'Gespeichert, die Box verbindet die Kopfhoerer ...' : r.error, r.ok);
+  refreshStatus();
+}
+async function btForget() {
+  if (!confirm('Kopfhoerer vergessen?')) return;
+  await post('/api/bt/forget'); msg('btmsg', 'Kopplung geloescht', true); refreshStatus();
 }
 
 async function restartBox() { await post('/api/restart'); msg('cfgmsg', 'Die Box startet neu ...', true); }

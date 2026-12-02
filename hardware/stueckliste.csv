@@ -1,36 +1,50 @@
 Ref;Wert;Footprint;Funktion;Bezug/Hinweis
-U1;ESP32-S3-DevKitC-1 N16R8;Musikbox:ESP32-S3-DevKitC-1_Socket;Mikrocontroller-Board, auf 2x Buchsenleiste 1x22 (Reihenabstand 25,4 mm);Waveshare ESP32-S3-DEV-KIT-N16R8 oder DevKitC-1-Nachbau mit WROOM-1-N16R8
-U2;Pololu S7V8F3;Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical;Abwaerts-/Aufwaertswandler 3,3 V, 1 A (Pinfolge pruefen: SHDN VIN GND VOUT);Pololu #2122
-U3;Pololu U1V11F5;Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical;Aufwaertswandler 5 V mit echter Abschaltung (Pinfolge pruefen: SHDN VIN GND VOUT);Pololu #2562
-U4;MAX98357A Breakout;Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical;I2S-Verstaerker 3 W (Pinfolge pruefen: LRC BCLK DIN GAIN SD GND VIN);Adafruit #3006
+U1;ESP32-S3-DevKitC-1 N16R8;Musikbox:ESP32-S3-DevKitC-1_Socket;Mikrocontroller-Board, auf 2x Buchsenleiste 1x22 (Reihenabstand 22,86 mm laut Espressif-DXF v1.1);Waveshare ESP32-S3-DEV-KIT-N16R8 oder DevKitC-1-Nachbau mit WROOM-1-N16R8
+U2;Pololu S7V8F3;Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical;Abwaerts-/Aufwaertswandler 3,3 V, 1 A (Pinfolge SHDN VIN GND VOUT, vor dem Bestellen am Modul pruefen);Pololu #2122
+U3;Pololu U1V11F5;Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical;Aufwaertswandler 5 V mit echter Abschaltung (Bauteile oben: SHDN VIN GND VOUT);Pololu #2562
+U4;MAX98357A Breakout;Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical;I2S-Verstaerker 3 W (Bauteile oben: LRC BCLK DIN GAIN SD GND VIN);Adafruit #3006
 U5;74AHCT125;Package_DIP:DIP-14_W7.62mm;Pegelwandler 3,3 V -> 5 V fuer LED-Daten (DIP, gerne im Sockel);SN74AHCT125N
-J1;AKKU;Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;Akku nach Schutzplatine: 1 = P+, 2 = P-;JST-XH 2-pol.
+U6;ESP32-DevKitC V4;Musikbox:ESP32-DevKitC-V4_Socket;Bluetooth-Koprozessor fuer Kopfhoerer (A2DP), auf 2x Buchsenleiste 1x19 (Reihenabstand 25,4 mm pruefen);ESP32-DevKitC V4 mit WROOM-32E (nicht WROVER), eigene Firmware bt_bridge/
+U7;TP5000;Musikbox:Modul_TP5000;Lademodul LiFePO4 (auf 3,6 V stellen), auf Modulplatz geklebt, 4 Draehte;TP5000-Modul, 1 A
+U8;Schutz 1S LiFePO4;Musikbox:Modul_Schutz_1S;Schutzplatine 1S LiFePO4 (>= 3 A), auf Modulplatz geklebt, 4 Draehte;z. B. HY2112-Platine
+U9;PCM5102A;Musikbox:Modul_PCM5102;I2S-DAC fuer die Kopfhoererbuchse, auf Modulplatz geklebt, 9 Draehte;GY-PCM5102, Loetbruecke XSMT (H3L) auf H
+J1;AKKU;Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;Akkuzelle LiFePO4 26650: 1 = Plus, 2 = Minus (geht an die Schutzplatine U8);JST-XH 2-pol.
 J2;SCHALTER;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Ein/Aus-Schalter (oder Jumper) zwischen Akku und Box;Schiebe-/Kippschalter >= 2 A
 J3;RFID;Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical;PN5180 ueber Flachbandkabel;Wannenstecker 2x5
 J4;SD;Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical;microSD-Breakout (SDIO, 3 V);Adafruit #4682
 J5;LED;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;WS2812-Ring;24 LEDs
 J6;TASTEN;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;Play / Vor / Zurueck gegen GND;3 Taster
 J7;DREHGEBER;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;EC11: A, C (GND), B;EC11
-J8;DAC;Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical;PCM5102A-Modul fuer Kopfhoerer (optional);GY-PCM5102
-J9;DAC-AUSGANG;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;L / GND / R vom DAC-Modul (optional);
-J10;KOPFHOERER;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;3,5-mm-Buchse mit Schaltkontakt (optional);
+J8;KLINKE;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;3,5-mm-Einbaubuchse (Vorderwand): Spitze L, Ring R, Schaft GND, Schaltkontakt;Stereo-Einbaubuchse mit isoliertem Schaltkontakt
+J9;USB-5V;Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;5 V von der USB-C-Buchse an der Rueckwand zum Lader: 1 = VBUS, 2 = GND;USB-C-Breakout mit 5,1-kOhm-CC-Widerstaenden
 JP1;RFID-3V3;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Jumper: 3,3 V zum PN5180 (offen bei Modulen mit eigenem 3,3-V-Regler);Jumper gesteckt
 JP2;GAIN-12dB;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Jumper: GAIN an GND = 12 dB (offen = 9 dB);offen
-R1;470k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Akku-Teiler oben;1 %
-R2;470k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Akku-Teiler unten;1 %
-R3;4k7;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-down 5-V-Freigabe (haelt U3 beim Start aus);
+JP3;BT-5V;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;"Jumper: 5 V zum Bluetooth-Modul; ziehen, wenn U6 ueber seinen USB-Anschluss geflasht wird";Jumper gesteckt
+J10;PROG-S3;Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical;Debug/Flash S3, ESP-Prog-Belegung: EN 3V3 / TXD0 GND / RXD0 IO0;Stiftleiste 2x3
+J11;PROG-BT;Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical;Debug/Flash Bluetooth-Modul U6, ESP-Prog-Belegung: EN 3V3 / TXD0 GND / RXD0 IO0;Stiftleiste 2x3
+J12;SIGNALE;Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical;Logikanalysator: BCLK LRCK DOUT BT_TX BT_RX HP_DET AMP_EN GND;Stiftleiste 1x8
+R1;470k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Akku-Teiler oben;1 %
+R2;470k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Akku-Teiler unten;1 %
+R3;4k7;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Pull-down 5-V-Freigabe (haelt U3 beim Start aus);
 R4;330;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Serienwiderstand LED-Daten;
-R5;33;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Serienwiderstand SD-Takt;
-R6;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up SD CMD;
-R7;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up SD D0;
+R5;33;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Serienwiderstand SD-Takt;
+R6;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Pull-up SD CMD;
+R7;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Pull-up SD D0;
 R8;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Taste Play;
 R9;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Taste Vor;
 R10;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Taste Zurueck;
 R11;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Drehgeber A;
 R12;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Drehgeber B;
-R13;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Pull-up Kopfhoerer-Erkennung;optional
-R14;100;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Kopfhoerer links: begrenzt den Pegel;optional
-R15;100;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Kopfhoerer rechts: begrenzt den Pegel;optional
+R13;0;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;"Kopfhoerer links: Bruecke (das GY-PCM5102 hat schon 470 Ohm in Serie); leiser: bis 100 Ohm";0 Ohm oder Draht
+R14;0;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;"Kopfhoerer rechts: Bruecke (das GY-PCM5102 hat schon 470 Ohm in Serie); leiser: bis 100 Ohm";0 Ohm oder Draht
+R15;33;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;I2S BCLK: Serienwiderstand am S3 (daempft Ueberschwinger auf dem langen Bus);1 %
+R16;33;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;I2S LRCK: Serienwiderstand am S3;1 %
+R17;33;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;I2S DOUT: Serienwiderstand am S3;1 %
+R18;2k2;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Serienwiderstand SD_MODE MAX98357A (Datenblatt: noetig, wenn VDD < 3 V und GPIO 3,3 V);1 %
+R19;1k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Schutzwiderstand Kopfhoerer-Erkennung (ESD von der Buchse);1 %
+R20;1k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Serienwiderstand BT_EN: USB-Auto-Reset von U6 kann GPIO48 ueberstimmen;1 %
+R21;1k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Serienwiderstand BT_TX: kein Rueckspeisen ins ausgeschaltete U6;1 %
+R22;1k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical;Serienwiderstand BT_RX: kein Rueckspeisen ins S3;1 %
 C1;470u 10V;Capacitor_THT:CP_Radial_D8.0mm_P3.50mm;Pufferelko Akkuschiene (Verstaerker);Low-ESR
 C2;10u;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;Akkuschiene keramisch;X5R/X7R, 10 V
 C3;100u 10V;Capacitor_THT:CP_Radial_D6.3mm_P2.50mm;Puffer 5-V-Schiene (LED-Ring, PN5180);
@@ -43,11 +57,17 @@ C9;10n;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;Entprellung Vor;
 C10;10n;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;Entprellung Zurueck;
 C11;10n;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;Entprellung Drehgeber A;
 C12;10n;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;Entprellung Drehgeber B;
+C13;10u;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;5-V-Eingang Bluetooth-Modul;X5R/X7R, 10 V
+C14;10u;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;5-V-Eingang Kopfhoerer-DAC (entkoppelt LED-/RFID-Ripple);X5R/X7R, 10 V
+C15;100n;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;3,3-V-Stuetzkondensator am SD-Stecker (SDIO 40 MHz);
+C16;100n;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;VIN Verstaerker U4 (direkt am Pin);
+C17;10u;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;3,3 V an der SD-Karte (J4), zusaetzlich zu C15;X5R/X7R, 10 V
+C18;10u;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;5 V am RFID-Stecker J3 (Sendepulse des PN5180);X5R/X7R, 10 V
 TP1;VSYS;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt Akkuschiene;
 TP2;+3V3;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt 3,3 V;
 TP3;+5V;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt 5 V (geschaltet);
 TP4;GND;Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical;Messpunkt Masse;
-H1;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
-H2;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
-H3;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
-H4;M3;MountingHole:MountingHole_3.2mm_M3;Befestigung;
+H1;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;
+H2;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;
+H3;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;
+H4;M3;MountingHole:MountingHole_3.2mm_M3_Pad;Befestigung, durchkontaktiert auf GND;

@@ -16,3 +16,15 @@ hardware/kicad/*-backups/
 hardware/kicad/*.kicad_prl
 hardware/kicad/fp-info-cache
 hardware/kicad/~*
+hardware/tools/jre/
+
+# CMake-Build direkt im Quellordner (richtig: cmake -S sim -B build-sim)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+_deps/
+sim/Makefile
+sim/embed_index.cpp
+
+# lokale Claude-Code-Einstellungen
+.claude/

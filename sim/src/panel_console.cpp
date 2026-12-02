@@ -1,10 +1,12 @@
 // Bedienpanel (Browser, Port 8081) und Konsolenbefehle der Simulation
 #include <unistd.h>
 
+#include <cctype>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -62,7 +64,21 @@ std::string param(const std::string& query, const std::string& key) {
     return "";
 }
 
+// MP3-Dateien auf der virtuellen SD-Karte (ohne sie spielt die Box nichts)
+int count_mp3() {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    int n = 0;
+    for (fs::recursive_directory_iterator it(data_path("sd/audio"), ec), end; !ec && it != end; it.increment(ec)) {
+        std::string ext = it->path().extension().string();
+        for (auto& ch : ext) ch = static_cast<char>(tolower(static_cast<unsigned char>(ch)));
+        if (ext == ".mp3") ++n;
+    }
+    return n;
+}
+
 std::string state_json() {
+    const int mp3 = count_mp3();
     std::lock_guard<std::mutex> lock(mutex());
     const State& s = state();
     std::ostringstream o;
@@ -76,11 +92,17 @@ std::string state_json() {
     for (size_t i = 0; i < s.figures.size(); ++i) {
         o << (i ? "," : "") << "{\"uid\":\"" << s.figures[i].uid << "\",\"label\":\"" << json_escape(s.figures[i].label) << "\"}";
     }
-    o << "],\"sleeping\":" << (s.sleeping ? "true" : "false") << ",\"headphone\":" << (s.headphone ? "true" : "false")
-      << ",\"battery_mv\":" << s.battery_mv << ",\"amp\":" << (s.amp_on ? "true" : "false") << ",\"audio\":\""
+    o << "],\"headsets\":[";
+    for (size_t i = 0; i < s.headsets.size(); ++i) {
+        const auto& h = s.headsets[i];
+        o << (i ? "," : "") << "{\"mac\":\"" << h.mac << "\",\"name\":\"" << json_escape(h.name) << "\",\"on\":"
+          << (h.on ? "true" : "false") << ",\"connected\":" << (h.mac == s.bt_connected ? "true" : "false") << "}";
+    }
+    o << "],\"bt_state\":\"" << json_escape(s.bt_state) << "\",\"sleeping\":" << (s.sleeping ? "true" : "false")
+      << ",\"battery_mv\":" << s.battery_mv << ",\"amp\":" << (s.amp_on ? "true" : "false") << ",\"jack\":" << (s.jack ? "true" : "false") << ",\"audio\":\""
       << json_escape(s.audio_backend) << "\",\"audio_active\":" << (s.audio_active ? "true" : "false")
       << ",\"audio_peak\":" << s.audio_peak << ",\"browser_audio\":" << (s.browser_audio ? "true" : "false")
-      << ",\"fw_port\":" << firmware_http_port() << ",\"log\":[";
+      << ",\"mp3_count\":" << mp3 << ",\"fw_port\":" << firmware_http_port() << ",\"log\":[";
     size_t start = s.log.size() > 60 ? s.log.size() - 60 : 0;
     for (size_t i = start; i < s.log.size(); ++i) o << (i > start ? "," : "") << "\"" << json_escape(s.log[i]) << "\"";
     o << "]}";
@@ -100,12 +122,15 @@ bool do_action(const std::string& what, const std::string& query) {
         press_button(param(query, "btn"), ms > 0 ? ms : 150);
     } else if (what == "enc") {
         turn_encoder(atoi(param(query, "d").c_str()));
-    } else if (what == "headphone") {
-        {
-            std::lock_guard<std::mutex> lock(mutex());
-            state().headphone = param(query, "on") == "1";
-        }
-        save_state();
+    } else if (what == "headset") {
+        bt_headset_power(param(query, "mac"), param(query, "on") == "1");
+    } else if (what == "jack") {
+        std::lock_guard<std::mutex> lock(mutex());
+        state().jack = param(query, "on") == "1";
+    } else if (what == "hskey") {
+        return bt_headset_key(param(query, "key"));
+    } else if (what == "testtone") {
+        return play_test_tone();
     } else if (what == "battery") {
         {
             std::lock_guard<std::mutex> lock(mutex());
@@ -149,7 +174,7 @@ void panel_dispatch(const HttpRequest& req, HttpResponse& resp) {
 
 const char* HELP =
     "Befehle: 1..9 Figur auflegen | r Figur weg | p Play kurz | P Play lang | n Vor | b Zurueck |\n"
-    "         + / - Lautstaerke | h Kopfhoerer an/aus | bat <mV> | wait <ms> | q Ende | ? Hilfe";
+    "         + / - Lautstaerke | h Kopfhoerer 1 an/aus | j Klinke ein/aus | k <taste> Kopfhoerer-Taste | t Testton | bat <mV> | wait <ms> | q Ende | ? Hilfe";
 
 void console_command(const std::string& raw) {
     std::string line = raw;
@@ -179,11 +204,26 @@ void console_command(const std::string& raw) {
     } else if (cmd == "+" || cmd == "-") {
         turn_encoder(cmd == "+" ? 1 : -1);
     } else if (cmd == "h") {
+        std::string mac;
+        bool on = false;
         {
             std::lock_guard<std::mutex> lock(mutex());
-            state().headphone = !state().headphone;
+            if (!state().headsets.empty()) {
+                mac = state().headsets[0].mac;
+                on = !state().headsets[0].on;
+            }
         }
-        save_state();
+        if (!mac.empty()) bt_headset_power(mac, on);
+    } else if (cmd == "j") {
+        std::lock_guard<std::mutex> lock(mutex());
+        state().jack = !state().jack;
+        printf("Kopfhoererbuchse: %s\n", state().jack ? "eingesteckt" : "leer");
+        fflush(stdout);
+    } else if (cmd == "k") {
+        std::string key;
+        in >> key;
+        if (!bt_headset_key(key.empty() ? "playpause" : key)) printf("Keine Kopfhoerer verbunden\n");
+        fflush(stdout);
     } else if (cmd == "bat") {
         int mv = 0;
         in >> mv;
@@ -192,6 +232,9 @@ void console_command(const std::string& raw) {
         int ms = 0;
         in >> ms;
         std::this_thread::sleep_for(std::chrono::milliseconds(ms));
+    } else if (cmd == "t") {
+        if (!play_test_tone()) printf("Testton nicht moeglich: Firmware spielt gerade oder Testton laeuft schon\n");
+        fflush(stdout);
     } else if (cmd == "q") {
         save_state();
         printf("Simulation beendet\n");

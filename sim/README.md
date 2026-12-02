@@ -8,7 +8,8 @@ Bedient wird die virtuelle Box im Browser oder in der Konsole.
 |---|---|
 | RFID-Leser | Chipmodell des PN5180 an der SPI-Schnittstelle. Der echte Treiber `pn5180.cpp` spricht damit |
 | Figuren | Buttons im Bedienpanel (6 virtuelle Tags) |
-| Tasten, Drehknopf, Kopfhörer, Akku | Bedienpanel oder Konsole |
+| Tasten, Drehknopf, Akku | Bedienpanel oder Konsole |
+| Bluetooth-Kopfhörer | Modell des ESP32-Koprozessors am UART, zwei virtuelle Kopfhörer (ein/aus, Tasten) im Panel. Gekoppelt wird in der Weboberfläche |
 | LED-Ring | Bedienpanel, live |
 | SD-Karte | Ordner `sim_data/sd` |
 | Ton | Lautsprecher des PCs, im Browser (Knopf „Ton im Browser“ im Panel) oder WAV-Datei |
@@ -57,6 +58,10 @@ lauter drehen.
 Lautsprecher-Ton direkt aus WSL braucht WSLg und `sudo apt install libpulse0`. Findet die Simulation
 kein Audiogerät, meldet sie das im Log und im Panel.
 
+**Kein Ton?** Zuerst im Panel **„Testton“** klicken (Konsole: `t`). Hörst du den Dreiklang, funktioniert
+der Ton am PC. Dann fehlt nur etwas zum Abspielen: Ohne MP3s auf der virtuellen SD-Karte und ohne eine
+zugeordnete Figur bleibt die Box still. Das Panel zeigt dann einen Hinweis. Siehe *Erste Schritte*.
+
 ### Erste Schritte
 
 1. **MP3s ablegen:** `build-sim/sim_data/sd/audio/<Ordner>/*.mp3`, ein Ordner pro Figur
@@ -76,7 +81,9 @@ kein Audiogerät, meldet sie das im Log und im Panel.
 | `p` / `P` | Play kurz / lang (Stopp) |
 | `n` / `b` | Vor / Zurück |
 | `+` / `-` | Drehknopf |
-| `h` | Kopfhörer ein/aus |
+| `h` | Kopfhörer 1 ein/aus |
+| `k <taste>` | Taste am Kopfhörer: `playpause`, `next`, `prev`, `volup`, `voldown` |
+| `t` | Testton |
 | `bat 2950` | Akkuspannung in mV |
 | `wait 2000` | warten (für Skripte) |
 | `q` | beenden |
@@ -140,5 +147,6 @@ aus der Adresszeile einfügen. Der Testserver prüft PKCE wie Spotify und protok
 | `src/http_client.cpp`, `http_server.cpp` | esp_http_client (libcurl), esp_http_server |
 | `src/receiver_sim.cpp` | Spotify-Empfänger (steuert ein vorhandenes Spotify-Gerät) |
 | `src/mp3_minimp3.cpp` | libhelix-MP3-Schnittstelle mit minimp3 |
+| `src/bt_module.cpp` | UART und Bluetooth-Koprozessor (bt_bridge) mit virtuellen Kopfhörern |
 | `src/panel_console.cpp`, `panel_html.h` | Bedienpanel und Konsole |
 | `tools/mock_spotify.py` | Spotify-Testserver |

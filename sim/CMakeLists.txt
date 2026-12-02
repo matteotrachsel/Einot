@@ -86,6 +86,7 @@ set(FIRMWARE_SOURCES
     ${FW_DIR}/main/spotify_api.cpp
     ${FW_DIR}/main/spotify_control.cpp
     ${FW_DIR}/main/web_ui.cpp
+    ${FW_DIR}/main/bt_link.cpp
 )
 
 set(SIM_SOURCES
@@ -99,6 +100,7 @@ set(SIM_SOURCES
     ${SIM_DIR}/src/http_client.cpp
     ${SIM_DIR}/src/http_server.cpp
     ${SIM_DIR}/src/receiver_sim.cpp
+    ${SIM_DIR}/src/bt_module.cpp
     ${SIM_DIR}/src/mp3_minimp3.cpp
     ${SIM_DIR}/src/sha256.cpp
     ${SIM_DIR}/src/panel_console.cpp

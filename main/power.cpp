@@ -154,7 +154,12 @@ void rail_5v(bool on) {
 }
 
 void deep_sleep(bool poll_tags) {
-    // 5-V-Schiene aus: LED-Ring, PN5180-Sender und DAC ziehen im Schlaf keinen Strom
+    // Bluetooth-Modul im Reset halten, dann 5-V-Schiene aus: LED-Ring, PN5180-Sender und
+    // Bluetooth-Modul ziehen im Schlaf keinen Strom
+    if (CONFIG_MB_BT_EN >= 0) {
+        gpio_set_level(static_cast<gpio_num_t>(CONFIG_MB_BT_EN), 0);
+        gpio_hold_en(static_cast<gpio_num_t>(CONFIG_MB_BT_EN));
+    }
     if (CONFIG_MB_PWR_5V_ENABLE >= 0) {
         rail_5v(false);
         gpio_hold_en(static_cast<gpio_num_t>(CONFIG_MB_PWR_5V_ENABLE));
@@ -167,6 +172,13 @@ void deep_sleep(bool poll_tags) {
     gpio_set_level(static_cast<gpio_num_t>(CONFIG_MB_PN5180_RST), 0);
     gpio_hold_en(static_cast<gpio_num_t>(CONFIG_MB_PN5180_RST));
     gpio_deep_sleep_hold_en();
+
+    // Kopfhoerer-Erkennung: Pull-up aus, sonst fliesst ohne Stecker Strom ueber den Schaltkontakt
+    if (CONFIG_MB_HP_DET >= 0) {
+        const auto det = static_cast<gpio_num_t>(CONFIG_MB_HP_DET);
+        gpio_pullup_dis(det);
+        rtc_gpio_pullup_dis(det);
+    }
 
     // Play-Taste weckt immer (aktiv LOW, interner Pull-up bleibt im Schlaf an)
     const auto btn = static_cast<gpio_num_t>(CONFIG_MB_BTN_PLAY);

@@ -1,6 +1,7 @@
 #include "util.h"
 
 #include <cctype>
+#include <cstdlib>
 #include <cstring>
 #include <vector>
 
@@ -260,6 +261,112 @@ bool is_safe_relative_path(const std::string& path) {
         start = slash + 1;
     }
     return true;
+}
+
+bool is_bt_mac(const std::string& s) {
+    if (s.size() != 17) return false;
+    for (size_t i = 0; i < s.size(); ++i) {
+        char c = s[i];
+        if (i % 3 == 2) {
+            if (c != ':') return false;
+        } else if (!std::isxdigit(static_cast<unsigned char>(c))) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool parse_bt_line(const std::string& raw, BtLine& out) {
+    out = BtLine{};
+    std::string line = raw;
+    while (!line.empty() && (line.back() == '\r' || line.back() == '\n' || line.back() == ' ')) line.pop_back();
+    size_t sp = line.find(' ');
+    out.kind = line.substr(0, sp);
+    std::string rest = sp == std::string::npos ? "" : line.substr(sp + 1);
+    auto next_word = [&rest]() {
+        size_t p = rest.find(' ');
+        std::string w = rest.substr(0, p);
+        rest = p == std::string::npos ? "" : rest.substr(p + 1);
+        return w;
+    };
+    if (out.kind == "READY" || out.kind == "ERR" || out.kind == "LOG") {
+        out.text = rest;
+        return true;
+    }
+    if (out.kind == "SCAN_END") return rest.empty();
+    if (out.kind == "KEY") {
+        out.word = next_word();
+        return !out.word.empty() && rest.empty();
+    }
+    if (out.kind == "STATE") {
+        out.word = next_word();
+        if (out.word.empty()) return false;
+        if (!rest.empty()) {
+            out.mac = next_word();
+            if (!is_bt_mac(out.mac)) return false;
+        }
+        return true;
+    }
+    if (out.kind == "FOUND") {
+        out.mac = next_word();
+        std::string rssi = next_word();
+        if (!is_bt_mac(out.mac) || rssi.empty()) return false;
+        char* end = nullptr;
+        long v = std::strtol(rssi.c_str(), &end, 10);
+        if (*end != '\0') return false;
+        out.number = static_cast<int>(v);
+        out.text = rest;
+        return true;
+    }
+    return false;
+}
+
+void resampler_reset(Resampler& rs, uint32_t in_rate, uint32_t out_rate, uint8_t channels) {
+    rs.in_rate = in_rate;
+    rs.out_rate = out_rate;
+    rs.channels = channels == 2 ? 2 : 1;
+    rs.primed = false;
+    rs.frac = 0;
+    rs.last[0] = rs.last[1] = 0;
+}
+
+size_t resample_linear(Resampler& rs, const int16_t* in, size_t in_frames, int16_t* out, size_t out_cap,
+                       size_t* out_frames) {
+    const size_t ch = rs.channels;
+    size_t used = 0, made = 0;
+    if (rs.in_rate == 0 || rs.out_rate == 0 || rs.in_rate == rs.out_rate) {
+        // Gleiche Rate (oder unbekannt): unveraendert durchreichen
+        made = in_frames < out_cap ? in_frames : out_cap;
+        std::memcpy(out, in, made * ch * sizeof(int16_t));
+        *out_frames = made;
+        return made;
+    }
+    if (!rs.primed && in_frames > 0) {
+        for (size_t c = 0; c < ch; ++c) rs.last[c] = in[c];
+        rs.primed = true;
+        rs.frac = 0;
+        used = 1;
+    }
+    // Ausgabeframe k liegt bei Eingabeposition k * in_rate / out_rate; frac ist der Bruchteil davon
+    // in Einheiten von out_rate. Zum Interpolieren braucht es den Frame danach (in[used]).
+    while (made < out_cap && used < in_frames) {
+        if (rs.frac >= rs.out_rate) {
+            for (size_t c = 0; c < ch; ++c) rs.last[c] = in[used * ch + c];
+            ++used;
+            rs.frac -= rs.out_rate;
+            continue;
+        }
+        const int16_t* next = in + used * ch;
+        for (size_t c = 0; c < ch; ++c) {
+            int64_t a = rs.last[c];
+            int64_t d = int64_t(next[c]) - a;
+            out[made * ch + c] = static_cast<int16_t>(a + d * rs.frac / rs.out_rate);
+        }
+        ++made;
+        rs.frac += rs.in_rate;
+    }
+    *out_frames = made;
+    return used;
 }
 
 }  // namespace util

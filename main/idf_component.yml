@@ -2,5 +2,9 @@
 dependencies:
   idf: ">=5.3"
   chmorgan/esp-libhelix-mp3: "^1.0.3"   # MP3-Decoder
-  espressif/led_strip: "~2.5.0"         # WS2812-LED-Ring
+  espressif/led_strip: "^3.0.0"         # WS2812-LED-Ring (3.x: IDF 5 und 6)
   espressif/mdns: "^1.4.0"              # musikbox.local + Spotify-Connect-Discovery
+  espressif/cjson:                      # cJSON: ab ESP-IDF 6 nicht mehr im Kern (vorher Komponente "json")
+    version: "^1.7"
+    rules:
+      - if: "idf_version >=6.0"

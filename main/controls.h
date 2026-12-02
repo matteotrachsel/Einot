@@ -1,10 +1,10 @@
 #pragma once
-// Tasten (aktiv LOW, interne Pull-ups), Drehgeber (Hardware-Zaehler PCNT) und
-// Kopfhoerer-Erkennung. Meldet alles als Ereignis an die App.
+// Tasten (aktiv LOW, interne Pull-ups) und Drehgeber (Hardware-Zaehler PCNT).
+// Meldet alles als Ereignis an die App, auch die Kopfhoererbuchse (JackChanged).
+// Bluetooth-Kopfhoerer laufen ueber bt_link.h.
 #include "esp_err.h"
 
 namespace controls {
 esp_err_t init();
-bool headphone_plugged();
 bool play_button_pressed();
 }  // namespace controls

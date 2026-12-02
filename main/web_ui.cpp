@@ -3,11 +3,13 @@
 #include <dirent.h>
 
 #include <algorithm>
+#include <cctype>
 #include <string>
 #include <vector>
 
 #include "app.h"
 #include "audio_output.h"
+#include "bt_link.h"
 #include "cJSON.h"
 #include "esp_http_server.h"
 #include "esp_log.h"
@@ -126,6 +128,17 @@ esp_err_t h_status(httpd_req_t* req) {
     cJSON_AddNumberToObject(r, "volume", audio_out::volume());
     cJSON_AddNumberToObject(r, "volume_max", audio_out::max_volume());
     cJSON_AddBoolToObject(r, "headphone", audio_out::headphone());
+    cJSON_AddBoolToObject(r, "headphone_bt", audio_out::headphone_bluetooth());
+    cJSON_AddBoolToObject(r, "headphone_jack", audio_out::headphone_jack());
+    {
+        bt_link::Status bs = bt_link::status();
+        cJSON* b = cJSON_AddObjectToObject(r, "bt");
+        cJSON_AddStringToObject(b, "state", bt_link::state_name(bs.state));
+        cJSON_AddStringToObject(b, "paired_mac", bs.paired_mac.c_str());
+        cJSON_AddStringToObject(b, "paired_name", bs.paired_name.c_str());
+        cJSON_AddBoolToObject(b, "scanning", bs.scanning);
+        cJSON_AddStringToObject(b, "error", bs.error.c_str());
+    }
     cJSON_AddBoolToObject(r, "sd", sdcard::mounted());
     cJSON_AddStringToObject(r, "active", a.active.c_str());
     cJSON_AddBoolToObject(r, "paused", a.paused);
@@ -280,6 +293,53 @@ esp_err_t h_restart(httpd_req_t* req) {
     return ESP_OK;
 }
 
+// ---------------------------------------------------------------- Bluetooth-Kopfhoerer
+esp_err_t h_bt_get(httpd_req_t* req) {
+    app::touch();
+    bt_link::Status bs = bt_link::status();
+    cJSON* r = cJSON_CreateObject();
+    cJSON_AddStringToObject(r, "state", bt_link::state_name(bs.state));
+    cJSON_AddStringToObject(r, "paired_mac", bs.paired_mac.c_str());
+    cJSON_AddStringToObject(r, "paired_name", bs.paired_name.c_str());
+    cJSON_AddBoolToObject(r, "scanning", bs.scanning);
+    cJSON_AddStringToObject(r, "version", bs.version.c_str());
+    cJSON_AddStringToObject(r, "error", bs.error.c_str());
+    cJSON* arr = cJSON_AddArrayToObject(r, "found");
+    for (const auto& d : bs.found) {
+        cJSON* o = cJSON_CreateObject();
+        cJSON_AddStringToObject(o, "mac", d.mac.c_str());
+        cJSON_AddStringToObject(o, "name", d.name.c_str());
+        cJSON_AddNumberToObject(o, "rssi", d.rssi);
+        cJSON_AddItemToArray(arr, o);
+    }
+    return send_json(req, r);
+}
+
+esp_err_t h_bt_scan(httpd_req_t* req) {
+    app::touch();
+    bt_link::start_scan();
+    return send_result(req, true);
+}
+
+esp_err_t h_bt_pair(httpd_req_t* req) {
+    app::touch();
+    cJSON* j = read_json(req);
+    if (!j) return send_result(req, false, "Ungueltige Anfrage");
+    std::string mac = jstr(j, "mac");
+    std::string name = jstr(j, "name");
+    cJSON_Delete(j);
+    for (auto& c : mac) c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
+    esp_err_t err = bt_link::pair(mac, name);
+    if (err == ESP_ERR_INVALID_ARG) return send_result(req, false, "Ungueltige Bluetooth-Adresse");
+    return send_result(req, err == ESP_OK, err == ESP_OK ? "" : "Speichern fehlgeschlagen");
+}
+
+esp_err_t h_bt_forget(httpd_req_t* req) {
+    app::touch();
+    bt_link::forget();
+    return send_result(req, true);
+}
+
 // ---------------------------------------------------------------- Spotify
 esp_err_t h_spotify_login(httpd_req_t* req) {
     std::string url = spotify_auth::begin_login();
@@ -354,6 +414,10 @@ esp_err_t start() {
     reg(server, "/api/settings", HTTP_GET, h_settings_get);
     reg(server, "/api/settings", HTTP_POST, h_settings_post);
     reg(server, "/api/restart", HTTP_POST, h_restart);
+    reg(server, "/api/bt", HTTP_GET, h_bt_get);
+    reg(server, "/api/bt/scan", HTTP_POST, h_bt_scan);
+    reg(server, "/api/bt/pair", HTTP_POST, h_bt_pair);
+    reg(server, "/api/bt/forget", HTTP_POST, h_bt_forget);
     reg(server, "/api/spotify/login", HTTP_GET, h_spotify_login);
     reg(server, "/api/spotify/callback", HTTP_POST, h_spotify_callback);
     reg(server, "/api/spotify/unlink", HTTP_POST, h_spotify_unlink);

@@ -16,6 +16,10 @@ namespace audio_out {
 namespace {
 const char* TAG = "audio";
 constexpr size_t CHUNK_FRAMES = 256;
+// Feste Ausgaberate: MAX98357A und PCM5102A (BCK = 32 fS) koennen 11,025 / 12 / 22,05 / 24 kHz nicht
+// (PCM5102A auch 8 und 16 kHz nicht). Deshalb wird alles auf 44,1 kHz umgerechnet und der I2S-Takt
+// nie umgestellt; das vermeidet auch Knacken beim Trackwechsel.
+constexpr uint32_t OUT_RATE = 44100;
 
 i2s_chan_handle_t s_tx = nullptr;
 std::mutex s_mutex;                 // schuetzt I2S-Konfiguration und Schreiben
@@ -23,11 +27,15 @@ std::atomic<AudioSource> s_owner{AudioSource::None};
 std::atomic<int> s_volume{6};
 std::atomic<int> s_max_speaker{14};
 std::atomic<int> s_max_headphone{8};
-std::atomic<bool> s_headphone{false};
+std::atomic<bool> s_headphone{false};   // = s_hp_bt || s_hp_jack
+std::atomic<bool> s_hp_bt{false};
+std::atomic<bool> s_hp_jack{false};
 int32_t s_gain_q15[VOLUME_STEPS + 1];
-uint32_t s_rate = 44100;
 bool s_enabled = false;
 int16_t s_buf[CHUNK_FRAMES * 2];
+int16_t s_rs_buf[CHUNK_FRAMES * 2];  // umgerechnet, noch ohne Lautstaerke
+// Zustand der Umrechnung pro Quelle (Index: Local = 0, Spotify = 1)
+util::Resampler s_rs[2];
 
 void build_gain_table() {
     // Stufe 1 = -30 dB, Stufe 20 = 0 dB, dazwischen gleichmaessig in dB (ca. 1,6 dB pro Stufe)
@@ -55,20 +63,17 @@ void enable_locked(bool en) {
     s_enabled = en;
 }
 
-// Aufrufer haelt s_mutex
-void set_rate_locked(uint32_t rate) {
-    if (rate == s_rate || rate == 0) return;
-    bool was = s_enabled;
-    enable_locked(false);
-    i2s_std_clk_config_t clk = I2S_STD_CLK_DEFAULT_CONFIG(rate);
-    esp_err_t err = i2s_channel_reconfig_std_clock(s_tx, &clk);
-    if (err == ESP_OK) {
-        s_rate = rate;
-        ESP_LOGI(TAG, "Abtastrate %lu Hz", static_cast<unsigned long>(rate));
-    } else {
-        ESP_LOGE(TAG, "Abtastrate %lu nicht moeglich: %s", static_cast<unsigned long>(rate), esp_err_to_name(err));
+int rs_index(AudioSource src) { return src == AudioSource::Spotify ? 1 : 0; }
+
+// Aufrufer haelt s_mutex. Neuer Strom bei anderer Rate oder Kanalzahl: Umrechnung neu beginnen.
+util::Resampler& resampler_locked(AudioSource src, uint32_t rate, uint8_t channels) {
+    util::Resampler& rs = s_rs[rs_index(src)];
+    if (rs.in_rate != rate || rs.channels != channels || rs.out_rate != OUT_RATE) {
+        util::resampler_reset(rs, rate, OUT_RATE, channels);
+        ESP_LOGI(TAG, "Eingang %lu Hz, %u Kanal/Kanaele -> %lu Hz", static_cast<unsigned long>(rate),
+                 static_cast<unsigned>(channels), static_cast<unsigned long>(OUT_RATE));
     }
-    enable_locked(was);
+    return rs;
 }
 
 int current_max() { return s_headphone.load() ? s_max_headphone.load() : s_max_speaker.load(); }
@@ -93,7 +98,7 @@ esp_err_t init() {
     if (err != ESP_OK) return err;
 
     i2s_std_config_t cfg = {};
-    cfg.clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(s_rate);
+    cfg.clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(OUT_RATE);
     cfg.slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);
     cfg.gpio_cfg.mclk = I2S_GPIO_UNUSED;
     cfg.gpio_cfg.bclk = static_cast<gpio_num_t>(CONFIG_MB_I2S_BCLK);
@@ -102,6 +107,11 @@ esp_err_t init() {
     cfg.gpio_cfg.din = I2S_GPIO_UNUSED;
     err = i2s_channel_init_std_mode(s_tx, &cfg);
     if (err != ESP_OK) return err;
+    // Schwache Treiber (~10 mA statt 20 mA): flachere Flanken auf dem langen I2S-Bus zu Verstaerker, DAC und
+    // Bluetooth-Modul, zusammen mit den 33-Ohm-Serienwiderstaenden auf der Platine (weniger Ueberschwingen und Stoerungen)
+    for (int pin : {CONFIG_MB_I2S_BCLK, CONFIG_MB_I2S_LRCK, CONFIG_MB_I2S_DOUT}) {
+        gpio_set_drive_capability(static_cast<gpio_num_t>(pin), GPIO_DRIVE_CAP_1);
+    }
     ESP_LOGI(TAG, "I2S bereit");
     return ESP_OK;
 }
@@ -112,6 +122,8 @@ void set_owner(AudioSource src) {
     {
         std::lock_guard<std::mutex> lock(s_mutex);
         enable_locked(src != AudioSource::None);
+        // Quellenwechsel: Die neue Quelle beginnt ohne Rest eines frueheren Stroms
+        if (src != AudioSource::None) util::resampler_reset(s_rs[rs_index(src)], 0, 0, 0);
     }
     update_amp();
     ESP_LOGI(TAG, "Quelle: %s", src == AudioSource::None ? "keine" : (src == AudioSource::Local ? "lokal" : "Spotify"));
@@ -127,18 +139,19 @@ size_t write(AudioSource src, const int16_t* pcm, size_t frames, uint8_t channel
         return frames;
     }
     std::lock_guard<std::mutex> lock(s_mutex);
-    set_rate_locked(sample_rate);
     if (!s_enabled) enable_locked(true);
+    util::Resampler& rs = resampler_locked(src, sample_rate ? sample_rate : OUT_RATE, channels);
 
     const int32_t gain = s_gain_q15[util::clamp_int(s_volume.load(), 0, VOLUME_STEPS)];
     // Lautsprecher: Der MAX98357A spielt mit SD = 3,3 V nur den linken Kanal.
-    // Deshalb beide Kanaele mischen; Kopfhoerer bekommen Stereo.
+    // Deshalb beide Kanaele mischen; Bluetooth-Kopfhoerer bekommen Stereo.
     const bool mono_mix = channels == 2 && !s_headphone.load();
-    size_t done = 0;
+    size_t done = 0;  // verbrauchte Eingabeframes
     while (done < frames) {
-        size_t n = frames - done;
-        if (n > CHUNK_FRAMES) n = CHUNK_FRAMES;
-        const int16_t* in = pcm + done * channels;
+        size_t n = 0;  // Ausgabeframes in diesem Durchgang (44,1 kHz)
+        done += util::resample_linear(rs, pcm + done * channels, frames - done, s_rs_buf, CHUNK_FRAMES, &n);
+        if (n == 0) continue;  // Eingabe ganz verbraucht, Wert folgt mit dem naechsten Aufruf
+        const int16_t* in = s_rs_buf;
         for (size_t i = 0; i < n; ++i) {
             int32_t l = (int32_t(in[i * channels]) * gain) >> 15;
             int32_t r = channels == 2 ? (int32_t(in[i * 2 + 1]) * gain) >> 15 : l;
@@ -152,7 +165,6 @@ size_t write(AudioSource src, const int16_t* pcm, size_t frames, uint8_t channel
             ESP_LOGW(TAG, "I2S-Schreibfehler: %s", esp_err_to_name(err));
             break;
         }
-        done += written / 4;
         if (written < n * 4) break;
     }
     return done;
@@ -170,11 +182,19 @@ void set_limits(int max_speaker, int max_headphone) {
     set_volume(s_volume.load());
 }
 
-void set_headphone(bool plugged) {
-    s_headphone = plugged;
+void set_rate_listener(void (*fn)(uint32_t hz)) {
+    if (fn) fn(OUT_RATE);  // fest, siehe OUT_RATE: genuegt einmal
+}
+
+void set_headphones(bool bluetooth, bool jack) {
+    s_hp_bt = bluetooth;
+    s_hp_jack = jack;
+    s_headphone = bluetooth || jack;
     set_volume(s_volume.load());  // ggf. auf Kopfhoerer-Maximum absenken
     update_amp();
 }
 
 bool headphone() { return s_headphone.load(); }
+bool headphone_bluetooth() { return s_hp_bt.load(); }
+bool headphone_jack() { return s_hp_jack.load(); }
 }  // namespace audio_out

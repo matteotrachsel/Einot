@@ -23,7 +23,8 @@ struct PlaybackState {
     uint32_t progress_ms = 0;
 };
 
-esp_err_t find_device(const std::string& name, std::string& id_out);
+// seen (optional): Namen aller Geraete, die Spotify gerade sieht, mit ", " getrennt
+esp_err_t find_device(const std::string& name, std::string& id_out, std::string* seen = nullptr);
 // uri: spotify:album:..., spotify:track:... ; offset_item: Titel innerhalb von Album/Playlist
 esp_err_t play(const std::string& device_id, const std::string& uri, const std::string& offset_item,
                uint32_t position_ms);

@@ -49,6 +49,9 @@ def devkit_name(n):
 SYMBOLS = {
     "ESP32-S3-DevKitC-1": ([(str(i + 1), devkit_name(n)) for i, n in enumerate(G.DEVKIT_J1)],
                            [(str(i + 23), devkit_name(n)) for i, n in enumerate(G.DEVKIT_J3)]),
+    "ESP32-DevKitC": ([(str(i + 1), devkit_name(n)) for i, n in enumerate(G.DEVKIT32_L)],
+                      [(str(i + 1 + len(G.DEVKIT32_L)), devkit_name(n.rstrip("23") if n.startswith("GND") else n))
+                       for i, n in enumerate(G.DEVKIT32_R)]),
     "Pololu_S7V8F3": ([("1", "SHDN"), ("2", "VIN"), ("3", "GND"), ("4", "VOUT")], []),
     "Pololu_U1V11F5": ([("1", "SHDN"), ("2", "VIN"), ("3", "GND"), ("4", "VOUT")], []),
     "MAX98357A_Breakout": ([("1", "LRC"), ("2", "BCLK"), ("3", "DIN"), ("4", "GAIN"), ("5", "SD"),
@@ -65,20 +68,28 @@ SYMBOLS = {
     "Conn_LED": ([("1", "5V"), ("2", "DIN"), ("3", "GND")], []),
     "Conn_TASTEN": ([("1", "PLAY"), ("2", "NEXT"), ("3", "PREV"), ("4", "GND")], []),
     "Conn_DREHGEBER": ([("1", "A"), ("2", "C"), ("3", "B")], []),
-    "Conn_DAC": ([("1", "VIN"), ("2", "GND"), ("3", "BCK"), ("4", "DIN"), ("5", "LCK"), ("6", "SCK")], []),
-    "Conn_DACOUT": ([("1", "L"), ("2", "G"), ("3", "R")], []),
-    "Conn_KOPFHOERER": ([("1", "L"), ("2", "R"), ("3", "GND"), ("4", "DET")], []),
+    "Modul_PCM5102": ([("1", "VIN"), ("2", "GND"), ("3", "LCK"), ("4", "DIN"), ("5", "BCK"), ("6", "SCK")],
+                      [("7", "L"), ("8", "AGND"), ("9", "R")]),
+    "Modul_TP5000": ([("1", "IN+"), ("2", "IN-")], [("3", "B+"), ("4", "B-")]),
+    "Modul_Schutz_1S": ([("1", "B+"), ("2", "B-")], [("3", "P+"), ("4", "P-")]),
+    "Conn_USB5V": ([("1", "VBUS"), ("2", "GND")], []),
+    "Conn_KLINKE": ([("1", "L"), ("2", "R"), ("3", "GND"), ("4", "DET")], []),
     "Jumper_2": ([("1", "1"), ("2", "2")], []),
+    "Conn_PROG": ([("1", "EN"), ("3", "TXD0"), ("5", "RXD0")], [("2", "VDD"), ("4", "GND"), ("6", "IO0")]),
+    "Conn_SIGNALE": ([("1", "BCLK"), ("2", "LRCK"), ("3", "DOUT"), ("4", "BT_TX"), ("5", "BT_RX"), ("6", "HP_DET"),
+                      ("7", "AMP_EN"), ("8", "GND")], []),
     "TestPoint": ([("1", "TP")], []),
-    "MountingHole": ([], []),
+    "MountingHole": ([("1", "1")], []),
 }
 TWO_PIN = {"R", "C", "CP"}
 
 SYMBOL_OF = {
     "U1": "ESP32-S3-DevKitC-1", "U2": "Pololu_S7V8F3", "U3": "Pololu_U1V11F5", "U4": "MAX98357A_Breakout",
     "U5": "74AHCT125", "J1": "Conn_AKKU", "J2": "Conn_SCHALTER", "J3": "Conn_RFID", "J4": "Conn_SD",
-    "J5": "Conn_LED", "J6": "Conn_TASTEN", "J7": "Conn_DREHGEBER", "J8": "Conn_DAC", "J9": "Conn_DACOUT",
-    "J10": "Conn_KOPFHOERER", "JP1": "Jumper_2", "JP2": "Jumper_2",
+    "J5": "Conn_LED", "J6": "Conn_TASTEN", "J7": "Conn_DREHGEBER", "U6": "ESP32-DevKitC",
+    "J8": "Conn_KLINKE", "J9": "Conn_USB5V", "U7": "Modul_TP5000", "U8": "Modul_Schutz_1S", "U9": "Modul_PCM5102",
+    "JP1": "Jumper_2", "JP2": "Jumper_2", "JP3": "Jumper_2",
+    "J10": "Conn_PROG", "J11": "Conn_PROG", "J12": "Conn_SIGNALE",
 }
 
 
@@ -202,10 +213,14 @@ def write_symbol_lib(path):
 # Schaltplan
 # ---------------------------------------------------------------------------
 GROUPS = [
-    ("Stromversorgung", ["J1", "J2", "C1", "C2", "TP1", "U2", "C5", "C6", "TP2", "U3", "R3", "C3", "C4", "TP3", "TP4"]),
+    ("Akku und Laden", ["J1", "U8", "J9", "U7"]),
+    ("Stromversorgung", ["J2", "C1", "C2", "TP1", "U2", "C5", "C6", "TP2", "U3", "R3", "C3", "C4", "TP3", "TP4"]),
     ("Mikrocontroller", ["U1"]),
-    ("Audio", ["U4", "JP2", "J8", "J9", "R14", "R15", "J10", "R13"]),
-    ("RFID und Speicherkarte", ["J3", "JP1", "J4", "R5", "R6", "R7"]),
+    ("Audio", ["U4", "JP2", "R15", "R16", "R17", "R18", "C16"]),
+    ("Bluetooth-Kopfhoerer", ["U6", "C13", "JP3", "R20", "R21", "R22"]),
+    ("Debug", ["J10", "J11", "J12"]),
+    ("Kopfhoererbuchse 3,5 mm", ["U9", "C14", "R13", "R14", "R19", "J8"]),
+    ("RFID und Speicherkarte", ["J3", "JP1", "C18", "J4", "C15", "C17", "R5", "R6", "R7"]),
     ("Bedienung und Akku-Messung", ["J6", "R8", "R9", "R10", "C8", "C9", "C10", "J7", "R11", "R12", "C11", "C12",
                                     "R1", "R2", "C7"]),
     ("LED-Ring", ["U5", "R4", "J5"]),
@@ -262,7 +277,7 @@ def build_schematic(path):
                      f'(effects (font (size 2.54 2.54) (thickness 0.508) (bold yes)) (justify left bottom)) (uuid {q(uid("h", title))}))')
 
     note = ("Musikbox Traegerplatine. Quelle: hardware/tools/gen_netlist.py (Netze) und gen_kicad.py (dieses Blatt). "
-            "Aenderungen dort machen und neu erzeugen. Pinfolge von U2, U3, U4 vor dem Bestellen am Modul pruefen.")
+            "Aenderungen dort machen und neu erzeugen. Pinfolge von U2, U3, U4, U6 vor dem Bestellen am Modul pruefen.")
     items.append(f'(text {q(note)} (exclude_from_sim no) (at 30.48 285.75 0) '
                  f'(effects (font (size 1.524 1.524)) (justify left bottom)) (uuid {q(uid("note"))}))')
 
@@ -270,7 +285,7 @@ def build_schematic(path):
            f'  (uuid {q(ROOT_UUID)})',
            '  (paper "A3")',
            '  (title_block (title "Musikbox Traegerplatine") (rev "1.0") (company "Einot") '
-           '(comment 1 "Module: ESP32-S3-DevKitC-1, Pololu S7V8F3 / U1V11F5, MAX98357A"))',
+           '(comment 1 "Module: ESP32-S3-DevKitC-1, ESP32-DevKitC V4, Pololu S7V8F3 / U1V11F5, MAX98357A"))',
            f'  (lib_symbols\n    {lib}\n  )']
     out += ["  " + it for it in items]
     out += ['  (sheet_instances (path "/" (page "1")))', '  (embedded_fonts no)', ')']
@@ -314,8 +329,11 @@ def place_symbol(items, ref, part, name, sx, sy, net_of, unconnected):
             else:
                 eff = '(effects (font (size 1.27 1.27)) (justify left bottom))'
                 ang = 0
-            items.append(f'(label {q(net)} (at {f(ax + dx)} {f(ay)} {ang}) (fields_autoplaced yes) {eff} '
-                         f'(uuid {q(uid(ref, num, "l"))}))')
+            # Globale Labels: Netznamen ohne "/"-Praefix, passend zu den Netzen der Platine
+            items.append(f'(global_label {q(net)} (shape passive) (at {f(ax + dx)} {f(ay)} {ang}) '
+                         f'(fields_autoplaced yes) {eff} (uuid {q(uid(ref, num, "l"))}) '
+                         f'(property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {f(ax + dx)} {f(ay)} 0) '
+                         '(effects (font (size 1.27 1.27)) (hide yes))))')
         elif key in unconnected:
             items.append(f'(no_connect (at {f(ax)} {f(ay)}) (uuid {q(uid(ref, num, "nc"))}))')
         else:
@@ -325,15 +343,17 @@ def place_symbol(items, ref, part, name, sx, sy, net_of, unconnected):
 # ---------------------------------------------------------------------------
 # Projektdatei mit Netzklassen und Regeln fuer guenstige Leiterplattenhersteller
 # ---------------------------------------------------------------------------
-POWER_NETS = ["GND", "VSYS", "VBAT_IN", "+3V3", "+5V_SW", "+3V3_RFID"]
+POWER_NETS = ["GND", "+3V3", "+3V3_RFID"]
+# Hauptstrompfade Akku -> Verstaerker/LED-Ring/5-V-Wandler: breiter
+TRUNK_NETS = ["VSYS", "VBAT_IN", "+5V_SW", "BAT_P", "BAT_N", "USB_5V"]
 
 
 def netclass(name, track, clearance, prio):
     return {"name": name, "bus_width": 12, "clearance": clearance, "diff_pair_gap": 0.25,
             "diff_pair_via_gap": 0.25, "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3,
             "microvia_drill": 0.1, "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": prio,
-            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": track, "via_diameter": 0.8 if track > 0.5 else 0.6,
-            "via_drill": 0.4 if track > 0.5 else 0.3, "wire_width": 6}
+            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": track, "via_diameter": 0.8,
+            "via_drill": 0.4, "wire_width": 6}  # einheitliche Vias 0,4/0,8 mm (Fertigungsreserve)
 
 
 def write_project(path):
@@ -342,17 +362,19 @@ def write_project(path):
             "3dviewports": [],
             "design_settings": {
                 "defaults": {"board_outline_line_width": 0.1, "copper_line_width": 0.2, "copper_text_size_h": 1.5,
-                             "copper_text_size_v": 1.5, "copper_text_thickness": 0.3, "silk_line_width": 0.12,
-                             "silk_text_size_h": 1.0, "silk_text_size_v": 1.0, "silk_text_thickness": 0.15},
+                             "copper_text_size_v": 1.5, "copper_text_thickness": 0.3, "silk_line_width": 0.2,
+                             "silk_text_size_h": 1.0, "silk_text_size_v": 1.0, "silk_text_thickness": 0.2},
                 "rules": {"min_clearance": 0.2, "min_connection": 0.2, "min_copper_edge_clearance": 0.3,
                           "min_hole_clearance": 0.25, "min_hole_to_hole": 0.5, "min_microvia_diameter": 0.2,
                           "min_microvia_drill": 0.1, "min_resolved_spokes": 1, "min_silk_clearance": 0.0,
-                          "min_text_height": 0.8, "min_text_thickness": 0.12, "min_through_hole_diameter": 0.3,
+                          "min_text_height": 1.0, "min_text_thickness": 0.2, "min_through_hole_diameter": 0.3,
                           "min_track_width": 0.2, "min_via_annular_width": 0.13, "min_via_diameter": 0.6,
                           "solder_mask_to_copper_clearance": 0.0, "use_height_for_length_calcs": True},
-                "track_widths": [0.0, 0.3, 0.5, 0.8, 1.0],
-                "via_dimensions": [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.6, "drill": 0.3},
-                                   {"diameter": 0.8, "drill": 0.4}],
+                # build_pcb.py kuerzt den Bestueckungsdruck der Footprints an Pads/Vias (JLCPCB-DFM) und
+                # verbreitert ihn auf 0,2 mm: Abweichung von der Bibliothek ist gewollt
+                "rule_severities": {"lib_footprint_mismatch": "ignore"},
+                "track_widths": [0.0, 0.3, 0.5, 0.8, 1.2, 1.5],
+                "via_dimensions": [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.8, "drill": 0.4}],
             },
             "layer_presets": [], "viewports": [],
         },
@@ -360,11 +382,13 @@ def write_project(path):
         "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
         "meta": {"filename": f"{PROJECT}.kicad_pro", "version": 3},
         "net_settings": {
-            "classes": [netclass("Default", 0.3, 0.2, 2147483647), netclass("Power", 0.8, 0.25, 0)],
+            "classes": [netclass("Default", 0.3, 0.2, 2147483647), netclass("Power", 0.8, 0.25, 1),
+                        netclass("PowerTrunk", 1.2, 0.25, 0)],
             "meta": {"version": 4},
             "net_colors": None,
             "netclass_assignments": None,
-            "netclass_patterns": [{"netclass": "Power", "pattern": n} for n in POWER_NETS],
+            "netclass_patterns": [{"netclass": "Power", "pattern": n} for n in POWER_NETS]
+            + [{"netclass": "PowerTrunk", "pattern": n} for n in TRUNK_NETS],
         },
         "pcbnew": {"last_paths": {"gencad": "", "idf": "", "netlist": "", "plot": "gerber/", "pos_files": "",
                                   "specctra_dsn": "", "step": "", "svg": "", "vrml": ""}, "page_layout_descr_file": ""},

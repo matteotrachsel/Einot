@@ -42,18 +42,29 @@ menu "Musikbox Hardware"
         config MB_AMP_ENABLE
             int "Verstaerker-Enable (SD-Pin MAX98357A), -1 = keiner"
             default 7
-        config MB_HEADPHONE_DETECT
-            int "Kopfhoerer-Erkennung, -1 = keine"
-            default 2
-        config MB_HEADPHONE_DETECT_ACTIVE_HIGH
-            bool "Eingesteckt = HIGH (Buchse mit Oeffner-Kontakt gegen GND)"
-            default y
-            depends on MB_HEADPHONE_DETECT >= 0
+        config MB_HP_DET
+            int "Kopfhoererbuchse: Schaltkontakt (gegen GND, interner Pull-up), -1 = keine Buchse"
+            default 3
             help
-                Aus: Schaltkontakt schliesst beim Einstecken gegen GND (LOW = eingesteckt).
-                Ein: Schaltkontakt ist ohne Stecker gegen GND geschlossen und oeffnet
-                beim Einstecken (HIGH = eingesteckt). Das ist bei den meisten
-                3,5-mm-Buchsen mit isoliertem Schaltkontakt der Fall.
+                3,5-mm-Buchse am PCM5102A-DAC (gleicher I2S-Bus). Der Schaltkontakt ist ohne Stecker
+                geschlossen (LOW) und oeffnet beim Einstecken (HIGH). GPIO3 ist ein Strapping-Pin, wird
+                aber nur bei gesetzter eFuse JTAG_SEL ausgewertet.
+    endmenu
+
+    menu "Bluetooth-Kopfhoerer (ESP32-Koprozessor, bt_bridge/)"
+        comment "Der S3 kann kein klassisches Bluetooth (A2DP). Ein ESP32-DevKitC haengt am selben I2S-Bus."
+        config MB_BT_EN
+            int "EN (Reset) des Bluetooth-Moduls, -1 = kein Modul"
+            default 48
+        config MB_BT_UART_TX
+            int "UART TX (S3 -> Modul IO18)"
+            default 47
+        config MB_BT_UART_RX
+            int "UART RX (Modul IO19 -> S3)"
+            default 2
+        config MB_BT_UART_BAUD
+            int "Baudrate"
+            default 115200
     endmenu
 
     menu "SD-Karte (SDMMC 1-Bit)"
@@ -120,7 +131,7 @@ menu "Musikbox Hardware"
 
     menu "Energiesparen"
         config MB_PWR_5V_ENABLE
-            int "Freigabe 5-V-Schiene (PN5180-Sender, LED-Ring, Kopfhoerer-DAC), -1 = keine"
+            int "Freigabe 5-V-Schiene (PN5180-Sender, LED-Ring, Bluetooth-Modul), -1 = keine"
             default 42
             help
                 HIGH schaltet den 5-V-Aufwaertswandler der Traegerplatine ein.
