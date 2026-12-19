@@ -19,6 +19,11 @@
 <text x="157" y="57" font-size="2.6">Drehgeber Ø7 <tspan fill="#555">(x 140 / y 140)</tspan></text>
 <circle cx="152" cy="56" r="7.5" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
 <text x="144.5" y="67" font-size="2.4" fill="#c0392b">Ansenkung innen Ø15, 5 tief</text>
+<circle cx="58.5" cy="119" r="0.9" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="57.6" y="123.4" font-size="2.4" fill="#c0392b">Vorbohrung PN5180 Ø1,8, 7 tief</text>
+<circle cx="58.5" cy="67" r="0.9" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<circle cx="135.5" cy="119" r="0.9" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<circle cx="135.5" cy="67" r="0.9" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
 <path d="M12.0 211h50" stroke="#000" stroke-width="0.5"/><text x="64.0" y="212" font-size="2.8">50 mm</text>
 <text x="87" y="212" font-size="2.6" fill="#c0392b">gestrichelt rot = Tasche/Absenkung, nicht durchbohren</text>
 </svg>

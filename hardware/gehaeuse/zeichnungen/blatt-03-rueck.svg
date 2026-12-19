@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0mm" height="297.0mm" viewBox="0 0 420.0 297.0">
+<style>
+.k{stroke:#000;stroke-width:.5;fill:none;stroke-linejoin:round}
+.t{stroke:#000;stroke-width:.25;fill:none}
+.h{stroke:#000;stroke-width:.25;fill:none;stroke-dasharray:2 1}
+.c{stroke:#000;stroke-width:.18;fill:none;stroke-dasharray:6 1.2 1 1.2}
+.d{stroke:#000;stroke-width:.18;fill:none}
+.r{stroke:#b03a2e;stroke-width:.25;fill:none;stroke-dasharray:1.2 .8}
+.sec{stroke:#000;stroke-width:.5;stroke-linejoin:round}
+text{font-family:Arial,Helvetica,sans-serif;fill:#000}
+</style>
+<defs>
+<pattern id="h45" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="h135" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="hx" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="1.6" stroke="#000" stroke-width=".15"/>
+<line x1="0" y1="0" x2="1.6" y2="0" stroke="#000" stroke-width=".15"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="10" width="390.0" height="277.0" class="k" style="stroke-width:.7"/>
+<line x1="210.0" y1="10" x2="210.0" y2="5" class="k"/>
+<line x1="210.0" y1="287.0" x2="210.0" y2="292.0" class="k"/>
+<line x1="20" y1="148.5" x2="13" y2="148.5" class="k"/>
+<line x1="410.0" y1="148.5" x2="415.0" y2="148.5" class="k"/>
+<rect x="230.0" y="251.0" width="180" height="36" class="k" style="fill:#fff"/>
+<rect x="230.0" y="251.0" width="110" height="12" class="t"/>
+<text x="231.0" y="253.4" font-size="1.9" style="fill:#555">Benennung</text>
+<text x="231.5" y="261.4" font-size="4.6" font-weight="bold">Rückwand</text>
+<rect x="340.0" y="251.0" width="70" height="12" class="t"/>
+<text x="341.0" y="253.4" font-size="1.9" style="fill:#555">Teil / Pos.</text>
+<text x="341.5" y="261.4" font-size="2.8">Pos. 3, 1 Stück</text>
+<rect x="230.0" y="263.0" width="50" height="8" class="t"/>
+<text x="231.0" y="265.4" font-size="1.9" style="fill:#555">Werkstoff</text>
+<text x="231.5" y="269.4" font-size="2.8">Birke-Multiplex 9 mm</text>
+<rect x="280.0" y="263.0" width="30" height="8" class="t"/>
+<text x="281.0" y="265.4" font-size="1.9" style="fill:#555">Massstab</text>
+<text x="281.5" y="269.4" font-size="3.2">1:1</text>
+<rect x="310.0" y="263.0" width="50" height="8" class="t"/>
+<text x="311.0" y="265.4" font-size="1.9" style="fill:#555">Allgemeintoleranz</text>
+<text x="311.5" y="269.4" font-size="2.6">Blatt 7, Klasse «Holz fein»</text>
+<rect x="360.0" y="263.0" width="50" height="8" class="t"/>
+<text x="361.0" y="265.4" font-size="1.9" style="fill:#555">Masse in</text>
+<text x="361.5" y="269.4" font-size="3.2">mm</text>
+<rect x="230.0" y="271.0" width="50" height="8" class="t"/>
+<text x="231.0" y="273.4" font-size="1.9" style="fill:#555">Projekt</text>
+<text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
+<rect x="280.0" y="271.0" width="40" height="8" class="t"/>
+<text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
+<text x="281.5" y="277.4" font-size="3.0">19.12.2026</text>
+<rect x="320.0" y="271.0" width="40" height="8" class="t"/>
+<text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
+<text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
+<rect x="360.0" y="271.0" width="50" height="8" class="t"/>
+<text x="361.0" y="273.4" font-size="1.9" style="fill:#555">Zeichnungs-Nr.</text>
+<text x="361.5" y="277.4" font-size="3.2">EIN-GEH-03</text>
+<rect x="230.0" y="279.0" width="130" height="8" class="t"/>
+<text x="231.0" y="281.4" font-size="1.9" style="fill:#555">Quelle</text>
+<text x="231.5" y="285.4" font-size="2.6">hardware/gehaeuse/gen_gehaeuse.py – nicht von Hand ändern</text>
+<rect x="360.0" y="279.0" width="50" height="8" class="t"/>
+<text x="361.0" y="281.4" font-size="1.9" style="fill:#555">Blatt</text>
+<text x="361.5" y="285.4" font-size="3.4">3 / 8</text>
+<g transform="translate(390.0 256.6)"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/><circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/><line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>
+<text x="45.000" y="22.000" font-size="3.5" font-weight="bold">Rückwand – Ansicht von aussen</text>
+<rect x="45.000" y="105.000" width="170.000" height="131.000" class="k"/>
+<rect x="45.000" y="105.000" width="9.000" height="131.000" class="h"/>
+<rect x="206.000" y="105.000" width="9.000" height="131.000" class="h"/>
+<rect x="68.000" y="203.000" width="24.000" height="16.000" rx="2.000" class="h"/>
+<rect x="73.500" y="207.250" width="13.000" height="7.500" rx="3.000" class="k"/>
+<line x1="72.000" y1="211.000" x2="88.000" y2="211.000" class="c"/>
+<line x1="80.000" y1="203.000" x2="80.000" y2="219.000" class="c"/>
+<rect x="68.000" y="174.000" width="24.000" height="14.000" rx="2.000" class="h"/>
+<rect x="73.500" y="179.750" width="13.000" height="2.500" rx="1.000" class="k"/>
+<line x1="72.000" y1="181.000" x2="88.000" y2="181.000" class="c"/>
+<line x1="80.000" y1="173.000" x2="80.000" y2="189.000" class="c"/>
+<circle cx="170.000" cy="136.000" r="3.250" class="k"/>
+<line x1="165.250" y1="136.000" x2="174.750" y2="136.000" class="c"/>
+<line x1="170.000" y1="131.250" x2="170.000" y2="140.750" class="c"/>
+<circle cx="170.000" cy="136.000" r="8.000" class="h"/>
+<text x="228.000" y="24.500" font-size="3.2" font-weight="bold">Bearbeitungstabelle Rückwand</text>
+<rect x="228.000" y="26.000" width="182.000" height="4.400" class="t" style="fill:#eee"/>
+<text x="229.000" y="29.050" font-size="2.1" font-weight="bold">Nr</text>
+<line x1="235.000" y1="26.000" x2="235.000" y2="30.400" class="t"/>
+<text x="236.000" y="29.050" font-size="2.1" font-weight="bold">Bezeichnung</text>
+<line x1="275.000" y1="26.000" x2="275.000" y2="30.400" class="t"/>
+<text x="276.000" y="29.050" font-size="2.1" font-weight="bold">X</text>
+<line x1="286.000" y1="26.000" x2="286.000" y2="30.400" class="t"/>
+<text x="287.000" y="29.050" font-size="2.1" font-weight="bold">Y</text>
+<line x1="297.000" y1="26.000" x2="297.000" y2="30.400" class="t"/>
+<text x="298.000" y="29.050" font-size="2.1" font-weight="bold">X innen</text>
+<line x1="308.000" y1="26.000" x2="308.000" y2="30.400" class="t"/>
+<text x="309.000" y="29.050" font-size="2.1" font-weight="bold">Mass</text>
+<line x1="337.000" y1="26.000" x2="337.000" y2="30.400" class="t"/>
+<text x="338.000" y="29.050" font-size="2.1" font-weight="bold">Tiefe</text>
+<line x1="347.000" y1="26.000" x2="347.000" y2="30.400" class="t"/>
+<text x="348.000" y="29.050" font-size="2.1" font-weight="bold">Seite</text>
+<line x1="358.000" y1="26.000" x2="358.000" y2="30.400" class="t"/>
+<text x="359.000" y="29.050" font-size="2.1" font-weight="bold">Werkzeug</text>
+<line x1="382.000" y1="26.000" x2="382.000" y2="30.400" class="t"/>
+<text x="383.000" y="29.050" font-size="2.1" font-weight="bold">Toleranz</text>
+<rect x="228.000" y="30.400" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="33.450" font-size="2.1">1</text>
+<line x1="235.000" y1="30.400" x2="235.000" y2="34.800" class="t"/>
+<text x="236.000" y="33.450" font-size="2.1">Falz links (von aussen)</text>
+<line x1="275.000" y1="30.400" x2="275.000" y2="34.800" class="t"/>
+<text x="285.000" y="33.450" font-size="2.1" text-anchor="end">0</text>
+<line x1="286.000" y1="30.400" x2="286.000" y2="34.800" class="t"/>
+<text x="296.000" y="33.450" font-size="2.1" text-anchor="end">0</text>
+<line x1="297.000" y1="30.400" x2="297.000" y2="34.800" class="t"/>
+<text x="307.000" y="33.450" font-size="2.1" text-anchor="end">161</text>
+<line x1="308.000" y1="30.400" x2="308.000" y2="34.800" class="t"/>
+<text x="309.000" y="33.450" font-size="2.1">9 × 131</text>
+<line x1="337.000" y1="30.400" x2="337.000" y2="34.800" class="t"/>
+<text x="346.000" y="33.450" font-size="2.1" text-anchor="end">4,5</text>
+<line x1="347.000" y1="30.400" x2="347.000" y2="34.800" class="t"/>
+<text x="348.000" y="33.450" font-size="2.1">innen</text>
+<line x1="358.000" y1="30.400" x2="358.000" y2="34.800" class="t"/>
+<text x="359.000" y="33.450" font-size="2.1">Kreissäge/Falzfräser</text>
+<line x1="382.000" y1="30.400" x2="382.000" y2="34.800" class="t"/>
+<text x="383.000" y="33.450" font-size="2.1">B +0,2/0 · T ±0,2</text>
+<rect x="228.000" y="34.800" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="37.850" font-size="2.1">2</text>
+<line x1="235.000" y1="34.800" x2="235.000" y2="39.200" class="t"/>
+<text x="236.000" y="37.850" font-size="2.1">Falz rechts (von aussen)</text>
+<line x1="275.000" y1="34.800" x2="275.000" y2="39.200" class="t"/>
+<text x="285.000" y="37.850" font-size="2.1" text-anchor="end">161</text>
+<line x1="286.000" y1="34.800" x2="286.000" y2="39.200" class="t"/>
+<text x="296.000" y="37.850" font-size="2.1" text-anchor="end">0</text>
+<line x1="297.000" y1="34.800" x2="297.000" y2="39.200" class="t"/>
+<text x="307.000" y="37.850" font-size="2.1" text-anchor="end">0</text>
+<line x1="308.000" y1="34.800" x2="308.000" y2="39.200" class="t"/>
+<text x="309.000" y="37.850" font-size="2.1">9 × 131</text>
+<line x1="337.000" y1="34.800" x2="337.000" y2="39.200" class="t"/>
+<text x="346.000" y="37.850" font-size="2.1" text-anchor="end">4,5</text>
+<line x1="347.000" y1="34.800" x2="347.000" y2="39.200" class="t"/>
+<text x="348.000" y="37.850" font-size="2.1">innen</text>
+<line x1="358.000" y1="34.800" x2="358.000" y2="39.200" class="t"/>
+<text x="359.000" y="37.850" font-size="2.1">Kreissäge/Falzfräser</text>
+<line x1="382.000" y1="34.800" x2="382.000" y2="39.200" class="t"/>
+<text x="383.000" y="37.850" font-size="2.1">B +0,2/0 · T ±0,2</text>
+<rect x="228.000" y="39.200" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="42.250" font-size="2.1">3</text>
+<line x1="235.000" y1="39.200" x2="235.000" y2="43.600" class="t"/>
+<text x="236.000" y="42.250" font-size="2.1">Absenkung innen 24x16</text>
+<line x1="275.000" y1="39.200" x2="275.000" y2="43.600" class="t"/>
+<text x="285.000" y="42.250" font-size="2.1" text-anchor="end">35</text>
+<line x1="286.000" y1="39.200" x2="286.000" y2="43.600" class="t"/>
+<text x="296.000" y="42.250" font-size="2.1" text-anchor="end">25</text>
+<line x1="297.000" y1="39.200" x2="297.000" y2="43.600" class="t"/>
+<text x="307.000" y="42.250" font-size="2.1" text-anchor="end">135</text>
+<line x1="308.000" y1="39.200" x2="308.000" y2="43.600" class="t"/>
+<text x="309.000" y="42.250" font-size="2.1">24 × 16 R2</text>
+<line x1="337.000" y1="39.200" x2="337.000" y2="43.600" class="t"/>
+<text x="346.000" y="42.250" font-size="2.1" text-anchor="end">6</text>
+<line x1="347.000" y1="39.200" x2="347.000" y2="43.600" class="t"/>
+<text x="348.000" y="42.250" font-size="2.1">innen</text>
+<line x1="358.000" y1="39.200" x2="358.000" y2="43.600" class="t"/>
+<text x="359.000" y="42.250" font-size="2.1">Oberfräse</text>
+<line x1="382.000" y1="39.200" x2="382.000" y2="43.600" class="t"/>
+<text x="383.000" y="42.250" font-size="2.1">T ±0,3 · koax.</text>
+<rect x="228.000" y="43.600" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="46.650" font-size="2.1">4</text>
+<line x1="235.000" y1="43.600" x2="235.000" y2="48.000" class="t"/>
+<text x="236.000" y="46.650" font-size="2.1">USB-C 13x7,5</text>
+<line x1="275.000" y1="43.600" x2="275.000" y2="48.000" class="t"/>
+<text x="285.000" y="46.650" font-size="2.1" text-anchor="end">35</text>
+<line x1="286.000" y1="43.600" x2="286.000" y2="48.000" class="t"/>
+<text x="296.000" y="46.650" font-size="2.1" text-anchor="end">25</text>
+<line x1="297.000" y1="43.600" x2="297.000" y2="48.000" class="t"/>
+<text x="298.000" y="46.650" font-size="2.1"></text>
+<line x1="308.000" y1="43.600" x2="308.000" y2="48.000" class="t"/>
+<text x="309.000" y="46.650" font-size="2.1">13 × 7,5 R3</text>
+<line x1="337.000" y1="43.600" x2="337.000" y2="48.000" class="t"/>
+<text x="338.000" y="46.650" font-size="2.1">durch</text>
+<line x1="347.000" y1="43.600" x2="347.000" y2="48.000" class="t"/>
+<text x="348.000" y="46.650" font-size="2.1">aussen</text>
+<line x1="358.000" y1="43.600" x2="358.000" y2="48.000" class="t"/>
+<text x="359.000" y="46.650" font-size="2.1">vorbohren + Feile</text>
+<line x1="382.000" y1="43.600" x2="382.000" y2="48.000" class="t"/>
+<text x="383.000" y="46.650" font-size="2.1">Lage ±0,5 · +0,3/0</text>
+<rect x="228.000" y="48.000" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="51.050" font-size="2.1">5</text>
+<line x1="235.000" y1="48.000" x2="235.000" y2="52.400" class="t"/>
+<text x="236.000" y="51.050" font-size="2.1">Absenkung innen 24x14</text>
+<line x1="275.000" y1="48.000" x2="275.000" y2="52.400" class="t"/>
+<text x="285.000" y="51.050" font-size="2.1" text-anchor="end">35</text>
+<line x1="286.000" y1="48.000" x2="286.000" y2="52.400" class="t"/>
+<text x="296.000" y="51.050" font-size="2.1" text-anchor="end">55</text>
+<line x1="297.000" y1="48.000" x2="297.000" y2="52.400" class="t"/>
+<text x="307.000" y="51.050" font-size="2.1" text-anchor="end">135</text>
+<line x1="308.000" y1="48.000" x2="308.000" y2="52.400" class="t"/>
+<text x="309.000" y="51.050" font-size="2.1">24 × 14 R2</text>
+<line x1="337.000" y1="48.000" x2="337.000" y2="52.400" class="t"/>
+<text x="346.000" y="51.050" font-size="2.1" text-anchor="end">6</text>
+<line x1="347.000" y1="48.000" x2="347.000" y2="52.400" class="t"/>
+<text x="348.000" y="51.050" font-size="2.1">innen</text>
+<line x1="358.000" y1="48.000" x2="358.000" y2="52.400" class="t"/>
+<text x="359.000" y="51.050" font-size="2.1">Oberfräse</text>
+<line x1="382.000" y1="48.000" x2="382.000" y2="52.400" class="t"/>
+<text x="383.000" y="51.050" font-size="2.1">T ±0,3 · koax.</text>
+<rect x="228.000" y="52.400" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="55.450" font-size="2.1">6</text>
+<line x1="235.000" y1="52.400" x2="235.000" y2="56.800" class="t"/>
+<text x="236.000" y="55.450" font-size="2.1">microSD 13x2,5</text>
+<line x1="275.000" y1="52.400" x2="275.000" y2="56.800" class="t"/>
+<text x="285.000" y="55.450" font-size="2.1" text-anchor="end">35</text>
+<line x1="286.000" y1="52.400" x2="286.000" y2="56.800" class="t"/>
+<text x="296.000" y="55.450" font-size="2.1" text-anchor="end">55</text>
+<line x1="297.000" y1="52.400" x2="297.000" y2="56.800" class="t"/>
+<text x="298.000" y="55.450" font-size="2.1"></text>
+<line x1="308.000" y1="52.400" x2="308.000" y2="56.800" class="t"/>
+<text x="309.000" y="55.450" font-size="2.1">13 × 2,5 R1</text>
+<line x1="337.000" y1="52.400" x2="337.000" y2="56.800" class="t"/>
+<text x="338.000" y="55.450" font-size="2.1">durch</text>
+<line x1="347.000" y1="52.400" x2="347.000" y2="56.800" class="t"/>
+<text x="348.000" y="55.450" font-size="2.1">aussen</text>
+<line x1="358.000" y1="52.400" x2="358.000" y2="56.800" class="t"/>
+<text x="359.000" y="55.450" font-size="2.1">vorbohren + Feile</text>
+<line x1="382.000" y1="52.400" x2="382.000" y2="56.800" class="t"/>
+<text x="383.000" y="55.450" font-size="2.1">Lage ±0,5 · +0,3/0</text>
+<rect x="228.000" y="56.800" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="59.850" font-size="2.1">7</text>
+<line x1="235.000" y1="56.800" x2="235.000" y2="61.200" class="t"/>
+<text x="236.000" y="59.850" font-size="2.1">Kippschalter</text>
+<line x1="275.000" y1="56.800" x2="275.000" y2="61.200" class="t"/>
+<text x="285.000" y="59.850" font-size="2.1" text-anchor="end">125</text>
+<line x1="286.000" y1="56.800" x2="286.000" y2="61.200" class="t"/>
+<text x="296.000" y="59.850" font-size="2.1" text-anchor="end">100</text>
+<line x1="297.000" y1="56.800" x2="297.000" y2="61.200" class="t"/>
+<text x="298.000" y="59.850" font-size="2.1"></text>
+<line x1="308.000" y1="56.800" x2="308.000" y2="61.200" class="t"/>
+<text x="309.000" y="59.850" font-size="2.1">Ø6,5</text>
+<line x1="337.000" y1="56.800" x2="337.000" y2="61.200" class="t"/>
+<text x="338.000" y="59.850" font-size="2.1">durch</text>
+<line x1="347.000" y1="56.800" x2="347.000" y2="61.200" class="t"/>
+<text x="348.000" y="59.850" font-size="2.1">aussen</text>
+<line x1="358.000" y1="56.800" x2="358.000" y2="61.200" class="t"/>
+<text x="359.000" y="59.850" font-size="2.1">Holzbohrer Ø6,5</text>
+<line x1="382.000" y1="56.800" x2="382.000" y2="61.200" class="t"/>
+<text x="383.000" y="59.850" font-size="2.1">Lage ±0,5 · Ø +0,3/0</text>
+<rect x="228.000" y="61.200" width="182.000" height="4.400" class="t"/>
+<text x="229.000" y="64.250" font-size="2.1">8</text>
+<line x1="235.000" y1="61.200" x2="235.000" y2="65.600" class="t"/>
+<text x="236.000" y="64.250" font-size="2.1">Ansenkung innen</text>
+<line x1="275.000" y1="61.200" x2="275.000" y2="65.600" class="t"/>
+<text x="285.000" y="64.250" font-size="2.1" text-anchor="end">125</text>
+<line x1="286.000" y1="61.200" x2="286.000" y2="65.600" class="t"/>
+<text x="296.000" y="64.250" font-size="2.1" text-anchor="end">100</text>
+<line x1="297.000" y1="61.200" x2="297.000" y2="65.600" class="t"/>
+<text x="307.000" y="64.250" font-size="2.1" text-anchor="end">45</text>
+<line x1="308.000" y1="61.200" x2="308.000" y2="65.600" class="t"/>
+<text x="309.000" y="64.250" font-size="2.1">Ø16</text>
+<line x1="337.000" y1="61.200" x2="337.000" y2="65.600" class="t"/>
+<text x="346.000" y="64.250" font-size="2.1" text-anchor="end">6</text>
+<line x1="347.000" y1="61.200" x2="347.000" y2="65.600" class="t"/>
+<text x="348.000" y="64.250" font-size="2.1">innen</text>
+<line x1="358.000" y1="61.200" x2="358.000" y2="65.600" class="t"/>
+<text x="359.000" y="64.250" font-size="2.1">Forstner Ø16</text>
+<line x1="382.000" y1="61.200" x2="382.000" y2="65.600" class="t"/>
+<text x="383.000" y="64.250" font-size="2.1">T ±0,3 · koax.</text>
+<text x="228.000" y="69.600" font-size="2.3">X/Y: Mittelpunkt ab Bezugskanten A (unten) und B (links), Teil VON AUSSEN gesehen.</text>
+<text x="228.000" y="72.935" font-size="2.3">«X innen»: dasselbe Mass von der Innenseite her gemessen (Teil umgedreht, Kante B rechts).</text>
+<text x="228.000" y="76.270" font-size="2.3">«koax.»: Tasche mittig auf der Durchgangsbohrung. Erst die Durchgangsbohrung (oder Ø2-Pilot) von</text>
+<text x="228.000" y="79.605" font-size="2.3">aussen bohren, dann von innen auf diesen Mittelpunkt ansenken – so liegen beide sicher übereinander.</text>
+<line x1="49.500" y1="154.780" x2="55.500" y2="154.780" class="d"/>
+<circle cx="58.100" cy="154.780" r="2.600" class="t" style="fill:#fff"/>
+<text x="58.100" y="155.830" font-size="2.9" text-anchor="middle" font-weight="bold">1</text>
+<line x1="210.500" y1="154.780" x2="204.500" y2="154.780" class="d"/>
+<circle cx="201.900" cy="154.780" r="2.600" class="t" style="fill:#fff"/>
+<text x="201.900" y="155.830" font-size="2.9" text-anchor="middle" font-weight="bold">2</text>
+<line x1="71.515" y1="202.515" x2="67.626" y2="198.626" class="d"/>
+<circle cx="65.787" cy="196.787" r="2.600" class="t" style="fill:#fff"/>
+<text x="65.787" y="197.837" font-size="2.9" text-anchor="middle" font-weight="bold">3</text>
+<line x1="84.596" y1="206.404" x2="88.485" y2="202.515" class="d"/>
+<circle cx="90.324" cy="200.676" r="2.600" class="t" style="fill:#fff"/>
+<text x="90.324" y="201.726" font-size="2.9" text-anchor="middle" font-weight="bold">4</text>
+<line x1="71.515" y1="172.515" x2="67.626" y2="168.626" class="d"/>
+<circle cx="65.787" cy="166.787" r="2.600" class="t" style="fill:#fff"/>
+<text x="65.787" y="167.837" font-size="2.9" text-anchor="middle" font-weight="bold">5</text>
+<line x1="84.596" y1="176.404" x2="88.485" y2="172.515" class="d"/>
+<circle cx="90.324" cy="170.676" r="2.600" class="t" style="fill:#fff"/>
+<text x="90.324" y="171.726" font-size="2.9" text-anchor="middle" font-weight="bold">6</text>
+<line x1="172.298" y1="133.702" x2="176.187" y2="129.813" class="d"/>
+<circle cx="178.026" cy="127.974" r="2.600" class="t" style="fill:#fff"/>
+<text x="178.026" y="129.024" font-size="2.9" text-anchor="middle" font-weight="bold">7</text>
+<line x1="164.343" y1="130.343" x2="160.454" y2="126.454" class="d"/>
+<circle cx="158.616" cy="124.616" r="2.600" class="t" style="fill:#fff"/>
+<text x="158.616" y="125.666" font-size="2.9" text-anchor="middle" font-weight="bold">8</text>
+<line x1="45.000" y1="236.800" x2="45.000" y2="246.500" class="d"/>
+<line x1="215.000" y1="236.800" x2="215.000" y2="246.500" class="d"/>
+<line x1="45.000" y1="245.000" x2="215.000" y2="245.000" class="d"/>
+<polygon points="45.000,245.000 47.500,244.450 47.500,245.550" class="d" style="fill:#000"/>
+<polygon points="215.000,245.000 212.500,245.550 212.500,244.450" class="d" style="fill:#000"/>
+<text x="130.000" y="244.200" font-size="2.8" text-anchor="middle">170 ±0,3</text>
+<line x1="44.200" y1="105.000" x2="33.500" y2="105.000" class="d"/>
+<line x1="44.200" y1="236.000" x2="33.500" y2="236.000" class="d"/>
+<line x1="35.000" y1="105.000" x2="35.000" y2="236.000" class="d"/>
+<polygon points="35.000,105.000 35.550,107.500 34.450,107.500" class="d" style="fill:#000"/>
+<polygon points="35.000,236.000 34.450,233.500 35.550,233.500" class="d" style="fill:#000"/>
+<text x="34.200" y="170.500" font-size="2.8" text-anchor="middle" transform="rotate(-90 34.200 170.500)">131 ±0,2 *</text>
+<line x1="45.000" y1="236.800" x2="45.000" y2="242.000" class="d"/>
+<line x1="54.000" y1="236.800" x2="54.000" y2="242.000" class="d"/>
+<line x1="45.000" y1="240.500" x2="54.000" y2="240.500" class="d"/>
+<polygon points="45.000,240.500 47.500,239.950 47.500,241.050" class="d" style="fill:#000"/>
+<polygon points="54.000,240.500 51.500,241.050 51.500,239.950" class="d" style="fill:#000"/>
+<text x="49.500" y="239.700" font-size="2.4" text-anchor="middle">9</text>
+<polygon points="94.400,236.000 97.600,236.000 96.000,238.400" class="d" style="fill:#000"/>
+<line x1="96.000" y1="238.400" x2="96.000" y2="243.000" class="d"/>
+<rect x="93.400" y="243.000" width="5.200" height="5.200" class="t" style="fill:#fff"/>
+<text x="96.000" y="246.800" font-size="3.4" text-anchor="middle" font-weight="bold">A</text>
+<polygon points="45.000,201.650 45.000,204.850 42.600,203.250" class="d" style="fill:#000"/>
+<line x1="42.600" y1="203.250" x2="38.000" y2="203.250" class="d"/>
+<rect x="32.800" y="200.650" width="5.200" height="5.200" class="t" style="fill:#fff"/>
+<text x="35.400" y="204.450" font-size="3.4" text-anchor="middle" font-weight="bold">B</text>
+<line x1="37.000" y1="116.000" x2="45.000" y2="116.000" class="k"/>
+<line x1="41.000" y1="116.000" x2="41.000" y2="110.000" class="t"/>
+<polygon points="41.000,110.000 41.550,112.500 40.450,112.500" class="d" style="fill:#000"/>
+<text x="43.500" y="108.300" font-size="4" text-anchor="middle" font-weight="bold">B</text>
+<line x1="215.000" y1="116.000" x2="223.000" y2="116.000" class="k"/>
+<line x1="219.000" y1="116.000" x2="219.000" y2="110.000" class="t"/>
+<polygon points="219.000,110.000 219.550,112.500 218.450,112.500" class="d" style="fill:#000"/>
+<text x="221.500" y="108.300" font-size="4" text-anchor="middle" font-weight="bold">B</text>
+<polygon points="45.000,93.000 215.000,93.000 215.000,88.500 206.000,88.500 206.000,84.000 54.000,84.000 54.000,88.500 45.000,88.500" class="sec" style="fill:url(#h45)"/>
+<text x="130.000" y="97.000" font-size="2.4" text-anchor="middle" font-style="italic">aussen</text>
+<text x="130.000" y="82.500" font-size="2.4" text-anchor="middle" font-style="italic">innen</text>
+<text x="43.000" y="90.000" font-size="4" text-anchor="end" font-weight="bold">B–B</text>
+<text x="45.000" y="77.000" font-size="3.0" font-weight="bold">Schnitt B–B (bei Y = 120)</text>
+<line x1="118.000" y1="117.000" x2="142.000" y2="117.000" class="d"/>
+<polygon points="118.000,117.000 120.000,116.400 120.000,117.600" class="d" style="fill:#000"/>
+<polygon points="142.000,117.000 140.000,117.600 140.000,116.400" class="d" style="fill:#000"/>
+<text x="130.000" y="115.800" font-size="2.2" text-anchor="middle" font-style="italic">Faserrichtung Deckfurnier</text>
+<text x="228.000" y="91.940" font-size="3.2" font-weight="bold">Detail Y  4:1 – Falz (Schnitt B–B, linkes Ende)</text>
+<polygon points="250.000,140.940 338.000,140.940 338.000,104.940 286.000,104.940 286.000,122.940 250.000,122.940" class="sec" style="fill:url(#h45)"/>
+<path d="M338.00 140.94Q341.00 122.94 338.00 104.94" class="t"/>
+<line x1="250.000" y1="122.140" x2="250.000" y2="97.440" class="d"/>
+<line x1="286.000" y1="104.140" x2="286.000" y2="97.440" class="d"/>
+<line x1="250.000" y1="98.940" x2="286.000" y2="98.940" class="d"/>
+<polygon points="250.000,98.940 252.500,98.390 252.500,99.490" class="d" style="fill:#000"/>
+<polygon points="286.000,98.940 283.500,99.490 283.500,98.390" class="d" style="fill:#000"/>
+<text x="268.000" y="98.140" font-size="2.5" text-anchor="middle">9 +0,2/0 = Ist-Dicke Seite</text>
+<line x1="285.200" y1="104.940" x2="242.500" y2="104.940" class="d"/>
+<line x1="249.200" y1="122.940" x2="242.500" y2="122.940" class="d"/>
+<line x1="244.000" y1="104.940" x2="244.000" y2="122.940" class="d"/>
+<polygon points="244.000,104.940 244.550,107.440 243.450,107.440" class="d" style="fill:#000"/>
+<polygon points="244.000,122.940 243.450,120.440 244.550,120.440" class="d" style="fill:#000"/>
+<text x="243.200" y="113.940" font-size="2.5" text-anchor="middle" transform="rotate(-90 243.200 113.940)">4,5 ±0,2</text>
+<line x1="249.200" y1="122.940" x2="242.500" y2="122.940" class="d"/>
+<line x1="249.200" y1="140.940" x2="242.500" y2="140.940" class="d"/>
+<line x1="244.000" y1="122.940" x2="244.000" y2="140.940" class="d"/>
+<polygon points="244.000,122.940 244.550,125.440 243.450,125.440" class="d" style="fill:#000"/>
+<polygon points="244.000,140.940 243.450,138.440 244.550,138.440" class="d" style="fill:#000"/>
+<text x="243.200" y="131.940" font-size="2.5" text-anchor="middle" transform="rotate(-90 243.200 131.940)">4,5</text>
+<line x1="338.800" y1="104.940" x2="347.500" y2="104.940" class="d"/>
+<line x1="338.800" y1="140.940" x2="347.500" y2="140.940" class="d"/>
+<line x1="346.000" y1="104.940" x2="346.000" y2="140.940" class="d"/>
+<polygon points="346.000,104.940 346.550,107.440 345.450,107.440" class="d" style="fill:#000"/>
+<polygon points="346.000,140.940 345.450,138.440 346.550,138.440" class="d" style="fill:#000"/>
+<text x="345.200" y="122.940" font-size="2.5" text-anchor="middle" transform="rotate(-90 345.200 122.940)">9 (Ist)</text>
+<text x="304.000" y="144.940" font-size="2.3" font-style="italic">aussen</text>
+<text x="304.000" y="103.440" font-size="2.3" font-style="italic">innen</text>
+<text x="228.000" y="152.940" font-size="2.4" font-weight="bold">Hinweise</text>
+<text x="228.000" y="156.420" font-size="2.4"> Front, Rückwand und beide Seiten in EINEM Anschlag auf Höhe schneiden</text>
+<text x="228.000" y="159.900" font-size="2.4">  (untereinander ≤ 0,1 mm), sonst liegt der Deckel nicht satt auf.</text>
+<text x="228.000" y="163.380" font-size="2.4">Falz: Tischkreissäge (2 Schnitte, Probeschnitt im Reststück) oder Oberfräse</text>
+<text x="228.000" y="166.860" font-size="2.4">mit Falzfräser und Anschlag. Falz über die ganze Höhe, beide senkrechten Kanten.</text>
+<text x="228.000" y="170.340" font-size="2.4">Bohren immer mit Opferbrett unter dem Teil (keine Ausrisse aussen).</text>
+<text x="228.000" y="173.820" font-size="2.4">Gestrichelt = von innen, nicht durchbohren. Kreise mit Ziffer → Tabelle.</text>
+<text x="228.000" y="177.300" font-size="2.4">Taschen 6 tief: Restwand 3 mm, damit USB-C-Stecker und Karte reichen.</text>
+</svg>

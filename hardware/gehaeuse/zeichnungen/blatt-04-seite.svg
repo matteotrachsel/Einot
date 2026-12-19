@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0mm" height="297.0mm" viewBox="0 0 420.0 297.0">
+<style>
+.k{stroke:#000;stroke-width:.5;fill:none;stroke-linejoin:round}
+.t{stroke:#000;stroke-width:.25;fill:none}
+.h{stroke:#000;stroke-width:.25;fill:none;stroke-dasharray:2 1}
+.c{stroke:#000;stroke-width:.18;fill:none;stroke-dasharray:6 1.2 1 1.2}
+.d{stroke:#000;stroke-width:.18;fill:none}
+.r{stroke:#b03a2e;stroke-width:.25;fill:none;stroke-dasharray:1.2 .8}
+.sec{stroke:#000;stroke-width:.5;stroke-linejoin:round}
+text{font-family:Arial,Helvetica,sans-serif;fill:#000}
+</style>
+<defs>
+<pattern id="h45" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="h135" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="hx" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="1.6" stroke="#000" stroke-width=".15"/>
+<line x1="0" y1="0" x2="1.6" y2="0" stroke="#000" stroke-width=".15"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="10" width="390.0" height="277.0" class="k" style="stroke-width:.7"/>
+<line x1="210.0" y1="10" x2="210.0" y2="5" class="k"/>
+<line x1="210.0" y1="287.0" x2="210.0" y2="292.0" class="k"/>
+<line x1="20" y1="148.5" x2="13" y2="148.5" class="k"/>
+<line x1="410.0" y1="148.5" x2="415.0" y2="148.5" class="k"/>
+<rect x="230.0" y="251.0" width="180" height="36" class="k" style="fill:#fff"/>
+<rect x="230.0" y="251.0" width="110" height="12" class="t"/>
+<text x="231.0" y="253.4" font-size="1.9" style="fill:#555">Benennung</text>
+<text x="231.5" y="261.4" font-size="4.6" font-weight="bold">Seiten und Eckleisten</text>
+<rect x="340.0" y="251.0" width="70" height="12" class="t"/>
+<text x="341.0" y="253.4" font-size="1.9" style="fill:#555">Teil / Pos.</text>
+<text x="341.5" y="261.4" font-size="2.8">Pos. 4 (2×), Pos. 6 (4×)</text>
+<rect x="230.0" y="263.0" width="50" height="8" class="t"/>
+<text x="231.0" y="265.4" font-size="1.9" style="fill:#555">Werkstoff</text>
+<text x="231.5" y="269.4" font-size="2.8">Birke-Multiplex 9 mm</text>
+<rect x="280.0" y="263.0" width="30" height="8" class="t"/>
+<text x="281.0" y="265.4" font-size="1.9" style="fill:#555">Massstab</text>
+<text x="281.5" y="269.4" font-size="3.2">1:1</text>
+<rect x="310.0" y="263.0" width="50" height="8" class="t"/>
+<text x="311.0" y="265.4" font-size="1.9" style="fill:#555">Allgemeintoleranz</text>
+<text x="311.5" y="269.4" font-size="2.6">Blatt 7, Klasse «Holz fein»</text>
+<rect x="360.0" y="263.0" width="50" height="8" class="t"/>
+<text x="361.0" y="265.4" font-size="1.9" style="fill:#555">Masse in</text>
+<text x="361.5" y="269.4" font-size="3.2">mm</text>
+<rect x="230.0" y="271.0" width="50" height="8" class="t"/>
+<text x="231.0" y="273.4" font-size="1.9" style="fill:#555">Projekt</text>
+<text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
+<rect x="280.0" y="271.0" width="40" height="8" class="t"/>
+<text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
+<text x="281.5" y="277.4" font-size="3.0">19.12.2026</text>
+<rect x="320.0" y="271.0" width="40" height="8" class="t"/>
+<text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
+<text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
+<rect x="360.0" y="271.0" width="50" height="8" class="t"/>
+<text x="361.0" y="273.4" font-size="1.9" style="fill:#555">Zeichnungs-Nr.</text>
+<text x="361.5" y="277.4" font-size="3.2">EIN-GEH-04</text>
+<rect x="230.0" y="279.0" width="130" height="8" class="t"/>
+<text x="231.0" y="281.4" font-size="1.9" style="fill:#555">Quelle</text>
+<text x="231.5" y="285.4" font-size="2.6">hardware/gehaeuse/gen_gehaeuse.py – nicht von Hand ändern</text>
+<rect x="360.0" y="279.0" width="50" height="8" class="t"/>
+<text x="361.0" y="281.4" font-size="1.9" style="fill:#555">Blatt</text>
+<text x="361.5" y="285.4" font-size="3.4">4 / 8</text>
+<g transform="translate(390.0 256.6)"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/><circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/><line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>
+<text x="45.000" y="22.000" font-size="3.5" font-weight="bold">Pos. 4  Seite links / rechts (2 ×, gleich) – keine Bohrungen</text>
+<rect x="45.000" y="105.000" width="161.000" height="131.000" class="k"/>
+<line x1="45.000" y1="236.800" x2="45.000" y2="246.500" class="d"/>
+<line x1="206.000" y1="236.800" x2="206.000" y2="246.500" class="d"/>
+<line x1="45.000" y1="245.000" x2="206.000" y2="245.000" class="d"/>
+<polygon points="45.000,245.000 47.500,244.450 47.500,245.550" class="d" style="fill:#000"/>
+<polygon points="206.000,245.000 203.500,245.550 203.500,244.450" class="d" style="fill:#000"/>
+<text x="125.500" y="244.200" font-size="2.8" text-anchor="middle">161 ±0,2</text>
+<line x1="44.200" y1="105.000" x2="33.500" y2="105.000" class="d"/>
+<line x1="44.200" y1="236.000" x2="33.500" y2="236.000" class="d"/>
+<line x1="35.000" y1="105.000" x2="35.000" y2="236.000" class="d"/>
+<polygon points="35.000,105.000 35.550,107.500 34.450,107.500" class="d" style="fill:#000"/>
+<polygon points="35.000,236.000 34.450,233.500 35.550,233.500" class="d" style="fill:#000"/>
+<text x="34.200" y="170.500" font-size="2.8" text-anchor="middle" transform="rotate(-90 34.200 170.500)">131 ±0,2 *</text>
+<line x1="113.500" y1="170.500" x2="137.500" y2="170.500" class="d"/>
+<polygon points="113.500,170.500 115.500,169.900 115.500,171.100" class="d" style="fill:#000"/>
+<polygon points="137.500,170.500 135.500,171.100 135.500,169.900" class="d" style="fill:#000"/>
+<text x="125.500" y="169.300" font-size="2.2" text-anchor="middle" font-style="italic">Faserrichtung Deckfurnier</text>
+<rect x="45.000" y="85.000" width="161.000" height="9.000" class="sec" style="fill:url(#h135)"/>
+<text x="45.000" y="81.000" font-size="2.8" font-weight="bold">Draufsicht Kante</text>
+<line x1="206.800" y1="85.000" x2="213.500" y2="85.000" class="d"/>
+<line x1="206.800" y1="94.000" x2="213.500" y2="94.000" class="d"/>
+<line x1="212.000" y1="85.000" x2="212.000" y2="94.000" class="d"/>
+<polygon points="212.000,85.000 212.550,87.500 211.450,87.500" class="d" style="fill:#000"/>
+<polygon points="212.000,94.000 211.450,91.500 212.550,91.500" class="d" style="fill:#000"/>
+<text x="211.200" y="89.500" font-size="2.5" text-anchor="middle" transform="rotate(-90 211.200 89.500)">9 Ist</text>
+<text x="228.000" y="22.000" font-size="3.5" font-weight="bold">Pos. 6  Eckleiste (4 ×), Buche 12 × 12</text>
+<rect x="240.000" y="60.000" width="12.000" height="122.000" class="k"/>
+<line x1="241.000" y1="60.000" x2="241.000" y2="182.000" class="t"/>
+<line x1="239.200" y1="60.000" x2="230.500" y2="60.000" class="d"/>
+<line x1="239.200" y1="182.000" x2="230.500" y2="182.000" class="d"/>
+<line x1="232.000" y1="60.000" x2="232.000" y2="182.000" class="d"/>
+<polygon points="232.000,60.000 232.550,62.500 231.450,62.500" class="d" style="fill:#000"/>
+<polygon points="232.000,182.000 231.450,179.500 232.550,179.500" class="d" style="fill:#000"/>
+<text x="231.200" y="121.000" font-size="2.8" text-anchor="middle" transform="rotate(-90 231.200 121.000)">122 0/−0,3</text>
+<line x1="240.000" y1="182.800" x2="240.000" y2="191.500" class="d"/>
+<line x1="252.000" y1="182.800" x2="252.000" y2="191.500" class="d"/>
+<line x1="240.000" y1="190.000" x2="252.000" y2="190.000" class="d"/>
+<polygon points="240.000,190.000 242.500,189.450 242.500,190.550" class="d" style="fill:#000"/>
+<polygon points="252.000,190.000 249.500,190.550 249.500,189.450" class="d" style="fill:#000"/>
+<text x="246.000" y="189.200" font-size="2.8" text-anchor="middle">12</text>
+<text x="255.000" y="64.000" font-size="2.4">oben: bündig mit Oberkante Wände</text>
+<text x="255.000" y="181.000" font-size="2.4">unten: endet 9 über Unterkante (Boden)</text>
+<text x="310.000" y="50.000" font-size="3.0" font-weight="bold">Querschnitt 4:1</text>
+<polygon points="334.000,70.000 378.000,70.000 378.000,118.000 330.000,118.000 330.000,74.000" class="sec" style="fill:url(#hx)"/>
+<line x1="330.000" y1="118.800" x2="330.000" y2="127.500" class="d"/>
+<line x1="378.000" y1="118.800" x2="378.000" y2="127.500" class="d"/>
+<line x1="330.000" y1="126.000" x2="378.000" y2="126.000" class="d"/>
+<polygon points="330.000,126.000 332.500,125.450 332.500,126.550" class="d" style="fill:#000"/>
+<polygon points="378.000,126.000 375.500,126.550 375.500,125.450" class="d" style="fill:#000"/>
+<text x="354.000" y="125.200" font-size="2.6" text-anchor="middle">12 ±0,2</text>
+<line x1="378.800" y1="70.000" x2="387.500" y2="70.000" class="d"/>
+<line x1="378.800" y1="118.000" x2="387.500" y2="118.000" class="d"/>
+<line x1="386.000" y1="70.000" x2="386.000" y2="118.000" class="d"/>
+<polygon points="386.000,70.000 386.550,72.500 385.450,72.500" class="d" style="fill:#000"/>
+<polygon points="386.000,118.000 385.450,115.500 386.550,115.500" class="d" style="fill:#000"/>
+<text x="385.200" y="94.000" font-size="2.6" text-anchor="middle" transform="rotate(-90 385.200 94.000)">12 ±0,2</text>
+<polygon points="332.000,72.000 330.235,70.594 331.016,69.970" class="d" style="fill:#000"/>
+<line x1="332.000" y1="72.000" x2="324.000" y2="62.000" class="d"/>
+<line x1="324.000" y1="62.000" x2="337.520" y2="62.000" class="d"/>
+<text x="324.000" y="61.200" font-size="2.6">Fase 1×45°</text>
+<text x="328.000" y="136.000" font-size="2.4">Fase zeigt in die Gehäuseecke (Platz für Leim</text>
+<text x="328.000" y="139.500" font-size="2.4">und Falzkante); die zwei Flächen daneben werden verleimt.</text>
+<text x="228.000" y="205.000" font-size="2.4" font-weight="bold">Hinweise</text>
+<text x="228.000" y="208.480" font-size="2.4"> Wandhöhe für Front, Rückwand und Seiten im selben Anschlag schneiden.</text>
+<text x="228.000" y="211.960" font-size="2.4">Die Seiten haben keine Bearbeitung: Länge = Aussentiefe − 2 × Restdicke am Falz</text>
+<text x="228.000" y="215.440" font-size="2.4">= 170 − 2 × 4,5 = 161. Mit anderer Ist-Dicke Blatt 7 beachten.</text>
+<text x="228.000" y="218.920" font-size="2.4">Seiten nach dem Falzen zuschneiden und im Falz probestecken (Trockenprobe).</text>
+<text x="228.000" y="222.400" font-size="2.4">Eckleisten: gerade Enden (Kappsäge/Gehrungslade), Länge alle 4 gleich.</text>
+<text x="228.000" y="225.880" font-size="2.4">Buche statt Kiefer: die Bodenschrauben sitzen im Hirnholz und halten in Buche</text>
+<text x="228.000" y="229.360" font-size="2.4">auch nach mehrmaligem Öffnen. Vorbohren Ø2,5 × 20 tief, mittig (6 / 6).</text>
+<text x="228.000" y="232.840" font-size="2.4">Einleimen siehe Blatt 8, Schritt 6 (Boden als Anschlag).</text>
+</svg>

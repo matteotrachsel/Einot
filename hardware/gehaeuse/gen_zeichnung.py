@@ -1,0 +1,1017 @@
+#!/usr/bin/env python3
+"""Fertigungszeichnungen fuer das Holzgehaeuse (A3 quer, normnah nach ISO 128 / ISO 129 / ISO 7200).
+
+Alle Masse kommen aus gen_gehaeuse.py; hier wird nur gezeichnet. Erzeugt neben diesem Skript:
+  zeichnungen/blatt-NN-*.svg        ein Blatt pro Datei, 420 x 297 mm, Massstab steht im Schriftfeld
+  zeichnungen/fertigungszeichnung.html   alle Blaetter hintereinander: im Browser drucken -> A3 quer, 100 %, PDF
+
+Nur Python-Standardbibliothek. Aufruf:  python gen_zeichnung.py
+Fuer andere Ist-Dicke der Platten: T in gen_gehaeuse.py aendern, beide Skripte neu laufen lassen.
+"""
+import datetime
+import math
+import os
+
+import gen_gehaeuse as G
+from gen_gehaeuse import D, H, POST, SIDE_L, T, W, XI, YI, FALZ_B, FALZ_T, BODEN_LUFT
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "zeichnungen")
+PW, PH = 420.0, 297.0
+DATUM = datetime.date.today().strftime("%d.%m.%Y")
+R_DECKEL = 6.0          # Kantenradius Deckel oben
+R_KANTE = 2.0           # senkrechte Aussenkanten
+FASE = 1.0              # Eckleiste
+POST_L = G.Z_TOP_IN - T
+
+
+def n(x, dec=2):
+    s = f"{x:.{dec}f}".rstrip("0").rstrip(".")
+    if s in ("-0", ""):
+        s = "0"
+    return s.replace(".", ",").replace("-", "−")
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+# ---------------------------------------------------------------- Blatt
+STYLE = """
+.k{stroke:#000;stroke-width:.5;fill:none;stroke-linejoin:round}
+.t{stroke:#000;stroke-width:.25;fill:none}
+.h{stroke:#000;stroke-width:.25;fill:none;stroke-dasharray:2 1}
+.c{stroke:#000;stroke-width:.18;fill:none;stroke-dasharray:6 1.2 1 1.2}
+.d{stroke:#000;stroke-width:.18;fill:none}
+.r{stroke:#b03a2e;stroke-width:.25;fill:none;stroke-dasharray:1.2 .8}
+.sec{stroke:#000;stroke-width:.5;stroke-linejoin:round}
+text{font-family:Arial,Helvetica,sans-serif;fill:#000}
+"""
+DEFS = """<defs>
+<pattern id="h45" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="h135" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="hx" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="1.6" stroke="#000" stroke-width=".15"/>
+<line x1="0" y1="0" x2="1.6" y2="0" stroke="#000" stroke-width=".15"/></pattern>
+</defs>"""
+
+
+class Sheet:
+    def __init__(self, nr, key, title, scale, part=""):
+        self.nr, self.key, self.title, self.scale, self.part = nr, key, title, scale, part
+        self.e = []
+
+    # Grundelemente (Blattkoordinaten in mm, y nach unten)
+    def add(self, s):
+        self.e.append(s)
+
+    def line(self, x1, y1, x2, y2, c="t"):
+        self.add(f'<line x1="{x1:.3f}" y1="{y1:.3f}" x2="{x2:.3f}" y2="{y2:.3f}" class="{c}"/>')
+
+    def poly(self, pts, c="k", fill=None, closed=True):
+        tag = "polygon" if closed else "polyline"
+        p = " ".join(f"{x:.3f},{y:.3f}" for x, y in pts)
+        st = f' style="fill:{fill}"' if fill else ""
+        self.add(f'<{tag} points="{p}" class="{c}"{st}/>')
+
+    def rect(self, x, y, w, h, c="k", rx=0, fill=None):
+        st = f' style="fill:{fill}"' if fill else ""
+        r = f' rx="{rx:.3f}"' if rx else ""
+        self.add(f'<rect x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}"{r} class="{c}"{st}/>')
+
+    def circle(self, cx, cy, r, c="k", fill=None):
+        st = f' style="fill:{fill}"' if fill else ""
+        self.add(f'<circle cx="{cx:.3f}" cy="{cy:.3f}" r="{r:.3f}" class="{c}"{st}/>')
+
+    def path(self, d, c="k", fill=None):
+        st = f' style="fill:{fill}"' if fill else ""
+        self.add(f'<path d="{d}" class="{c}"{st}/>')
+
+    def text(self, x, y, s, size=3.0, anchor="start", bold=False, rot=0, color=None, italic=False):
+        a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+        b = ' font-weight="bold"' if bold else ""
+        i = ' font-style="italic"' if italic else ""
+        col = f' style="fill:{color}"' if color else ""
+        tr = f' transform="rotate({rot} {x:.3f} {y:.3f})"' if rot else ""
+        self.add(f'<text x="{x:.3f}" y="{y:.3f}" font-size="{size}"{a}{b}{i}{col}{tr}>{esc(s)}</text>')
+
+    def lines(self, x, y, rows, size=2.8, lh=None, **kw):
+        lh = lh or size * 1.45
+        for i, r in enumerate(rows):
+            if r:
+                bold = r.startswith("**")
+                self.text(x, y + i * lh, r.strip("*"), size, bold=bold, **kw)
+        return y + len(rows) * lh
+
+    def arrow(self, x, y, dx, dy, L=2.5, w=0.55):
+        l = math.hypot(dx, dy) or 1
+        ux, uy = dx / l, dy / l
+        bx, by = x - ux * L, y - uy * L
+        self.poly([(x, y), (bx - uy * w, by + ux * w), (bx + uy * w, by - ux * w)], "d", fill="#000")
+
+    def centermark(self, cx, cy, r):
+        k = r + 1.5
+        self.line(cx - k, cy, cx + k, cy, "c")
+        self.line(cx, cy - k, cx, cy + k, "c")
+
+    # Bemassung: Objektpunkte (x1, yo1), (x2, yo2), Masslinie bei yl
+    def dim_h(self, x1, yo1, x2, yo2, yl, txt, size=2.8):
+        if x1 > x2:
+            x1, yo1, x2, yo2 = x2, yo2, x1, yo1
+        for x, yo in ((x1, yo1), (x2, yo2)):
+            sgn = 1 if yl > yo else -1
+            self.line(x, yo + sgn * 0.8, x, yl + sgn * 1.5, "d")
+        self.line(x1, yl, x2, yl, "d")
+        if x2 - x1 >= 7:
+            self.arrow(x1, yl, -1, 0)
+            self.arrow(x2, yl, 1, 0)
+            self.text((x1 + x2) / 2, yl - 0.8, txt, size, "middle")
+        else:
+            self.line(x1 - 4, yl, x2 + 4, yl, "d")
+            self.arrow(x1, yl, 1, 0)
+            self.arrow(x2, yl, -1, 0)
+            self.text(x2 + 4.5, yl - 0.8, txt, size)
+
+    def dim_v(self, y1, xo1, y2, xo2, xl, txt, size=2.8):
+        if y1 > y2:
+            y1, xo1, y2, xo2 = y2, xo2, y1, xo1
+        for y, xo in ((y1, xo1), (y2, xo2)):
+            sgn = 1 if xl > xo else -1
+            self.line(xo + sgn * 0.8, y, xl + sgn * 1.5, y, "d")
+        self.line(xl, y1, xl, y2, "d")
+        if y2 - y1 >= 7:
+            self.arrow(xl, y1, 0, -1)
+            self.arrow(xl, y2, 0, 1)
+            self.text(xl - 0.8, (y1 + y2) / 2, txt, size, "middle", rot=-90)
+        else:
+            self.line(xl, y1 - 4, xl, y2 + 4, "d")
+            self.arrow(xl, y1, 0, 1)
+            self.arrow(xl, y2, 0, -1)
+            self.text(xl - 0.8, y1 - 4.5, txt, size, "start", rot=-90)
+
+    def leader(self, x, y, tx, ty, txt, size=2.8, anchor="start"):
+        self.arrow(x, y, x - tx, y - ty, 2.2, 0.5)
+        ex = tx + (12 if anchor == "start" else -12) * 0
+        self.line(x, y, tx, ty, "d")
+        w = len(txt) * size * 0.52
+        x2 = tx + w if anchor == "start" else tx - w
+        self.line(tx, ty, x2, ty, "d")
+        self.text(tx if anchor == "start" else x2, ty - 0.8, txt, size)
+
+    def bubble(self, x, y, num, r=2.6):
+        self.circle(x, y, r, "t", fill="#fff")
+        self.text(x, y + 1.05, str(num), 2.9, "middle", bold=True)
+
+    def datum(self, x, y, letter, dx, dy):
+        """Bezugsdreieck (ISO 5459) an Kante bei (x, y), Fahne in Richtung (dx, dy)."""
+        l = math.hypot(dx, dy)
+        ux, uy = dx / l, dy / l
+        w = 1.6
+        self.poly([(x - uy * w, y + ux * w), (x + uy * w, y - ux * w), (x + ux * 2.4, y + uy * 2.4)], "d", fill="#000")
+        bx, by = x + ux * 7, y + uy * 7
+        self.line(x + ux * 2.4, y + uy * 2.4, bx, by, "d")
+        self.rect(bx - 2.6 + ux * 2.6, by - 2.6 + uy * 2.6, 5.2, 5.2, "t", fill="#fff")
+        self.text(bx + ux * 2.6, by + uy * 2.6 + 1.2, letter, 3.4, "middle", bold=True)
+
+    def section_mark(self, x, y, letter, dx, dy):
+        """Schnittverlauf-Ende: dicke Strichmarke + Blickpfeil (dx, dy) + Buchstabe."""
+        self.line(x - (4 if dy else 0), y - (4 if dx else 0), x + (4 if dy else 0), y + (4 if dx else 0), "k")
+        self.line(x, y, x + dx * 6, y + dy * 6, "t")
+        self.arrow(x + dx * 6, y + dy * 6, dx, dy)
+        self.text(x + dx * 9 + (2.5 if dy else 0), y + dy * 9 + 1.3 + (0 if dy else -2.5), letter, 4, "middle", bold=True)
+
+    def table(self, x, y, widths, header, rows, size=2.5, rh=4.6, title=None, wrap=None):
+        """Einfache Tabelle; rows: Listen von Zellen. Gibt Unterkante zurueck."""
+        if title:
+            self.text(x, y - 1.5, title, 3.2, bold=True)
+        tw = sum(widths)
+        allrows = [header] + rows
+        yy = y
+        for i, r in enumerate(allrows):
+            self.rect(x, yy, tw, rh, "t", fill="#eee" if i == 0 else None)
+            xx = x
+            for j, (cw, cell) in enumerate(zip(widths, r)):
+                if j:
+                    self.line(xx, yy, xx, yy + rh, "t")
+                num = j > 0 and isinstance(cell, str) and cell != "" and all(ch in "0123456789,−" for ch in cell)
+                self.text(xx + (cw - 1 if num else 1), yy + rh - 1.35, cell, size,
+                          "end" if num else "start", bold=(i == 0))
+                xx += cw
+            yy += rh
+        return yy
+
+    def frame(self, total):
+        s = []
+        s.append(f'<rect x="20" y="10" width="{PW - 30}" height="{PH - 20}" class="k" style="stroke-width:.7"/>')
+        # Zentriermarken
+        for x, y, x2, y2 in ((PW / 2, 10, PW / 2, 5), (PW / 2, PH - 10, PW / 2, PH - 5),
+                             (20, PH / 2, 13, PH / 2), (PW - 10, PH / 2, PW - 5, PH / 2)):
+            s.append(f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y2}" class="k"/>')
+        # Schriftfeld 180 x 36 (ISO 7200-artig)
+        x0, y0, w, h = PW - 10 - 180, PH - 10 - 36, 180, 36
+        s.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" class="k" style="fill:#fff"/>')
+        cells = [  # x, y, w, h, Bezeichnung, Inhalt, Groesse
+            (0, 0, 110, 12, "Benennung", self.title, 4.6),
+            (110, 0, 70, 12, "Teil / Pos.", self.part or "–", 2.8),
+            (0, 12, 50, 8, "Werkstoff", "Birke-Multiplex 9 mm" if self.key not in ("toleranz", "montage") else "siehe Stückliste", 2.8),
+            (50, 12, 30, 8, "Massstab", self.scale, 3.2),
+            (80, 12, 50, 8, "Allgemeintoleranz", "Blatt 7, Klasse «Holz fein»", 2.6),
+            (130, 12, 50, 8, "Masse in", "mm", 3.2),
+            (0, 20, 50, 8, "Projekt", "Einot Musikbox", 3.0),
+            (50, 20, 40, 8, "Datum", DATUM, 3.0),
+            (90, 20, 40, 8, "Gezeichnet", "Claude / gen_zeichnung.py", 2.4),
+            (130, 20, 50, 8, "Zeichnungs-Nr.", f"EIN-GEH-{self.nr:02d}", 3.2),
+            (0, 28, 130, 8, "Quelle", "hardware/gehaeuse/gen_gehaeuse.py – nicht von Hand ändern", 2.6),
+            (130, 28, 50, 8, "Blatt", f"{self.nr} / {total}", 3.4),
+        ]
+        for cx, cy, cw, ch, lab, val, fs in cells:
+            s.append(f'<rect x="{x0 + cx}" y="{y0 + cy}" width="{cw}" height="{ch}" class="t"/>')
+            s.append(f'<text x="{x0 + cx + 1}" y="{y0 + cy + 2.4}" font-size="1.9" style="fill:#555">{esc(lab)}</text>')
+            bold = ' font-weight="bold"' if lab == "Benennung" else ""
+            s.append(f'<text x="{x0 + cx + 1.5}" y="{y0 + cy + ch - 1.6}" font-size="{fs}"{bold}>{esc(val)}</text>')
+        # Projektionssymbol Methode 1 (europaeisch)
+        px, py = x0 + 160, y0 + 5.6
+        s.append(f'<g transform="translate({px} {py})"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/>'
+                 f'<circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/>'
+                 f'<line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>')
+        return s
+
+    def svg(self, total):
+        body = "\n".join(self.frame(total) + self.e)
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW}mm" height="{PH}mm" viewBox="0 0 {PW} {PH}">\n'
+                f'<style>{STYLE}</style>\n{DEFS}\n<rect width="100%" height="100%" fill="#fff"/>\n{body}\n</svg>\n')
+
+
+def view(ox, oy, s=1.0):
+    """Lokale Koordinaten (u nach rechts, v nach oben) -> Blatt."""
+    return lambda u, v: (ox + u * s, oy - v * s)
+
+
+def grain(sh, x, y, L=24, vertical=False, txt="Faserrichtung Deckfurnier"):
+    if vertical:
+        sh.line(x, y - L / 2, x, y + L / 2, "d")
+        sh.arrow(x, y - L / 2, 0, -1, 2, 0.6)
+        sh.arrow(x, y + L / 2, 0, 1, 2, 0.6)
+        sh.text(x - 1.2, y, txt, 2.2, "middle", rot=-90, italic=True)
+    else:
+        sh.line(x - L / 2, y, x + L / 2, y, "d")
+        sh.arrow(x - L / 2, y, -1, 0, 2, 0.6)
+        sh.arrow(x + L / 2, y, 1, 0, 2, 0.6)
+        sh.text(x, y - 1.2, txt, 2.2, "middle", italic=True)
+
+
+# ---------------------------------------------------------------- Platten-Features
+def short(label):
+    s = label.split(" Ø")[0].split(", ")[0]
+    s = s.replace(" (optional)", "").replace(" versenkt", "")
+    return "Platinenbolzen M3" if s.startswith("M3 Senkkopf") else s
+
+
+def feature_rows(p):
+    """Bohrtabelle: eine Zeile pro Lage, Lochbilder (Gitter, LED) als je eine Zeile."""
+    rows, marks = [], []
+    feats = p.features
+    grid = [f for f in feats if f["label"].startswith("Gitter")]
+    leds = [f for f in feats if f["label"].startswith("LED")]
+    through_at = {(f["u"], f["v"]) for f in feats if "pocket" not in f}
+    for f in feats:
+        if f in grid or f in leds:
+            continue
+        side = f.get("pocket", "durch")
+        typ = f["type"]
+        tol, tool = "Lage ±0,5", ""
+        if typ == "falz":
+            mass = f"{n(f['w'])} × {n(f['h'])}"
+            x = 0 if f["edge"] == "links" else p.w - f["w"]
+            X, Y = n(x), "0"
+            tiefe = n(f["depth"])
+            tool, tol = "Kreissäge/Falzfräser", "B +0,2/0 · T ±0,2"
+            bez = f"Falz {f['edge']} (von aussen)"
+            anchor = (f["u"], p.h * 0.62)
+        else:
+            X, Y = n(f["u"]), n(f["v"])
+            anchor = (f["u"], f["v"])
+            if typ == "circle":
+                d = f["d"]
+                mass = f"Ø{n(d)}"
+                if "3,5x25" in f["label"]:
+                    mass, tool = "Ø4 · Senkung 90° Ø7,5", "Holzbohrer + Senker"
+                elif "M3" in f["label"]:
+                    mass, tool = "Ø3,4 · Senkung 90° Ø6,5", "Holzbohrer + Senker"
+                elif d >= 14:
+                    tool = f"Forstner Ø{n(d)}"
+                else:
+                    tool = f"Holzbohrer Ø{n(d)}"
+                tol += " · Ø +0,3/0" if side == "durch" else ""
+                if f["label"].startswith("Mulde"):
+                    tol = "Ø +1/0 · T ±0,3"
+            else:
+                mass = f"{n(f['w'])} × {n(f['h'])} R{n(f['r'])}"
+                tool = "Oberfräse" if side != "durch" else "vorbohren + Feile"
+                tol += " · +0,3/0" if side == "durch" else ""
+            tiefe = "durch" if side == "durch" else n(f["depth"])
+            if side != "durch" and not f["label"].startswith("Mulde"):
+                tol = "T ±0,3" + (" · koax." if (f["u"], f["v"]) in through_at else " · Lage ±0,5")
+            bez = short(f["label"])
+        xin = n(p.w - (x if typ == "falz" else f["u"]) - (f["w"] if typ == "falz" else 0)) if side == "innen" else ""
+        rows.append([bez, X, Y, xin, mass, tiefe, "aussen" if side == "durch" else side, tool, tol])
+        conc = side != "durch" and (f["u"], f["v"]) in through_at
+        marks.append((anchor, f, conc))
+    if grid:
+        g0 = grid[len(grid) // 2]
+        cx, cv = W / 2, G.SPK_Z
+        rows.append([f"Lochbild Gitter, {len(grid)} Bohrungen", n(cx), n(cv), "", "Ø4, Dreieckraster 6,5",
+                     "durch", "aussen", "Holzbohrer Ø4", "Raster ±0,3"])
+        marks.append(((cx + 3.25, cv + 0), {"type": "circle", "d": 4}, False))
+    if leds:
+        rows.append([f"Lochkreis LED, {len(leds)} Bohrungen", n(W / 2), n(G.SPK_Z), "",
+                     f"Ø5, TK Ø{n(2 * G.RING_LED_R)}, 7,5°+n·15°", "durch", "aussen", "Holzbohrer Ø5",
+                     "TK ±0,3"])
+        f0 = leds[0]
+        marks.append(((f0["u"], f0["v"]), f0, False))
+    for i, r in enumerate(rows):
+        r.insert(0, str(i + 1))
+    return rows, marks
+
+
+def draw_panel(sh, p, V, s=1.0, show_bubbles=True, hidden=True):
+    x0, y1 = V(0, 0)
+    x1, y0 = V(p.w, p.h)
+    sh.rect(x0, y0, x1 - x0, y1 - y0, "k")
+    for f in p.features:
+        inner = f.get("pocket") == "innen"
+        if inner and not hidden:
+            continue
+        c = "h" if inner else ("k" if "pocket" not in f else "k")
+        if f["type"] == "falz":
+            u0 = f["u"] - f["w"] / 2
+            ax, ay = V(u0, p.h)
+            sh.rect(ax, ay, f["w"] * s, p.h * s, "h")
+            continue
+        cx, cy = V(f["u"], f["v"])
+        if f["type"] == "circle":
+            sh.circle(cx, cy, f["d"] / 2 * s, c if f["d"] > 4.5 or inner else "t")
+            if "pocket" not in f and f["d"] > 5:
+                sh.centermark(cx, cy, f["d"] / 2 * s)
+        else:
+            w, h, r = f["w"] * s, f["h"] * s, f["r"] * s
+            sh.rect(cx - w / 2, cy - h / 2, w, h, c, rx=r)
+            if "pocket" not in f:
+                sh.centermark(cx, cy, max(w, h) / 2)
+
+
+def place_bubbles(sh, p, V, marks, s=1.0):
+    for i, (anchor, f, conc) in enumerate(marks):
+        cx, cy = V(*anchor)
+        if f["type"] == "falz":
+            bx = cx + (6 if f["edge"] == "links" else -6)
+            sh.line(cx, cy, bx, cy, "d")
+            sh.bubble(bx + (2.6 if f["edge"] == "links" else -2.6), cy, i + 1)
+            continue
+        r = (f.get("d") or max(f.get("w", 4), f.get("h", 4))) / 2 * s
+        ang = math.radians(135 if conc else 45)
+        ex, ey = cx + math.cos(ang) * r, cy - math.sin(ang) * r
+        bx, by = cx + math.cos(ang) * (r + 5.5), cy - math.sin(ang) * (r + 5.5)
+        sh.line(ex, ey, bx, by, "d")
+        sh.bubble(bx + math.cos(ang) * 2.6, by - math.sin(ang) * 2.6, i + 1)
+
+
+HOLE_W = [7, 40, 11, 11, 11, 29, 10, 11, 24, 28]
+HOLE_H = ["Nr", "Bezeichnung", "X", "Y", "X innen", "Mass", "Tiefe", "Seite", "Werkzeug", "Toleranz"]
+
+
+def hole_table(sh, p, x, y):
+    rows, marks = feature_rows(p)
+    yb = sh.table(x, y, HOLE_W, HOLE_H, rows, size=2.1, rh=4.4, title=f"Bearbeitungstabelle {p.name}")
+    yb = sh.lines(x, yb + 4, [
+        "X/Y: Mittelpunkt ab Bezugskanten A (unten) und B (links), Teil VON AUSSEN gesehen.",
+        "«X innen»: dasselbe Mass von der Innenseite her gemessen (Teil umgedreht, Kante B rechts).",
+        "«koax.»: Tasche mittig auf der Durchgangsbohrung. Erst die Durchgangsbohrung (oder Ø2-Pilot) von",
+        "aussen bohren, dann von innen auf diesen Mittelpunkt ansenken – so liegen beide sicher übereinander.",
+    ], 2.3)
+    return rows, marks, yb
+
+
+def wall_section(sh, p, x0, ys_out, s, letter, cut_v):
+    """Schnitt durch eine Wand (Aufsicht von oben), Aussenseite unten."""
+    def P(u, t):
+        return (x0 + u * s, ys_out - t * s)
+    fl = [f for f in p.features if f["type"] == "falz"]
+    lw = next((f["w"] for f in fl if f["edge"] == "links"), 0)
+    rw = next((f["w"] for f in fl if f["edge"] == "rechts"), 0)
+    ft = fl[0]["depth"] if fl else 0
+    pts = [P(0, 0), P(p.w, 0)]
+    if rw:
+        pts += [P(p.w, T - ft), P(p.w - rw, T - ft), P(p.w - rw, T)]
+    else:
+        pts += [P(p.w, T)]
+    if lw:
+        pts += [P(lw, T), P(lw, T - ft), P(0, T - ft)]
+    else:
+        pts += [P(0, T)]
+    # Taschen/Bohrungen, die vom Schnitt getroffen werden
+    sh.poly(pts, "sec", fill="url(#h45)")
+    sh.text(x0 + p.w * s / 2, ys_out + 4, "aussen", 2.4, "middle", italic=True)
+    sh.text(x0 + p.w * s / 2, ys_out - T * s - 1.5, "innen", 2.4, "middle", italic=True)
+    sh.text(x0 - 2, ys_out - T * s / 2 + 1.5, f"{letter}–{letter}", 4, "end", bold=True)
+    return P
+
+
+# ---------------------------------------------------------------- Blaetter
+def sheet_overview(panels, total):
+    sh = Sheet(1, "zusammenbau", "Gehäuse Musikbox – Zusammenbau", "1:2", "Baugruppe, Pos. 1–11")
+    s = 0.5
+    # Vorderansicht
+    ox, oy = 50.0, 128.0
+    V = view(ox, oy, s)
+    sh.text(ox, 22, "Vorderansicht", 3.5, bold=True)
+    x0, y0 = V(0, H)
+    x1, y1 = V(W, 0)
+    rr = R_DECKEL * s
+    sh.path(f"M{x0:.2f} {y1:.2f}V{y0 + rr:.2f}A{rr} {rr} 0 0 1 {x0 + rr:.2f} {y0:.2f}H{x1 - rr:.2f}"
+            f"A{rr} {rr} 0 0 1 {x1:.2f} {y0 + rr:.2f}V{y1:.2f}Z", "k")
+    xa, ya = V(0, H - T)
+    sh.line(xa, ya, x1, ya, "t")
+    front = panels["front"]
+    for f in front.features:
+        if f.get("pocket") or f["label"].startswith("Gitter"):
+            continue
+        cx, cy = V(f["u"], f["v"])
+        sh.circle(cx, cy, f["d"] / 2 * s, "t")
+    cx, cy = V(W / 2, G.SPK_Z)
+    sh.circle(cx, cy, 22 * s, "t")
+    sh.text(cx, cy + 1, "Gitter", 2.2, "middle")
+    sh.centermark(cx, cy, 33 * s)
+    for fx, fy in G.FEET:
+        if fy < 0:
+            u = fx + W / 2
+            a, b = V(u - 7.5, 0)
+            sh.rect(a, b, 15 * s, 4 * s, "t")
+    sh.dim_h(x0, y0 + rr, x1, y0 + rr, y0 - 8, "170 ±0,3")
+    sh.dim_v(y0, x0, y1, x0, x0 - 10, "140 ±0,5")
+    sh.dim_v(y0, x1, ya, x1, x1 + 6, "9")
+    sh.dim_v(ya, x1, y1, x1, x1 + 6, "131 ±0,2")
+    sh.leader(x0 + rr * 0.3, y0 + rr * 0.3, x0 + 14, y0 - 3, f"R{n(R_DECKEL)} rundum", 2.5)
+    sh.text(x0, y1 + 9, "+ 4 Gummifüsse Ø15 × 4", 2.4)
+    # Seitenansicht von links (rechts von der Vorderansicht)
+    ox2 = 175.0
+    V2 = view(ox2, oy, s)
+    sh.text(ox2, 22, "Seitenansicht von links", 3.5, bold=True)
+    a0, b0 = V2(0, H)
+    a1, b1 = V2(D, 0)
+    sh.path(f"M{a0:.2f} {b1:.2f}V{b0 + rr:.2f}A{rr} {rr} 0 0 1 {a0 + rr:.2f} {b0:.2f}H{a1 - rr:.2f}"
+            f"A{rr} {rr} 0 0 1 {a1:.2f} {b0 + rr:.2f}V{b1:.2f}Z", "k")
+    _, yd = V2(0, H - T)
+    sh.line(a0, yd, a1, yd, "t")
+    rf = (T - FALZ_T) * s
+    sh.line(a0 + rf, yd, a0 + rf, b1, "t")
+    sh.line(a1 - rf, yd, a1 - rf, b1, "t")
+    sh.dim_h(a0, b0 + rr, a1, b0 + rr, b0 - 8, "170 ±0,5")
+    sh.dim_h(a0 + rf, b1, a1 - rf, b1, b1 + 11, f"{n(SIDE_L)} (Seite)")
+    sh.dim_h(a0, b1, a0 + rf, b1, b1 + 5, n(T - FALZ_T), 2.4)
+    sh.text(a0 + 2, b0 + 3.5 + 9 * s, "vorne", 2.2, italic=True)
+    sh.text(a1 - 2, b0 + 3.5 + 9 * s, "hinten", 2.2, "end", italic=True)
+    # Draufsicht (unter der Vorderansicht)
+    oy3 = 245.0
+    V3 = view(ox, oy3, s)
+    sh.text(ox, 153, "Draufsicht", 3.5, bold=True)
+    c0, d0 = V3(0, D)
+    c1, d1 = V3(W, 0)
+    sh.rect(c0, d0, c1 - c0, d1 - d0, "k", rx=R_KANTE * s)
+    sh.rect(c0 + rr, d0 + rr, c1 - c0 - 2 * rr, d1 - d0 - 2 * rr, "t", rx=0.5)
+    top = panels["deckel"]
+    for f in top.features:
+        if f.get("pocket") == "innen":
+            continue
+        cx, cy = V3(f["u"], f["v"])
+        sh.circle(cx, cy, f["d"] / 2 * s, "k" if f["d"] > 10 else "t")
+    sh.dim_v(d0, c1, d1, c1, c1 + 8, "170 ±0,3")
+    sh.text((c0 + c1) / 2, d1 + 4, "vorne", 2.2, "middle", italic=True)
+    # Schnitt A-A (waagrecht bei z = 100), rechts unten
+    ox4 = 175.0
+    V4 = view(ox4 + W / 2 * s, oy3 - D / 2 * s, s)    # Ursprung = Boxmitte
+    sh.text(ox4, 153, "Schnitt A–A (z = 100)", 3.5, bold=True)
+
+    def wall(x0_, y0_, x1_, y1_, pat):
+        a, b = V4(x0_, y1_)
+        c, d = V4(x1_, y0_)
+        sh.rect(a, b, c - a, d - b, "sec", fill=f"url(#{pat})")
+    r = T - FALZ_T
+    # Front/Rueckwand als L-Profil (Polygon), Seiten als Rechteck
+    for sgn in (-1, 1):
+        yo, yr, yi = sgn * D / 2, sgn * (D / 2 - r), sgn * YI
+        pts = [(-W / 2, yo), (W / 2, yo), (W / 2, yr), (XI, yr), (XI, yi), (-XI, yi), (-XI, yr), (-W / 2, yr)]
+        sh.poly([V4(x, y) for x, y in pts], "sec", fill="url(#h45)")
+        wall(-W / 2, -SIDE_L / 2, -XI, SIDE_L / 2, "h135") if sgn < 0 else wall(XI, -SIDE_L / 2, W / 2, SIDE_L / 2, "h135")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            xa_, ya_ = sx * XI, sy * YI
+            xb_, yb_ = sx * (XI - POST), sy * (YI - POST)
+            wall(min(xa_, xb_), min(ya_, yb_), max(xa_, xb_), max(ya_, yb_), "hx")
+    q0 = V4(-W / 2, -D / 2)
+    # Detailkreis Z
+    zc = V4(-W / 2 + 10, -D / 2 + 10)
+    sh.circle(zc[0], zc[1], 9, "t")
+    sh.text(zc[0] + 9, zc[1] + 9, "Z", 4, bold=True)
+    sh.dim_h(*V4(-XI, -YI), *V4(XI, -YI), V4(0, -YI)[1] - 10, "152 innen")
+    sh.text(V4(0, -D / 2)[0], V4(0, -D / 2)[1] + 5, "vorne", 2.2, "middle", italic=True)
+    # Schnittmarken A in der Vorderansicht
+    ya_ = V(0, 100)[1]
+    sh.section_mark(x0 - 4, ya_, "A", 0, 1)
+    sh.section_mark(x1 + 4, ya_, "A", 0, 1)
+
+    # Detail Z 3:1 (Ecke vorne links, Aufsicht)
+    s5 = 3.0
+    ox5, oy5 = 285.0, 112.0           # Blattpunkt der Aussenecke
+    V5 = lambda x, y: (ox5 + (x + W / 2) * s5, oy5 - (y + D / 2) * s5)
+    sh.text(265, 22, "Detail Z  3:1 – Eckverbindung mit Falz (Aufsicht)", 3.5, bold=True)
+    L5 = 26.0
+    # Front (L-Profil, abgeschnitten)
+    pts = [(-W / 2, -D / 2), (-W / 2 + L5, -D / 2), (-W / 2 + L5, -YI), (-XI, -YI), (-XI, -D / 2 + r), (-W / 2, -D / 2 + r)]
+    sh.poly([V5(x, y) for x, y in pts], "sec", fill="url(#h45)")
+    # Seite
+    pts = [(-W / 2, -D / 2 + r), (-XI, -D / 2 + r), (-XI, -D / 2 + L5), (-W / 2, -D / 2 + L5)]
+    sh.poly([V5(x, y) for x, y in pts], "sec", fill="url(#h135)")
+    # Eckleiste mit Fase in der Ecke
+    pts = [(-XI + FASE, -YI), (-XI + POST, -YI), (-XI + POST, -YI + POST), (-XI, -YI + POST), (-XI, -YI + FASE)]
+    sh.poly([V5(x, y) for x, y in pts], "sec", fill="url(#hx)")
+    # Bruchkanten (Freihandlinie)
+    for (xa_, ya_), (xb_, yb_) in (((-W / 2 + L5, -D / 2), (-W / 2 + L5, -YI)), ((-W / 2, -D / 2 + L5), (-XI, -D / 2 + L5))):
+        pa, pb = V5(xa_, ya_), V5(xb_, yb_)
+        sh.path(f"M{pa[0]:.2f} {pa[1]:.2f}Q{(pa[0] + pb[0]) / 2 + 2:.2f} {(pa[1] + pb[1]) / 2 + 2:.2f} {pb[0]:.2f} {pb[1]:.2f}", "t")
+    # Leimfuge-Hinweis + Radius aussen
+    a, b = V5(-W / 2, -D / 2)
+    sh.leader(a + 0.6, b - 0.6, a - 12, b - 30, f"R{n(R_KANTE)}", 2.4)
+    # Masse
+    pA, pB = V5(-W / 2, -D / 2), V5(-XI, -D / 2)
+    sh.dim_h(pA[0], pA[1], pB[0], pB[1], pA[1] + 8, f"{n(FALZ_B)} +0,2/0 (= Ist-Dicke Seite)", 2.5)
+    p1, p2 = V5(-W / 2 + L5, -D / 2), V5(-W / 2 + L5, -D / 2 + r)
+    sh.dim_v(p1[1], p1[0], p2[1], p2[0], p1[0] + 7, f"{n(r)} Rest", 2.6)
+    p3 = V5(-W / 2 + L5, -YI)
+    sh.dim_v(p2[1], p2[0], p3[1], p3[0], p1[0] + 7, f"{n(FALZ_T)} ±0,2", 2.6)
+    sh.dim_v(p1[1], p1[0], p3[1], p3[0], p1[0] + 16, f"{n(T)}", 2.6)
+    q1, q2 = V5(-XI, -YI + POST), V5(-XI + POST, -YI + POST)
+    sh.dim_h(q1[0], q1[1], q2[0], q2[1], q1[1] - 7, f"{n(POST)} × {n(POST)}", 2.6)
+    f1 = V5(-XI + FASE / 2, -YI + FASE / 2)
+    sh.leader(f1[0], f1[1], q2[0] + 6, q2[1] + 6, f"Fase {n(FASE)}×45°", 2.4)
+    s1 = V5(-W / 2 + T / 2, -D / 2 + L5 - 4)
+    sh.text(s1[0], s1[1], "Pos. 4", 2.6, "middle", bold=True)
+    s2 = V5(-W / 2 + L5 - 5, -D / 2 + r / 2)
+    sh.text(s2[0], s2[1] + 1, "Pos. 2", 2.6, "middle", bold=True)
+    s3 = V5(-XI + POST * 0.6, -YI + POST * 0.55)
+    sh.text(s3[0], s3[1] + 1, "Pos. 6", 2.6, "middle", bold=True)
+    sh.lines(265, 134, [
+        "Die Seite steckt im Falz der Front: der Falz gibt die Lage vor,",
+        "die Ecke wird beim Verleimen von selbst winklig und bündig.",
+        "Falzbreite auf die gemessene Dicke der Seite einstellen (Probeschnitt",
+        "im Reststück). Seite aussen bündig, innen darf 0–0,2 Luft bleiben.",
+    ], 2.4)
+
+    # Stueckliste
+    st = [
+        ["1", "1", "Deckel", "170 × 170 × 9", "Birke-MPX", "5"],
+        ["2", "1", "Front", "170 × 131 × 9", "Birke-MPX", "2"],
+        ["3", "1", "Rückwand", "170 × 131 × 9", "Birke-MPX", "3"],
+        ["4", "2", "Seite", f"{n(SIDE_L)} × 131 × 9", "Birke-MPX", "4"],
+        ["5", "1", "Boden", f"{n(panels['boden'].w)} × {n(panels['boden'].h)} × 9", "Birke-MPX", "6"],
+        ["6", "4", "Eckleiste", f"{n(POST_L)} × 12 × 12", "Buche", "4"],
+        ["7", "4", "Spanplattenschraube Senkkopf", "3,5 × 25", "Stahl verz.", "–"],
+        ["8", "4", "Senkschraube + Bolzen M3", "M3 × 12 / 10", "Stahl/Messing", "–"],
+        ["9", "4", "Distanzhülse + Schraube", "10 / 2,5 × 18", "PA / Stahl", "–"],
+        ["10", "4", "Gummifuss selbstklebend", "Ø15 × 4", "Gummi", "6"],
+        ["11", "–", "Holzleim", "D3", "PVAc", "–"],
+    ]
+    yb = sh.table(265, 166, [8, 8, 52, 30, 26, 10], ["Pos", "Stk", "Benennung", "Abmessung", "Werkstoff", "Bl."],
+                  st, size=2.35, rh=4.3, title="Stückliste")
+    sh.lines(265, yb + 4.5, [
+        "Multiplex: Birke BB/BB, 9 mm. Ist-Dicke vor dem Zuschnitt messen (typ. 8,8–9,2):",
+        "abweichend → T in gen_gehaeuse.py setzen und neu erzeugen (Blatt 7, Tabelle Ist-Dicke).",
+        "Kanten: aussen gebrochen 0,5, wo nicht anders angegeben. Oberfläche: speichelfest (EN 71-3).",
+    ], 2.3)
+    return sh
+
+
+def sheet_wall(p, nr, pos, total):
+    sh = Sheet(nr, p.key, f"{p.name}", "1:1", f"Pos. {pos}, 1 Stück")
+    x0, ybot = 45.0, 236.0
+    V = view(x0, ybot)
+    sh.text(x0, 22, f"{p.name} – Ansicht von aussen", 3.5, bold=True)
+    draw_panel(sh, p, V)
+    rows, marks, yb = hole_table(sh, p, 228, 26)
+    place_bubbles(sh, p, V, marks)
+    xa, ya = V(0, 0)
+    xb, yt = V(p.w, p.h)
+    sh.dim_h(xa, ya, xb, ya, ya + 9, f"{n(p.w)} ±0,3")
+    sh.dim_v(yt, xa, ya, xa, xa - 10, f"{n(p.h)} ±0,2 *")
+    # Falzmasse in der Ansicht
+    sh.dim_h(xa, ya, xa + FALZ_B, ya, ya + 4.5, f"{n(FALZ_B)}", 2.4)
+    sh.datum(xa + p.w * 0.3, ya, "A", 0, 1)
+    sh.datum(xa, ya - p.h * 0.25, "B", -1, 0)
+    # Schnitt B-B bei v = 120
+    cut = 120.0
+    yc = V(0, cut)[1]
+    sh.section_mark(xa - 4, yc, "B", 0, -1)
+    sh.section_mark(xb + 4, yc, "B", 0, -1)
+    ys_out = yt - 12
+    wall_section(sh, p, x0, ys_out, 1.0, "B", cut)
+    sh.text(x0, ys_out - T - 7, f"Schnitt B–B (bei Y = {n(cut)})", 3.0, bold=True)
+    grain(sh, x0 + p.w / 2, yt + 12)
+    # Detail Y 4:1 des linken Falzes
+    s = 4.0
+    dx, dy = 250.0, yb + 22 + T * 4.0
+    sh.text(228, yb + 9, "Detail Y  4:1 – Falz (Schnitt B–B, linkes Ende)", 3.2, bold=True)
+    L = 22.0
+    P = lambda u, t: (dx + u * s, dy - t * s)
+    pts = [P(0, 0), P(L, 0), P(L, T), P(FALZ_B, T), P(FALZ_B, T - FALZ_T), P(0, T - FALZ_T)]
+    sh.poly(pts, "sec", fill="url(#h45)")
+    a, b = P(L, 0), P(L, T)
+    sh.path(f"M{a[0]:.2f} {a[1]:.2f}Q{a[0] + 3:.2f} {(a[1] + b[1]) / 2:.2f} {b[0]:.2f} {b[1]:.2f}", "t")
+    sh.dim_h(*P(0, T - FALZ_T), *P(FALZ_B, T), P(0, T)[1] - 6, f"{n(FALZ_B)} +0,2/0 = Ist-Dicke Seite", 2.5)
+    sh.dim_v(P(0, T)[1], P(FALZ_B, T)[0], P(0, T - FALZ_T)[1], P(0, T - FALZ_T)[0], dx - 6, f"{n(FALZ_T)} ±0,2", 2.5)
+    sh.dim_v(P(0, T - FALZ_T)[1], P(0, 0)[0], P(0, 0)[1], P(0, 0)[0], dx - 6, f"{n(T - FALZ_T)}", 2.5)
+    sh.dim_v(P(L, T)[1], P(L, T)[0], P(L, 0)[1], P(L, 0)[0], P(L, 0)[0] + 8, f"{n(T)} (Ist)", 2.5)
+    sh.text(P(L / 2, 0)[0] + 10, P(0, 0)[1] + 4, "aussen", 2.3, italic=True)
+    sh.text(P(L / 2, 0)[0] + 10, P(0, T)[1] - 1.5, "innen", 2.3, italic=True)
+    ny = P(0, 0)[1] + 12
+    note = [
+        "**Hinweise",
+        "* Front, Rückwand und beide Seiten in EINEM Anschlag auf Höhe schneiden",
+        "  (untereinander ≤ 0,1 mm), sonst liegt der Deckel nicht satt auf.",
+        "Falz: Tischkreissäge (2 Schnitte, Probeschnitt im Reststück) oder Oberfräse",
+        "mit Falzfräser und Anschlag. Falz über die ganze Höhe, beide senkrechten Kanten.",
+        "Bohren immer mit Opferbrett unter dem Teil (keine Ausrisse aussen).",
+        "Gestrichelt = von innen, nicht durchbohren. Kreise mit Ziffer → Tabelle.",
+    ]
+    if p.key == "front":
+        note.append("Lautsprecher und LED-Ring zentrisch auf Mitte Gitter (X 85 / Y 68).")
+    else:
+        note.append("Taschen 6 tief: Restwand 3 mm, damit USB-C-Stecker und Karte reichen.")
+    sh.lines(228, ny, note, 2.4)
+    return sh
+
+
+def sheet_sides(total):
+    sh = Sheet(4, "seite", "Seiten und Eckleisten", "1:1", "Pos. 4 (2×), Pos. 6 (4×)")
+    x0, ybot = 45.0, 236.0
+    V = view(x0, ybot)
+    sh.text(x0, 22, "Pos. 4  Seite links / rechts (2 ×, gleich) – keine Bohrungen", 3.5, bold=True)
+    xa, ya = V(0, 0)
+    xb, yt = V(SIDE_L, H - T)
+    sh.rect(xa, yt, xb - xa, ya - yt, "k")
+    sh.dim_h(xa, ya, xb, ya, ya + 9, f"{n(SIDE_L)} ±0,2")
+    sh.dim_v(yt, xa, ya, xa, xa - 10, f"{n(H - T)} ±0,2 *")
+    grain(sh, (xa + xb) / 2, (ya + yt) / 2)
+    # Schnitt (Dicke)
+    sh.rect(xa, yt - 20, xb - xa, T, "sec", fill="url(#h135)")
+    sh.text(xa, yt - 24, "Draufsicht Kante", 2.8, bold=True)
+    sh.dim_v(yt - 20, xb, yt - 20 + T, xb, xb + 6, f"{n(T)} Ist", 2.5)
+    sh.lines(xa, 150, [], 2.4)
+    # Eckleiste
+    ex, ey = 240.0, 60.0
+    s = 1.0
+    sh.text(228, 22, "Pos. 6  Eckleiste (4 ×), Buche 12 × 12", 3.5, bold=True)
+    sh.rect(ex, ey, POST, POST_L, "k")
+    sh.line(ex + FASE, ey, ex + FASE, ey + POST_L, "t")
+    sh.dim_v(ey, ex, ey + POST_L, ex, ex - 8, f"{n(POST_L)} 0/−0,3")
+    sh.dim_h(ex, ey + POST_L, ex + POST, ey + POST_L, ey + POST_L + 8, n(POST))
+    sh.text(ex + POST + 3, ey + 4, "oben: bündig mit Oberkante Wände", 2.4)
+    sh.text(ex + POST + 3, ey + POST_L - 1, f"unten: endet {n(T)} über Unterkante (Boden)", 2.4)
+    # Querschnitt 4:1
+    s4 = 4.0
+    qx, qy = 330.0, 70.0
+    sh.text(310, 50, "Querschnitt 4:1", 3.0, bold=True)
+    pts = [(FASE, 0), (POST, 0), (POST, POST), (0, POST), (0, FASE)]
+    sh.poly([(qx + u * s4, qy + v * s4) for u, v in pts], "sec", fill="url(#hx)")
+    sh.dim_h(qx, qy + POST * s4, qx + POST * s4, qy + POST * s4, qy + POST * s4 + 8, f"{n(POST)} ±0,2", 2.6)
+    sh.dim_v(qy, qx + POST * s4, qy + POST * s4, qx + POST * s4, qx + POST * s4 + 8, f"{n(POST)} ±0,2", 2.6)
+    sh.leader(qx + FASE * s4 / 2, qy + FASE * s4 / 2, qx - 6, qy - 8, f"Fase {n(FASE)}×45°", 2.6)
+    sh.text(qx - 2, qy + POST * s4 + 18, "Fase zeigt in die Gehäuseecke (Platz für Leim", 2.4)
+    sh.text(qx - 2, qy + POST * s4 + 21.5, "und Falzkante); die zwei Flächen daneben werden verleimt.", 2.4)
+    sh.lines(228, 205, [
+        "**Hinweise",
+        "* Wandhöhe für Front, Rückwand und Seiten im selben Anschlag schneiden.",
+        "Die Seiten haben keine Bearbeitung: Länge = Aussentiefe − 2 × Restdicke am Falz",
+        f"= {n(D)} − 2 × {n(T - FALZ_T)} = {n(SIDE_L)}. Mit anderer Ist-Dicke Blatt 7 beachten.",
+        "Seiten nach dem Falzen zuschneiden und im Falz probestecken (Trockenprobe).",
+        "Eckleisten: gerade Enden (Kappsäge/Gehrungslade), Länge alle 4 gleich.",
+        "Buche statt Kiefer: die Bodenschrauben sitzen im Hirnholz und halten in Buche",
+        "auch nach mehrmaligem Öffnen. Vorbohren Ø2,5 × 20 tief, mittig (6 / 6).",
+        "Einleimen siehe Blatt 8, Schritt 6 (Boden als Anschlag).",
+    ], 2.4)
+    return sh
+
+
+def sheet_top(p, total):
+    sh = Sheet(5, "deckel", "Deckel", "1:1", "Pos. 1, 1 Stück")
+    x0, ybot = 40.0, 240.0
+    V = view(x0, ybot)
+    sh.text(x0, 22, "Deckel – Ansicht von oben (aussen)", 3.5, bold=True)
+    draw_panel(sh, p, V)
+    xa, ya = V(0, 0)
+    xb, yt = V(p.w, p.h)
+    sh.rect(xa + R_DECKEL, yt + R_DECKEL, p.w - 2 * R_DECKEL, p.h - 2 * R_DECKEL, "t", rx=0.5)
+    rows, marks, yb = hole_table(sh, p, 228, 26)
+    place_bubbles(sh, p, V, marks)
+    sh.dim_h(xa, ya, xb, ya, ya + 9, f"{n(p.w)} 0/−0,2 **")
+    sh.dim_v(yt, xb, ya, xb, xb + 9, f"{n(p.h)} 0/−0,2 **")
+    sh.datum(xa + p.w * 0.3, ya, "A", 0, 1)
+    sh.datum(xa, ya - p.h * 0.2, "B", -1, 0)
+    sh.text((xa + xb) / 2, ya + 15, "vorne (Front)", 2.4, "middle", italic=True)
+    # Schnitt C-C durch Mulde
+    cv = G.SPOT[1] + D / 2
+    yc = V(0, cv)[1]
+    sh.section_mark(xa - 4, yc, "C", 0, -1)
+    sh.section_mark(xb + 12, yc, "C", 0, -1)
+    s = 1.0
+    ys_top = 38.0
+    md = G.SPOT_DEPTH
+    mu0, mu1 = W / 2 + G.SPOT[0] - G.SPOT_D / 2, W / 2 + G.SPOT[0] + G.SPOT_D / 2
+    R = R_DECKEL
+    pts = [(0, T)]
+    for i in range(0, 91, 10):
+        a = math.radians(180 - i)
+        pts.append((R + R * math.cos(a), T - R + R * math.sin(a)))
+    pts += [(mu0, T), (mu0, T - md), (mu1, T - md), (mu1, T)]
+    for i in range(90, -1, -10):
+        a = math.radians(i)
+        pts.append((p.w - R + R * math.cos(a), T - R + R * math.sin(a)))
+    pts += [(p.w, 0), (0, 0)]
+    P = lambda u, t: (x0 + u * s, ys_top + (T - t) * s)
+    sh.poly([P(u, t) for u, t in pts], "sec", fill="url(#h45)")
+    sh.text(x0 - 2, ys_top + 6, "C–C", 4, "end", bold=True)
+    sh.dim_h(*P(mu0, T - md), *P(mu1, T - md), ys_top - 8, f"Ø{n(G.SPOT_D)} +1/0", 2.5)
+    sh.leader(*P(mu0 + 4, T - md), P(14, T)[0], ys_top - 2, f"Tiefe {n(md)} ±0,3, Grund eben", 2.4)
+    sh.leader(*P(p.w - R * 0.3, T - R * 0.3), P(p.w - 25, T)[0], ys_top - 8, f"R{n(R)} umlaufend (nach Verleimen)", 2.4)
+    sh.text(x0, ys_top + T + 5, "unten = Leimfläche auf Wänden und Eckleisten (nicht ölen)", 2.3, italic=True)
+    grain(sh, x0 + p.w / 2, ya - 8)
+    sh.lines(228, yb + 6, [
+        "**Hinweise",
+        "** Deckel ZULETZT zuschneiden: Rahmen (Front, Rückwand, Seiten) erst",
+        "   verleimen, Ist-Aussenmass messen, Deckel auf dieses Mass 0/−0,2 schneiden.",
+        "   Bohrlagen gelten ab Mitte: bei anderem Ist-Mass alle X/Y um die halbe",
+        "   Differenz verschieben (Schablone zentrisch auflegen).",
+        "Mulde mit Forstner Ø70 (oder Oberfräse mit Zirkel), Tiefenanschlag 2 mm.",
+        "Erst Mulde, dann Durchgangsbohrungen. Opferbrett unterlegen.",
+        "Vorbohrungen PN5180 (4×) nur von innen, Lage am Modul prüfen.",
+        "Ansenkung Drehgeber von innen koaxial (erst Ø7 durch, dann Ø15 von innen).",
+        f"Kante oben R{n(R_DECKEL)} erst nach dem Aufleimen fräsen/schleifen.",
+    ], 2.4)
+    return sh
+
+
+def sheet_bottom(p, total):
+    sh = Sheet(6, "boden", "Boden", "1:1", "Pos. 5, 1 Stück")
+    x0, ybot = 45.0, 236.0
+    V = view(x0, ybot)
+    sh.text(x0, 22, "Boden – Ansicht von unten (aussen)", 3.5, bold=True)
+    draw_panel(sh, p, V)
+    xa, ya = V(0, 0)
+    xb, yt = V(p.w, p.h)
+    ox = -XI + BODEN_LUFT
+    oy = YI - BODEN_LUFT
+    for fx, fy in G.FEET:
+        cx, cy = V(fx - ox, oy - fy)
+        sh.circle(cx, cy, 7.5, "r")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cx, cy = V(sx * (XI - POST / 2) - ox, oy - sy * (YI - POST / 2))
+            sh.rect(cx - POST / 2, cy - POST / 2, POST, POST, "h")
+    rows, marks, yb = hole_table(sh, p, 228, 26)
+    fr = []
+    for i, (fx, fy) in enumerate(G.FEET):
+        fr.append([str(len(rows) + i + 1), "Gummifuss aufkleben", n(fx - ox), n(oy - fy), "", "Ø15 (Marke)", "—",
+                   "aussen", "—", "±1"])
+    sh.table(228, yb + 4, HOLE_W, HOLE_H, fr, size=2.1, rh=4.4)
+    yb += 4 + 4.4 * (len(fr) + 1)
+    place_bubbles(sh, p, V, marks)
+    for i, (fx, fy) in enumerate(G.FEET):
+        cx, cy = V(fx - ox, oy - fy)
+        sh.bubble(cx, cy, len(rows) + i + 1)
+    sh.dim_h(xa, ya, xb, ya, ya + 9, f"{n(p.w)} ±0,3 ***")
+    sh.dim_v(yt, xa, ya, xa, xa - 10, f"{n(p.h)} ±0,3 ***")
+    sh.datum(xa + p.w * 0.3, ya, "A", 0, 1)
+    sh.datum(xa, ya - p.h * 0.2, "B", -1, 0)
+    sh.text((xa + xb) / 2, yt - 4, "vorne (Front)", 2.4, "middle", italic=True)
+    sh.lines(228, yb + 6, [
+        "**Hinweise",
+        f"*** Boden nach dem Verleimen des Rahmens zuschneiden: Ist-Innenmass − {n(2 * BODEN_LUFT)}",
+        f"    (Luft {n(BODEN_LUFT)} je Seite). Bohrlagen ab Mitte, wie beim Deckel.",
+        "Gestrichelte Quadrate: Lage der Eckleisten (darüber, innen).",
+        "Schraubenlöcher Ø4 durch, aussen 90° senken bis Kopf bündig.",
+        "Eckleisten erst mit eingelegtem Boden anbohren: Ø2,5 durch die",
+        "Bodenbohrung 20 tief vorbohren (Bohrung fluchtet sicher).",
+        "Platinenbolzen M3 × 10 von innen, Senkschraube M3 × 12 von aussen.",
+        "Gummifüsse rot: liegen frei von allen Schraubenköpfen (Wartung ohne Ablösen).",
+        "Orientierung: eine Ecke innen mit «V» (vorne) anzeichnen.",
+    ], 2.4)
+    return sh
+
+
+def sheet_tolerances(panels, total):
+    sh = Sheet(7, "toleranz", "Toleranzen, Passungen und Prüfplan", "–", "alle Positionen")
+    yb = sh.table(30, 28, [62, 38, 80], ["Merkmal", "Toleranz", "Bemerkung"], [
+        ["Zuschnitt Länge/Breite (≤ 200)", "±0,3", "Formatkreissäge / Tischkreissäge mit Anschlag"],
+        ["Gleiche Teile untereinander", "≤ 0,1", "im selben Anschlag schneiden (Wände, Eckleisten)"],
+        ["Winkligkeit Zuschnitt", "≤ 0,3 / 170", "Diagonalen messen, Differenz ≤ 0,4"],
+        ["Bohrungslage (Schablone)", "±0,5", "Körnerpunkt, Bohrständer"],
+        ["Lochkreis / Lochraster", "±0,3", "zusammen mit einer Schablone bohren"],
+        ["Bohrungsdurchmesser", "+0,3 / 0", "Bohrer-Nenngrösse"],
+        ["Taschentiefe", "±0,3", "Tiefenanschlag; Restwand ≥ 3"],
+        ["Falz Breite / Tiefe", "+0,2/0 · ±0,2", "Breite = Ist-Dicke Seite"],
+        ["Unbemasste Masse", "±0,5", "Klasse «Holz fein» (projektintern)"],
+        ["Kanten ohne Angabe", "gebrochen 0,5", "Schleifklotz K120"],
+    ], size=2.4, rh=4.6, title="Allgemeintoleranzen (gelten, wo kein Einzelmass steht)")
+
+    r = T - FALZ_T
+    g = BODEN_LUFT
+    yb2 = sh.table(30, yb + 14, [44, 30, 30, 30, 46], ["Fügestelle", "Innenteil", "Aussenteil", "Spiel", "Folge"], [
+        ["Seite im Falz (Dicke)", f"{n(T)} Ist", f"{n(FALZ_B)} +0,2/0", "0 … 0,2", "aussen bündig, innen Fuge"],
+        ["Seite auf Falzgrund", f"{n(SIDE_L)} ±0,2", "Falzgrund", "über Leim", "Tiefe ±0,4 gesamt"],
+        ["Boden zwischen Wänden", "Innen − 1,0 ±0,2", "Innenmass", f"{n(g)} ±0,1 je S.", "leicht einlegen"],
+        ["Deckel auf Rahmen", "Ist-Aussen 0/−0,2", "Rahmen", "0 … 0,2", "bündig schleifen"],
+        ["Eckleiste ↔ Deckel/Boden", f"{n(POST_L)} 0/−0,3", "Wandhöhe − T", "0 … 0,3", "Leiste kürzer, nie länger"],
+        ["Arcade-Taster Ø24", "Ø23,6–24", "Ø24 +0,3/0", "0 … 0,7", "Mutter klemmt"],
+        ["Drehgeber M7 / Klinke M6", "Ø7 / Ø6", "Ø7 / Ø6,2 +0,3", "0 … 0,5", "Mutter aussen"],
+        ["Kippschalter M6", "Ø6", "Ø6,5 +0,3", "0,5 … 0,8", "Mutter aussen"],
+    ], size=2.4, rh=4.6, title="Passungen an den Fügestellen")
+
+    # Masskette Tiefe
+    s = 1.0
+    kx, ky = 240.0, 40.0
+    sh.text(kx, 24, "Masskette Aussentiefe (Schnitt A–A)", 3.2, bold=True)
+    segs = [(r, "Rest Front"), (SIDE_L, "Seite"), (r, "Rest Rückw.")]
+    x = kx
+    for L, lab in segs:
+        sh.rect(x, ky, L * s * 0.8, 8, "t", fill="#f3e3c8" if lab == "Seite" else "#e0c79c")
+        sh.text(x + L * s * 0.4, ky + 5.3, lab if L > 20 else "", 2.4, "middle")
+        x += L * s * 0.8
+    # Masse
+    xx = kx
+    for L, lab in segs:
+        sh.dim_h(xx, ky + 8, xx + L * 0.8, ky + 8, ky + 14, f"{n(L)} {'±0,2' if L > 20 else '±0,2'}", 2.4)
+        xx += L * 0.8
+    sh.dim_h(kx, ky, kx + D * 0.8, ky, ky - 5, f"{n(D)} = {n(SIDE_L)} + 2 × {n(r)}", 2.5)
+    sh.lines(kx, ky + 24, [
+        "Grösstwerte: 161 ±0,2 und 2 × Restdicke (Ist-Dicke − Falztiefe) ±0,2",
+        "→ Aussentiefe 170 ±0,6 (arithmetisch), ±0,35 (statistisch).",
+        "Die Breite 170 ±0,3 kommt allein aus Front/Rückwand.",
+        "Darum Deckel und Boden ZULETZT nach Ist-Mass zuschneiden:",
+        "die Kette schliesst sich dann am Werkstück, nicht auf dem Papier.",
+    ], 2.4)
+
+    # Ist-Dicken-Tabelle
+    rows = []
+    for t in (8.6, 8.8, 9.0, 9.2, 9.4):
+        hw = H - t
+        rows.append([n(t), n(t), n(t / 2), n(D - t), n(hw), n(2 * (W / 2 - t) - 2 * g), n(hw - t)])
+    yb3 = sh.table(245, ky + 54, [18, 20, 20, 24, 24, 28, 28],
+                   ["Ist-Dicke", "Falzbreite", "Falztiefe", "Seite Länge", "Wandhöhe", "Boden", "Eckleiste"], rows,
+                   size=2.4, rh=4.6, title="Abhängige Masse für gemessene Plattendicke")
+    sh.lines(245, yb3 + 4, [
+        "Aussenmasse 170 × 170 × 140 bleiben fest; Wände, Seiten, Boden, Leisten folgen der Dicke.",
+        "Ist-Dicke an 4 Stellen der Platte messen (Messschieber), Mittelwert nehmen.",
+    ], 2.3)
+
+    # Pruefplan
+    yb4 = sh.table(30, yb2 + 14, [8, 56, 40, 36, 70], ["Nr", "Prüfmerkmal", "Soll", "Prüfmittel", "Zeitpunkt / Massnahme"], [
+        ["P1", "Plattendicke", "9,0 ±0,3 (Ist notieren)", "Messschieber", "vor Zuschnitt → Blatt 7 Tabelle"],
+        ["P2", "Wandhöhe 4 Teile gleich", f"{n(H - T)} ±0,2, Diff. ≤ 0,1", "Messschieber", "nach Zuschnitt; sonst nachschneiden"],
+        ["P3", "Falz Breite/Tiefe", f"{n(FALZ_B)} +0,2/0 · {n(FALZ_T)} ±0,2", "Seite einstecken", "Probeschnitt, dann alle 4 Falze"],
+        ["P4", "Trockenprobe Rahmen", "Seiten bündig, ohne Kraft", "Augenschein, Lineal", "vor dem Leimen"],
+        ["P5", "Rahmen winklig", "Diagonalen innen gleich ≤ 1", "Zollstock / Leiste", "beim Spannen, sofort korrigieren"],
+        ["P6", "Rahmen eben", "kippelfrei auf ebener Platte", "Tischplatte", "beim Spannen"],
+        ["P7", "Ist-Aussen-/Innenmass", "notieren", "Messschieber", "nach dem Aushärten → Deckel, Boden"],
+        ["P8", "Eckleisten Unterkante", f"{n(T)} über Unterkante", "Boden eingelegt", "beim Einleimen (Blatt 8, Schritt 6)"],
+        ["P9", "Deckel bündig", "Überstand ≤ 0,2", "Fingerprobe, Lineal", "nach Verleimen, dann R6 fräsen"],
+        ["P10", "Funktion", "Taster, Drehgeber, Buchsen passen", "Teile einsetzen", "vor dem Ölen"],
+    ], size=2.4, rh=4.6, title="Prüfplan")
+    return sh
+
+
+def sheet_assembly(total):
+    sh = Sheet(8, "montage", "Fertigungs- und Montageablauf", "–", "Baugruppe")
+    col1 = [
+        "**1  Material prüfen",
+        "Platte 9 mm an 4 Stellen messen (P1). Weicht der Mittelwert mehr als 0,1 mm",
+        "von 9,0 ab: T in gen_gehaeuse.py setzen, beide Skripte neu laufen lassen,",
+        "Zeichnungen und Schablonen neu drucken.",
+        "",
+        "**2  Zuschnitt (Blatt 2–4)",
+        "Erst Streifen in Wandhöhe 131 reissen, daraus Front, Rückwand, beide Seiten",
+        "im selben Längsanschlag (P2). Dann Front/Rückwand auf 170, Seiten auf 161.",
+        "Deckel und Boden noch NICHT zuschneiden (nur grob mit 5 mm Zugabe).",
+        "Eckleisten 4 × 122 mit Längenanschlag; Fase 1 × 45° an einer Kante hobeln.",
+        "Faserrichtung: Wände umlaufend waagrecht (Holzbild läuft um die Ecke).",
+        "",
+        "**3  Falze (Blatt 2, 3)",
+        "Falzbreite = Ist-Dicke der Seiten, Tiefe = halbe Dicke. Probeschnitt im",
+        "Reststück, Seite einstecken (P3), erst dann alle 4 Falze.",
+        "",
+        "**4  Bohren Front und Rückwand",
+        "Schablone (schablonen/*.svg, 100 % gedruckt, 50-mm-Balken prüfen) mit",
+        "Bezugskante A unten, B links auflegen, körnen. Bohrständer, Opferbrett.",
+        "Durchgangsbohrungen von aussen, dann Taschen von innen koaxial.",
+        "",
+        "**5  Rahmen verleimen",
+        "Trockenprobe (P4). Leim dünn in die Falze, Seiten einstecken, mit 2",
+        "Spanngurten spannen. Diagonalen innen vergleichen (P5), auf ebener",
+        "Platte (P6). Leimwulst innen sofort mit feuchtem Lappen entfernen.",
+        "Aushärten mindestens 1 h, belasten erst nach 24 h.",
+    ]
+    col2 = [
+        "**6  Eckleisten einleimen (Boden als Anschlag)",
+        "Bodenrohling auf Ist-Innenmass − 1 schneiden (P7), mit Klebeband umwickeln",
+        "(Leimschutz) und in den Rahmen auf die Werkbank legen. Rahmen steht mit der",
+        "Unterkante auf der Bank. Eckleisten mit Leim auf zwei Flächen in die Ecken",
+        "stellen: unten auf dem Boden, oben bündig (P8). Mit Zwingen andrücken.",
+        "",
+        "**7  Boden fertigen (Blatt 6)",
+        "Boden mittig einlegen, Bohrungen Ø4 durch, Eckleisten durch die Bohrung",
+        "Ø2,5 × 20 vorbohren. Senkungen aussen. Bolzenlöcher M3 nach Schablone.",
+        "",
+        "**8  Deckel fertigen (Blatt 5)",
+        "Ist-Aussenmass des Rahmens messen (P7), Deckel auf dieses Mass 0/−0,2",
+        "schneiden. Mulde, Bohrungen, Ansenkung, Vorbohrungen nach Schablone.",
+        "",
+        "**9  Deckel aufleimen",
+        "Rahmen kopfüber auf den Deckel (Unterseite oben) stellen, gegen einen",
+        "Anschlagwinkel (zwei Leisten 90° auf einer Platte) schieben: zwei Seiten",
+        "liegen damit sicher bündig. Leim auf Wandkanten und Leistenköpfe, Gewichte",
+        "oder Zwingen. Nach dem Aushärten bündig schleifen (P9).",
+        "",
+        "**10  Kanten und Oberfläche",
+        "Deckel oben R6 (Abrundfräser mit Anlaufring), senkrechte Ecken R2,",
+        "übrige Kanten 0,5 brechen. Schleifen K120 → K180. Öl/Lack nach EN 71-3,",
+        "Leimfläche und Tascheninnenseiten nicht nötig.",
+        "",
+        "**11  Funktionsprobe (P10)",
+        "Taster, Drehgeber, Buchse, Schalter, USB-C, Lautsprecher einsetzen;",
+        "Platine auf Bolzen, Boden einschrauben. Box steht kippelfrei auf den Füssen.",
+    ]
+    sh.lines(30, 30, col1, 2.7, lh=4.25)
+    sh.lines(225, 30, col2, 2.7, lh=4.25)
+    # Lehren-Skizze: Anschlagwinkel
+    bx, by = 60.0, 160.0
+    sh.text(30, 155, "Hilfsmittel", 3.2, bold=True)
+    sh.rect(bx, by + 8, 70, 50, "t", fill="#f4ead8")
+    sh.rect(bx, by + 8, 70, 5, "k", fill="#c99a5b")
+    sh.rect(bx, by + 13, 5, 45, "k", fill="#c99a5b")
+    sh.rect(bx + 5, by + 13, 40, 32, "h")
+    sh.text(bx + 25, by + 30, "Deckel", 2.4, "middle")
+    sh.text(bx, by + 64, "Anschlagwinkel für Schritt 9", 2.5, bold=True)
+    sh.text(bx, by + 68, "Platte + 2 Leisten, mit Winkel ausgerichtet", 2.3)
+    # Bodenlehre
+    cx, cy = 150.0, by + 8
+    sh.rect(cx, cy + 36, 60, 4, "k", fill="#ddd")
+    sh.rect(cx + 4, cy + 32, 52, 4, "sec", fill="url(#h135)")
+    sh.rect(cx + 4, cy, 6, 32, "sec", fill="url(#hx)")
+    sh.rect(cx + 50, cy, 6, 32, "sec", fill="url(#hx)")
+    sh.rect(cx, cy - 4, 4, 40, "sec", fill="url(#h45)")
+    sh.rect(cx + 56, cy - 4, 4, 40, "sec", fill="url(#h45)")
+    sh.text(cx + 30, cy + 35, "Boden (umklebt)", 2.2, "middle")
+    sh.text(cx + 30, cy + 44, "Werkbank", 2.2, "middle")
+    sh.text(cx, cy + 56, "Boden als Anschlag für Schritt 6", 2.5, bold=True)
+    sh.text(cx, cy + 60, "Leisten stehen auf dem Boden → genau 9 mm Rücksprung", 2.3)
+    return sh
+
+
+# ---------------------------------------------------------------- Ausgabe
+def main():
+    panels = {p.key: p for p in G.build_panels()}
+    total = 8
+    sheets = [
+        sheet_overview(panels, total),
+        sheet_wall(panels["front"], 2, 2, total),
+        sheet_wall(panels["rueck"], 3, 3, total),
+        sheet_sides(total),
+        sheet_top(panels["deckel"], total),
+        sheet_bottom(panels["boden"], total),
+        sheet_tolerances(panels, total),
+        sheet_assembly(total),
+    ]
+    os.makedirs(OUT, exist_ok=True)
+    pages = []
+    for sh in sheets:
+        svg = sh.svg(total)
+        name = f"blatt-{sh.nr:02d}-{sh.key}.svg"
+        with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(svg)
+        pages.append(svg.split("\n", 1)[1].rsplit("</svg>", 1)[0])
+    html = ['<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8">',
+            "<title>Musikbox Gehäuse – Fertigungszeichnung</title>",
+            "<style>@page{size:420mm 297mm;margin:0}html,body{margin:0;background:#888}"
+            "svg.page{display:block;width:420mm;height:297mm;margin:0 auto 8mm;background:#fff;page-break-after:always}"
+            "@media print{body{background:none}svg.page{margin:0}}</style></head><body>"]
+    for sh in sheets:
+        svg = sh.svg(total).replace("<svg ", '<svg class="page" ', 1)
+        html.append(svg)
+    html.append("</body></html>")
+    with open(os.path.join(OUT, "fertigungszeichnung.html"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(html))
+    print(f"{len(sheets)} Blätter nach {os.path.relpath(OUT, HERE)}/")
+
+
+if __name__ == "__main__":
+    main()

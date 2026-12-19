@@ -27,6 +27,12 @@ T = 9.0                           # Birke-Multiplex 9 mm, alle Platten
 POST = 12.0                       # Eckleisten 12 x 12 innen in den vier senkrechten Ecken
 XI, YI = W / 2 - T, D / 2 - T     # Innenmass halbe Breite / Tiefe (76)
 Z_TOP_IN = H - T                  # Unterseite Deckel (131)
+# Eckverbindung: Front und Rueckwand haben innen an beiden senkrechten Kanten einen Falz (Breite = Plattendicke,
+# Tiefe = halbe Dicke); die Seiten stecken darin. Das richtet die Ecken beim Verleimen von selbst aus.
+FALZ_B, FALZ_T = T, T / 2         # Falzbreite (= Ist-Dicke der Seiten), Falztiefe
+SIDE_L = D - 2 * (T - FALZ_T)     # Laenge der Seiten (161)
+BODEN_LUFT = 0.5                  # Luft je Seite zwischen Boden und Waenden
+PN_SCREW = (1.8, 7.0)             # Vorbohrung PN5180-Schrauben im Deckel (Ø, Tiefe)
 
 # Traegerplatine (139,5 x 99,5, mit Lader, Schutzplatine und DAC) liegt auf 10-mm-Abstandsbolzen auf dem Boden.
 # Platinenkoordinaten (KiCad: x rechts von PCB_X0 bis PCB_X1, y nach unten) -> Box: x = PX + bx, y = PY - by
@@ -48,6 +54,9 @@ SPK_FRAME = 50.0                  # Korbdurchmesser Lautsprecher (muss in den LE
 RING_OD, RING_ID, RING_LED_R = 65.6, 52.3, 29.5   # WS2812-Ring 24 LEDs (Adafruit #1586)
 PN5180 = (85.0, 60.0)             # Leiterplatte PN5180-Modul (am Modul nachmessen)
 JACK = (-55.0, 45.0)              # Kopfhoererbuchse 3,5 mm auf der Front (x, z): links, ueber dem Akkuhalter, nahe J8
+
+# Gummifuesse Ø15 unter dem Boden (x, y): frei von den Bodenschrauben und den Senkungen der Platinenbolzen
+FEET = ((-66.0, 45.0), (66.0, 45.0), (-66.0, -50.0), (66.0, -50.0))
 
 # Rueckwand (x in Box-Koordinaten, z Hoehe)
 USB = (50.0, 25.0)
@@ -95,6 +104,12 @@ class Panel:
             f["pocket"], f["depth"] = pocket
         self.features.append(f)
 
+    def falz(self, edge, w, depth, label):
+        """Falz entlang einer senkrechten Kante (edge "links"|"rechts", lokal), von innen ausgenommen."""
+        self.features.append({"type": "falz", "edge": edge, "w": w, "h": self.h, "depth": depth,
+                              "pocket": "innen", "u": w / 2 if edge == "links" else self.w - w / 2,
+                              "v": self.h / 2, "label": label})
+
     def data(self):
         return {"key": self.key, "name": self.name, "w": self.w, "h": self.h, "t": T,
                 "origin": self.origin, "U": self.U, "V": self.V, "N": self.N,
@@ -104,17 +119,22 @@ class Panel:
 def build_panels():
     hw = H - T   # Wandhoehe: Deckel liegt oben auf
     top = Panel("deckel", "Deckel", W, D, [-W / 2, -D / 2, H], [1, 0, 0], [0, 1, 0],
-                "aufgeleimt; Kanten mit 6-mm-Radius abrunden")
+                "aufgeleimt; zuletzt auf Ist-Aussenmass des Rahmens zuschneiden; obere Kante R6")
     front = Panel("front", "Front", W, hw, [-W / 2, -D / 2, 0], [1, 0, 0], [0, 0, 1],
-                  "volle Breite, Seiten liegen dazwischen")
+                  "volle Breite, innen Falz an beiden senkrechten Kanten")
     back = Panel("rueck", "Rückwand", W, hw, [W / 2, D / 2, 0], [-1, 0, 0], [0, 0, 1],
-                 "volle Breite")
-    left = Panel("links", "Seite links", D - 2 * T, hw, [-W / 2, D / 2 - T, 0], [0, -1, 0], [0, 0, 1],
-                 "zwischen Front und Rueckwand")
-    right = Panel("rechts", "Seite rechts", D - 2 * T, hw, [W / 2, -D / 2 + T, 0], [0, 1, 0], [0, 0, 1],
-                  "zwischen Front und Rueckwand")
-    bottom = Panel("boden", "Boden", W - 2 * T, D - 2 * T, [-W / 2 + T, D / 2 - T, 0], [1, 0, 0], [0, -1, 0],
-                   "eingelegt, mit 4 Schrauben in die Eckleisten; abnehmbar fuer Wartung")
+                 "volle Breite, innen Falz an beiden senkrechten Kanten")
+    r = T - FALZ_T                   # Restdicke von Front/Rueckwand am Falz
+    left = Panel("links", "Seite links", SIDE_L, hw, [-W / 2, D / 2 - r, 0], [0, -1, 0], [0, 0, 1],
+                 "steckt in den Falzen von Front und Rueckwand")
+    right = Panel("rechts", "Seite rechts", SIDE_L, hw, [W / 2, -D / 2 + r, 0], [0, 1, 0], [0, 0, 1],
+                  "steckt in den Falzen von Front und Rueckwand")
+    g = BODEN_LUFT
+    bottom = Panel("boden", "Boden", 2 * (XI - g), 2 * (YI - g), [-XI + g, YI - g, 0], [1, 0, 0], [0, -1, 0],
+                   "eingelegt (Ist-Innenmass minus 1 mm), 4 Schrauben in die Eckleisten; abnehmbar")
+    for p in (front, back):
+        for edge in ("links", "rechts"):
+            p.falz(edge, FALZ_B, FALZ_T, f"Falz {FALZ_B:g} x {FALZ_T:g}".replace(".", ","))
 
     # Deckel: Figurenmulde, drei Taster, Drehgeber
     top.hole([SPOT[0], SPOT[1], H], SPOT_D, "Mulde Figur Ø70, 2 tief (Forstner)", ("aussen", SPOT_DEPTH))
@@ -123,6 +143,12 @@ def build_panels():
     top.hole([KNOB[0], KNOB[1], H], 7.0, "Drehgeber Ø7")
     top.hole([KNOB[0], KNOB[1], H], 15.0, "Ansenkung innen Ø15, 5 tief",
              ("innen", 5.0))
+    # PN5180 auf Distanzhuelsen: Spanplattenschraube 2,5 x 18 durch Modul und Huelse in den Deckel
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            top.hole([SPOT[0] + sx * (PN5180[0] / 2 - 4), SPOT[1] + sy * (PN5180[1] / 2 - 4), H], PN_SCREW[0],
+                     f"Vorbohrung PN5180 Ø{PN_SCREW[0]:g}, {PN_SCREW[1]:g} tief".replace(".", ","),
+                     ("innen", PN_SCREW[1]))
 
     # Front: Lautsprechergitter + 24 Lichtloecher fuer den LED-Ring
     pitch, hole_d, r_max = 6.5, 4.0, 22.0
@@ -246,9 +272,8 @@ def build_parts():
     P.append(box("microSD-Breakout", "rueck", "#2b2b2b", [SD[0], YI - 1.5, SD[1]], [18, 3, 22]))
     P.append(cyl("Kippschalter Ein/Aus", "rueck", "#9aa0a6", [SWITCH[0], YI + 3, SWITCH[1]], "y", 13, -18))
     P.append(cyl("Kippschalter Ein/Aus", "rueck", "#c9ccd0", [SWITCH[0], D / 2, SWITCH[1]], "y", 3, 12))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            P.append(cyl("Gummifuss Ø15", "boden", "#2b2b2b", [sx * 66, sy * 66, 0], "z", 15, -4))
+    for fx, fy in FEET:
+        P.append(cyl("Gummifuss Ø15", "boden", "#2b2b2b", [fx, fy, 0], "z", 15, -4))
 
     # Front: Lautsprecher und LED-Ring
     yf = -YI                         # Innenseite Front
@@ -295,8 +320,8 @@ def cutlist(panels):
     for p in panels:
         rows.append([p.name, 1, f"{max(p.w, p.h):g}", f"{min(p.w, p.h):g}", f"{T:g}",
                      "Birke-Multiplex", p.note])
-    rows.append(["Eckleiste", 4, f"{Z_TOP_IN - T:g}", f"{POST:g}", f"{POST:g}", "Buche/Kiefer Vierkant",
-                 "in die senkrechten Ecken leimen; Boden wird von unten hineingeschraubt"])
+    rows.append(["Eckleiste", 4, f"{Z_TOP_IN - T:g}", f"{POST:g}", f"{POST:g}", "Buche Vierkant",
+                 "Fase 1 x 45 an der Eckkante; mit eingelegtem Boden als Anschlag in die Ecken leimen"])
     return rows
 
 
@@ -315,6 +340,10 @@ def scad_2d(ft):
 
 def scad_pocket(ft):
     d = ft["depth"]
+    if ft["type"] == "falz":
+        x0 = ft["u"] - ft["w"] / 2 - (0.01 if ft["edge"] == "links" else 0)
+        return (f"translate([{f(x0)},-0.01,{f(-T - 0.01)}]) "
+                f"cube([{f(ft['w'] + 0.01)},{f(ft['h'] + 0.02)},{f(d + 0.01)}]);")
     z0 = -d if ft["pocket"] == "aussen" else -T - 0.01
     return f"translate([0,0,{f(z0)}]) linear_extrude({f(d + 0.01)}) {scad_2d(ft)}"
 
@@ -386,6 +415,10 @@ def svg_template(p):
         pocket = "pocket" in ft
         style = ('fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"' if pocket
                  else 'fill="none" stroke="#000" stroke-width="0.25"')
+        if ft["type"] == "falz":
+            s.append(f'<rect x="{f(cx - ft["w"] / 2)}" y="{f(cy - ft["h"] / 2)}" width="{f(ft["w"])}" '
+                     f'height="{f(ft["h"])}" {style}/>')
+            continue
         if ft["type"] == "circle":
             s.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(ft["d"] / 2)}" {style}/>')
         else:

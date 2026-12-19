@@ -101,10 +101,10 @@ Bestell-Links: konkrete AliExpress-Angebote sind Beispiele vom 1.12.2026 (Angebo
 | Pos | Menge | Bauteil | Spezifikation | Bezug (Beispiel) | ca. CHF | Hinweis / Ref | Links |
 |---:|---:|---|---|---|---:|---|---|
 | 63 | 1 | Birke-Multiplex 9 mm | Zuschnitt nach hardware/gehaeuse/zuschnitt.csv (ca. 660 x 310 mm) | Baumarkt (Jumbo, Hornbach) oder Schreinerei | 20.00 | 6 Platten |  |
-| 64 | 1 | Vierkantleiste 12 x 12 mm | Buche oder Kiefer, 0,5 m | Baumarkt | 3.00 | 4 Eckleisten zu 122 mm |  |
+| 64 | 1 | Vierkantleiste 12 x 12 mm | Buche (nicht Kiefer: Schrauben im Hirnholz), 0,5 m | Baumarkt | 3.00 | 4 Eckleisten zu 122 mm |  |
 | 65 | 4 | Spanplattenschraube 3,5 x 25 | Senkkopf | Sortiment | 0.20 | Boden in die Eckleisten |  |
 | 66 | 4 | Gummifuss Ø15 | selbstklebend | Baumarkt | 1.20 |  | [Suche](https://www.aliexpress.com/w/wholesale-self-adhesive-rubber-feet-15mm.html) |
-| 67 | 4 | Abstandshalter 10 mm + Holzschraube 2,5 x 12 | fuer PN5180 | Sortiment | 0.80 | PN5180 unter die Figurenmulde | [Suche](https://www.aliexpress.com/w/wholesale-m3-nylon-standoff-10mm.html) |
+| 67 | 4 | Abstandshalter 10 mm + Holzschraube 2,5 x 18 | fuer PN5180 | Sortiment | 0.80 | PN5180 unter die Figurenmulde | [Suche](https://www.aliexpress.com/w/wholesale-m3-nylon-standoff-10mm.html) |
 | 68 | 1 | Holzleim | wasserfest (D3) | Baumarkt | 6.00 |  |  |
 | 69 | 1 | Hartwachsoel | speichelfest nach EN 71-3 | Baumarkt (z. B. Osmo 3032) | 15.00 | Kleinmenge reicht |  |
 | 70 | 1 | Schleifpapier | Koernung 120, 180, 240 | Baumarkt | 4.00 |  |  |
