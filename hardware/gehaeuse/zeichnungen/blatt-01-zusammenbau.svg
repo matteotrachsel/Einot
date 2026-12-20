@@ -30,7 +30,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <text x="231.5" y="261.4" font-size="4.6" font-weight="bold">Gehäuse Musikbox – Zusammenbau</text>
 <rect x="340.0" y="251.0" width="70" height="12" class="t"/>
 <text x="341.0" y="253.4" font-size="1.9" style="fill:#555">Teil / Pos.</text>
-<text x="341.5" y="261.4" font-size="2.8">Baugruppe, Pos. 1–11</text>
+<text x="341.5" y="261.4" font-size="2.8">Baugruppe, Pos. 1–18</text>
 <rect x="230.0" y="263.0" width="50" height="8" class="t"/>
 <text x="231.0" y="265.4" font-size="1.9" style="fill:#555">Werkstoff</text>
 <text x="231.5" y="269.4" font-size="2.8">Birke-Multiplex 9 mm</text>
@@ -48,7 +48,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
 <rect x="280.0" y="271.0" width="40" height="8" class="t"/>
 <text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
-<text x="281.5" y="277.4" font-size="3.0">19.12.2026</text>
+<text x="281.5" y="277.4" font-size="3.0">20.12.2026</text>
 <rect x="320.0" y="271.0" width="40" height="8" class="t"/>
 <text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
 <text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
@@ -60,7 +60,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <text x="231.5" y="285.4" font-size="2.6">hardware/gehaeuse/gen_gehaeuse.py – nicht von Hand ändern</text>
 <rect x="360.0" y="279.0" width="50" height="8" class="t"/>
 <text x="361.0" y="281.4" font-size="1.9" style="fill:#555">Blatt</text>
-<text x="361.5" y="285.4" font-size="3.4">1 / 8</text>
+<text x="361.5" y="285.4" font-size="3.4">1 / 11</text>
 <g transform="translate(390.0 256.6)"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/><circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/><line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>
 <text x="50.000" y="22.000" font-size="3.5" font-weight="bold">Vorderansicht</text>
 <path d="M50.00 128.00V61.00A3.0 3.0 0 0 1 53.00 58.00H132.00A3.0 3.0 0 0 1 135.00 61.00V128.00Z" class="k"/>
@@ -244,152 +244,235 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <text x="265.000" y="137.480" font-size="2.4">die Ecke wird beim Verleimen von selbst winklig und bündig.</text>
 <text x="265.000" y="140.960" font-size="2.4">Falzbreite auf die gemessene Dicke der Seite einstellen (Probeschnitt</text>
 <text x="265.000" y="144.440" font-size="2.4">im Reststück). Seite aussen bündig, innen darf 0–0,2 Luft bleiben.</text>
-<text x="265.000" y="164.500" font-size="3.2" font-weight="bold">Stückliste</text>
-<rect x="265.000" y="166.000" width="134.000" height="4.300" class="t" style="fill:#eee"/>
-<text x="266.000" y="168.950" font-size="2.35" font-weight="bold">Pos</text>
-<line x1="273.000" y1="166.000" x2="273.000" y2="170.300" class="t"/>
-<text x="274.000" y="168.950" font-size="2.35" font-weight="bold">Stk</text>
-<line x1="281.000" y1="166.000" x2="281.000" y2="170.300" class="t"/>
-<text x="282.000" y="168.950" font-size="2.35" font-weight="bold">Benennung</text>
-<line x1="333.000" y1="166.000" x2="333.000" y2="170.300" class="t"/>
-<text x="334.000" y="168.950" font-size="2.35" font-weight="bold">Abmessung</text>
-<line x1="363.000" y1="166.000" x2="363.000" y2="170.300" class="t"/>
-<text x="364.000" y="168.950" font-size="2.35" font-weight="bold">Werkstoff</text>
-<line x1="389.000" y1="166.000" x2="389.000" y2="170.300" class="t"/>
-<text x="390.000" y="168.950" font-size="2.35" font-weight="bold">Bl.</text>
-<rect x="265.000" y="170.300" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="173.250" font-size="2.35">1</text>
-<line x1="273.000" y1="170.300" x2="273.000" y2="174.600" class="t"/>
-<text x="280.000" y="173.250" font-size="2.35" text-anchor="end">1</text>
-<line x1="281.000" y1="170.300" x2="281.000" y2="174.600" class="t"/>
-<text x="282.000" y="173.250" font-size="2.35">Deckel</text>
-<line x1="333.000" y1="170.300" x2="333.000" y2="174.600" class="t"/>
-<text x="334.000" y="173.250" font-size="2.35">170 × 170 × 9</text>
-<line x1="363.000" y1="170.300" x2="363.000" y2="174.600" class="t"/>
-<text x="364.000" y="173.250" font-size="2.35">Birke-MPX</text>
-<line x1="389.000" y1="170.300" x2="389.000" y2="174.600" class="t"/>
-<text x="398.000" y="173.250" font-size="2.35" text-anchor="end">5</text>
-<rect x="265.000" y="174.600" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="177.550" font-size="2.35">2</text>
-<line x1="273.000" y1="174.600" x2="273.000" y2="178.900" class="t"/>
-<text x="280.000" y="177.550" font-size="2.35" text-anchor="end">1</text>
-<line x1="281.000" y1="174.600" x2="281.000" y2="178.900" class="t"/>
-<text x="282.000" y="177.550" font-size="2.35">Front</text>
-<line x1="333.000" y1="174.600" x2="333.000" y2="178.900" class="t"/>
-<text x="334.000" y="177.550" font-size="2.35">170 × 131 × 9</text>
-<line x1="363.000" y1="174.600" x2="363.000" y2="178.900" class="t"/>
-<text x="364.000" y="177.550" font-size="2.35">Birke-MPX</text>
-<line x1="389.000" y1="174.600" x2="389.000" y2="178.900" class="t"/>
-<text x="398.000" y="177.550" font-size="2.35" text-anchor="end">2</text>
-<rect x="265.000" y="178.900" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="181.850" font-size="2.35">3</text>
-<line x1="273.000" y1="178.900" x2="273.000" y2="183.200" class="t"/>
-<text x="280.000" y="181.850" font-size="2.35" text-anchor="end">1</text>
-<line x1="281.000" y1="178.900" x2="281.000" y2="183.200" class="t"/>
-<text x="282.000" y="181.850" font-size="2.35">Rückwand</text>
-<line x1="333.000" y1="178.900" x2="333.000" y2="183.200" class="t"/>
-<text x="334.000" y="181.850" font-size="2.35">170 × 131 × 9</text>
-<line x1="363.000" y1="178.900" x2="363.000" y2="183.200" class="t"/>
-<text x="364.000" y="181.850" font-size="2.35">Birke-MPX</text>
-<line x1="389.000" y1="178.900" x2="389.000" y2="183.200" class="t"/>
-<text x="398.000" y="181.850" font-size="2.35" text-anchor="end">3</text>
-<rect x="265.000" y="183.200" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="186.150" font-size="2.35">4</text>
-<line x1="273.000" y1="183.200" x2="273.000" y2="187.500" class="t"/>
-<text x="280.000" y="186.150" font-size="2.35" text-anchor="end">2</text>
-<line x1="281.000" y1="183.200" x2="281.000" y2="187.500" class="t"/>
-<text x="282.000" y="186.150" font-size="2.35">Seite</text>
-<line x1="333.000" y1="183.200" x2="333.000" y2="187.500" class="t"/>
-<text x="334.000" y="186.150" font-size="2.35">161 × 131 × 9</text>
-<line x1="363.000" y1="183.200" x2="363.000" y2="187.500" class="t"/>
-<text x="364.000" y="186.150" font-size="2.35">Birke-MPX</text>
-<line x1="389.000" y1="183.200" x2="389.000" y2="187.500" class="t"/>
-<text x="398.000" y="186.150" font-size="2.35" text-anchor="end">4</text>
-<rect x="265.000" y="187.500" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="190.450" font-size="2.35">5</text>
-<line x1="273.000" y1="187.500" x2="273.000" y2="191.800" class="t"/>
-<text x="280.000" y="190.450" font-size="2.35" text-anchor="end">1</text>
-<line x1="281.000" y1="187.500" x2="281.000" y2="191.800" class="t"/>
-<text x="282.000" y="190.450" font-size="2.35">Boden</text>
-<line x1="333.000" y1="187.500" x2="333.000" y2="191.800" class="t"/>
-<text x="334.000" y="190.450" font-size="2.35">151 × 151 × 9</text>
-<line x1="363.000" y1="187.500" x2="363.000" y2="191.800" class="t"/>
-<text x="364.000" y="190.450" font-size="2.35">Birke-MPX</text>
-<line x1="389.000" y1="187.500" x2="389.000" y2="191.800" class="t"/>
-<text x="398.000" y="190.450" font-size="2.35" text-anchor="end">6</text>
-<rect x="265.000" y="191.800" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="194.750" font-size="2.35">6</text>
-<line x1="273.000" y1="191.800" x2="273.000" y2="196.100" class="t"/>
-<text x="280.000" y="194.750" font-size="2.35" text-anchor="end">4</text>
-<line x1="281.000" y1="191.800" x2="281.000" y2="196.100" class="t"/>
-<text x="282.000" y="194.750" font-size="2.35">Eckleiste</text>
-<line x1="333.000" y1="191.800" x2="333.000" y2="196.100" class="t"/>
-<text x="334.000" y="194.750" font-size="2.35">122 × 12 × 12</text>
-<line x1="363.000" y1="191.800" x2="363.000" y2="196.100" class="t"/>
-<text x="364.000" y="194.750" font-size="2.35">Buche</text>
-<line x1="389.000" y1="191.800" x2="389.000" y2="196.100" class="t"/>
-<text x="398.000" y="194.750" font-size="2.35" text-anchor="end">4</text>
-<rect x="265.000" y="196.100" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="199.050" font-size="2.35">7</text>
-<line x1="273.000" y1="196.100" x2="273.000" y2="200.400" class="t"/>
-<text x="280.000" y="199.050" font-size="2.35" text-anchor="end">4</text>
-<line x1="281.000" y1="196.100" x2="281.000" y2="200.400" class="t"/>
-<text x="282.000" y="199.050" font-size="2.35">Spanplattenschraube Senkkopf</text>
-<line x1="333.000" y1="196.100" x2="333.000" y2="200.400" class="t"/>
-<text x="334.000" y="199.050" font-size="2.35">3,5 × 25</text>
-<line x1="363.000" y1="196.100" x2="363.000" y2="200.400" class="t"/>
-<text x="364.000" y="199.050" font-size="2.35">Stahl verz.</text>
-<line x1="389.000" y1="196.100" x2="389.000" y2="200.400" class="t"/>
-<text x="390.000" y="199.050" font-size="2.35">–</text>
-<rect x="265.000" y="200.400" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="203.350" font-size="2.35">8</text>
-<line x1="273.000" y1="200.400" x2="273.000" y2="204.700" class="t"/>
-<text x="280.000" y="203.350" font-size="2.35" text-anchor="end">4</text>
-<line x1="281.000" y1="200.400" x2="281.000" y2="204.700" class="t"/>
-<text x="282.000" y="203.350" font-size="2.35">Senkschraube + Bolzen M3</text>
-<line x1="333.000" y1="200.400" x2="333.000" y2="204.700" class="t"/>
-<text x="334.000" y="203.350" font-size="2.35">M3 × 12 / 10</text>
-<line x1="363.000" y1="200.400" x2="363.000" y2="204.700" class="t"/>
-<text x="364.000" y="203.350" font-size="2.35">Stahl/Messing</text>
-<line x1="389.000" y1="200.400" x2="389.000" y2="204.700" class="t"/>
-<text x="390.000" y="203.350" font-size="2.35">–</text>
-<rect x="265.000" y="204.700" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="207.650" font-size="2.35">9</text>
-<line x1="273.000" y1="204.700" x2="273.000" y2="209.000" class="t"/>
-<text x="280.000" y="207.650" font-size="2.35" text-anchor="end">4</text>
-<line x1="281.000" y1="204.700" x2="281.000" y2="209.000" class="t"/>
-<text x="282.000" y="207.650" font-size="2.35">Distanzhülse + Schraube</text>
-<line x1="333.000" y1="204.700" x2="333.000" y2="209.000" class="t"/>
-<text x="334.000" y="207.650" font-size="2.35">10 / 2,5 × 18</text>
-<line x1="363.000" y1="204.700" x2="363.000" y2="209.000" class="t"/>
-<text x="364.000" y="207.650" font-size="2.35">PA / Stahl</text>
-<line x1="389.000" y1="204.700" x2="389.000" y2="209.000" class="t"/>
-<text x="390.000" y="207.650" font-size="2.35">–</text>
-<rect x="265.000" y="209.000" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="211.950" font-size="2.35">10</text>
-<line x1="273.000" y1="209.000" x2="273.000" y2="213.300" class="t"/>
-<text x="280.000" y="211.950" font-size="2.35" text-anchor="end">4</text>
-<line x1="281.000" y1="209.000" x2="281.000" y2="213.300" class="t"/>
-<text x="282.000" y="211.950" font-size="2.35">Gummifuss selbstklebend</text>
-<line x1="333.000" y1="209.000" x2="333.000" y2="213.300" class="t"/>
-<text x="334.000" y="211.950" font-size="2.35">Ø15 × 4</text>
-<line x1="363.000" y1="209.000" x2="363.000" y2="213.300" class="t"/>
-<text x="364.000" y="211.950" font-size="2.35">Gummi</text>
-<line x1="389.000" y1="209.000" x2="389.000" y2="213.300" class="t"/>
-<text x="398.000" y="211.950" font-size="2.35" text-anchor="end">6</text>
-<rect x="265.000" y="213.300" width="134.000" height="4.300" class="t"/>
-<text x="266.000" y="216.250" font-size="2.35">11</text>
-<line x1="273.000" y1="213.300" x2="273.000" y2="217.600" class="t"/>
-<text x="274.000" y="216.250" font-size="2.35">–</text>
-<line x1="281.000" y1="213.300" x2="281.000" y2="217.600" class="t"/>
-<text x="282.000" y="216.250" font-size="2.35">Holzleim</text>
-<line x1="333.000" y1="213.300" x2="333.000" y2="217.600" class="t"/>
-<text x="334.000" y="216.250" font-size="2.35">D3</text>
-<line x1="363.000" y1="213.300" x2="363.000" y2="217.600" class="t"/>
-<text x="364.000" y="216.250" font-size="2.35">PVAc</text>
-<line x1="389.000" y1="213.300" x2="389.000" y2="217.600" class="t"/>
-<text x="390.000" y="216.250" font-size="2.35">–</text>
-<text x="265.000" y="222.100" font-size="2.3">Multiplex: Birke BB/BB, 9 mm. Ist-Dicke vor dem Zuschnitt messen (typ. 8,8–9,2):</text>
-<text x="265.000" y="225.435" font-size="2.3">abweichend → T in gen_gehaeuse.py setzen und neu erzeugen (Blatt 7, Tabelle Ist-Dicke).</text>
-<text x="265.000" y="228.770" font-size="2.3">Kanten: aussen gebrochen 0,5, wo nicht anders angegeben. Oberfläche: speichelfest (EN 71-3).</text>
+<text x="265.000" y="153.500" font-size="3.2" font-weight="bold">Stückliste (Elektronik-Kaufteile: hardware/stueckliste-box.md)</text>
+<rect x="265.000" y="155.000" width="134.000" height="3.900" class="t" style="fill:#eee"/>
+<text x="266.000" y="157.550" font-size="2.25" font-weight="bold">Pos</text>
+<line x1="273.000" y1="155.000" x2="273.000" y2="158.900" class="t"/>
+<text x="274.000" y="157.550" font-size="2.25" font-weight="bold">Stk</text>
+<line x1="281.000" y1="155.000" x2="281.000" y2="158.900" class="t"/>
+<text x="282.000" y="157.550" font-size="2.25" font-weight="bold">Benennung</text>
+<line x1="333.000" y1="155.000" x2="333.000" y2="158.900" class="t"/>
+<text x="334.000" y="157.550" font-size="2.25" font-weight="bold">Abmessung</text>
+<line x1="363.000" y1="155.000" x2="363.000" y2="158.900" class="t"/>
+<text x="364.000" y="157.550" font-size="2.25" font-weight="bold">Werkstoff</text>
+<line x1="389.000" y1="155.000" x2="389.000" y2="158.900" class="t"/>
+<text x="390.000" y="157.550" font-size="2.25" font-weight="bold">Bl.</text>
+<rect x="265.000" y="158.900" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="161.450" font-size="2.25">1</text>
+<line x1="273.000" y1="158.900" x2="273.000" y2="162.800" class="t"/>
+<text x="280.000" y="161.450" font-size="2.25" text-anchor="end">1</text>
+<line x1="281.000" y1="158.900" x2="281.000" y2="162.800" class="t"/>
+<text x="282.000" y="161.450" font-size="2.25">Deckel</text>
+<line x1="333.000" y1="158.900" x2="333.000" y2="162.800" class="t"/>
+<text x="334.000" y="161.450" font-size="2.25">170 × 170 × 9</text>
+<line x1="363.000" y1="158.900" x2="363.000" y2="162.800" class="t"/>
+<text x="364.000" y="161.450" font-size="2.25">Birke-MPX</text>
+<line x1="389.000" y1="158.900" x2="389.000" y2="162.800" class="t"/>
+<text x="398.000" y="161.450" font-size="2.25" text-anchor="end">5</text>
+<rect x="265.000" y="162.800" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="165.350" font-size="2.25">2</text>
+<line x1="273.000" y1="162.800" x2="273.000" y2="166.700" class="t"/>
+<text x="280.000" y="165.350" font-size="2.25" text-anchor="end">1</text>
+<line x1="281.000" y1="162.800" x2="281.000" y2="166.700" class="t"/>
+<text x="282.000" y="165.350" font-size="2.25">Front</text>
+<line x1="333.000" y1="162.800" x2="333.000" y2="166.700" class="t"/>
+<text x="334.000" y="165.350" font-size="2.25">170 × 131 × 9</text>
+<line x1="363.000" y1="162.800" x2="363.000" y2="166.700" class="t"/>
+<text x="364.000" y="165.350" font-size="2.25">Birke-MPX</text>
+<line x1="389.000" y1="162.800" x2="389.000" y2="166.700" class="t"/>
+<text x="398.000" y="165.350" font-size="2.25" text-anchor="end">2</text>
+<rect x="265.000" y="166.700" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="169.250" font-size="2.25">3</text>
+<line x1="273.000" y1="166.700" x2="273.000" y2="170.600" class="t"/>
+<text x="280.000" y="169.250" font-size="2.25" text-anchor="end">1</text>
+<line x1="281.000" y1="166.700" x2="281.000" y2="170.600" class="t"/>
+<text x="282.000" y="169.250" font-size="2.25">Rückwand</text>
+<line x1="333.000" y1="166.700" x2="333.000" y2="170.600" class="t"/>
+<text x="334.000" y="169.250" font-size="2.25">170 × 131 × 9</text>
+<line x1="363.000" y1="166.700" x2="363.000" y2="170.600" class="t"/>
+<text x="364.000" y="169.250" font-size="2.25">Birke-MPX</text>
+<line x1="389.000" y1="166.700" x2="389.000" y2="170.600" class="t"/>
+<text x="398.000" y="169.250" font-size="2.25" text-anchor="end">3</text>
+<rect x="265.000" y="170.600" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="173.150" font-size="2.25">4</text>
+<line x1="273.000" y1="170.600" x2="273.000" y2="174.500" class="t"/>
+<text x="280.000" y="173.150" font-size="2.25" text-anchor="end">2</text>
+<line x1="281.000" y1="170.600" x2="281.000" y2="174.500" class="t"/>
+<text x="282.000" y="173.150" font-size="2.25">Seite</text>
+<line x1="333.000" y1="170.600" x2="333.000" y2="174.500" class="t"/>
+<text x="334.000" y="173.150" font-size="2.25">161 × 131 × 9</text>
+<line x1="363.000" y1="170.600" x2="363.000" y2="174.500" class="t"/>
+<text x="364.000" y="173.150" font-size="2.25">Birke-MPX</text>
+<line x1="389.000" y1="170.600" x2="389.000" y2="174.500" class="t"/>
+<text x="398.000" y="173.150" font-size="2.25" text-anchor="end">4</text>
+<rect x="265.000" y="174.500" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="177.050" font-size="2.25">5</text>
+<line x1="273.000" y1="174.500" x2="273.000" y2="178.400" class="t"/>
+<text x="280.000" y="177.050" font-size="2.25" text-anchor="end">1</text>
+<line x1="281.000" y1="174.500" x2="281.000" y2="178.400" class="t"/>
+<text x="282.000" y="177.050" font-size="2.25">Boden</text>
+<line x1="333.000" y1="174.500" x2="333.000" y2="178.400" class="t"/>
+<text x="334.000" y="177.050" font-size="2.25">151 × 151 × 9</text>
+<line x1="363.000" y1="174.500" x2="363.000" y2="178.400" class="t"/>
+<text x="364.000" y="177.050" font-size="2.25">Birke-MPX</text>
+<line x1="389.000" y1="174.500" x2="389.000" y2="178.400" class="t"/>
+<text x="398.000" y="177.050" font-size="2.25" text-anchor="end">6</text>
+<rect x="265.000" y="178.400" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="180.950" font-size="2.25">6</text>
+<line x1="273.000" y1="178.400" x2="273.000" y2="182.300" class="t"/>
+<text x="280.000" y="180.950" font-size="2.25" text-anchor="end">4</text>
+<line x1="281.000" y1="178.400" x2="281.000" y2="182.300" class="t"/>
+<text x="282.000" y="180.950" font-size="2.25">Eckleiste</text>
+<line x1="333.000" y1="178.400" x2="333.000" y2="182.300" class="t"/>
+<text x="334.000" y="180.950" font-size="2.25">122 × 12 × 12</text>
+<line x1="363.000" y1="178.400" x2="363.000" y2="182.300" class="t"/>
+<text x="364.000" y="180.950" font-size="2.25">Buche</text>
+<line x1="389.000" y1="178.400" x2="389.000" y2="182.300" class="t"/>
+<text x="398.000" y="180.950" font-size="2.25" text-anchor="end">4</text>
+<rect x="265.000" y="182.300" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="184.850" font-size="2.25">7</text>
+<line x1="273.000" y1="182.300" x2="273.000" y2="186.200" class="t"/>
+<text x="280.000" y="184.850" font-size="2.25" text-anchor="end">4</text>
+<line x1="281.000" y1="182.300" x2="281.000" y2="186.200" class="t"/>
+<text x="282.000" y="184.850" font-size="2.25">Spanplattenschraube Senkkopf</text>
+<line x1="333.000" y1="182.300" x2="333.000" y2="186.200" class="t"/>
+<text x="334.000" y="184.850" font-size="2.25">3,5 × 25</text>
+<line x1="363.000" y1="182.300" x2="363.000" y2="186.200" class="t"/>
+<text x="364.000" y="184.850" font-size="2.25">Stahl verz.</text>
+<line x1="389.000" y1="182.300" x2="389.000" y2="186.200" class="t"/>
+<text x="390.000" y="184.850" font-size="2.25">–</text>
+<rect x="265.000" y="186.200" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="188.750" font-size="2.25">8</text>
+<line x1="273.000" y1="186.200" x2="273.000" y2="190.100" class="t"/>
+<text x="280.000" y="188.750" font-size="2.25" text-anchor="end">4</text>
+<line x1="281.000" y1="186.200" x2="281.000" y2="190.100" class="t"/>
+<text x="282.000" y="188.750" font-size="2.25">Senkschraube + Bolzen M3</text>
+<line x1="333.000" y1="186.200" x2="333.000" y2="190.100" class="t"/>
+<text x="334.000" y="188.750" font-size="2.25">M3 × 12 / 10</text>
+<line x1="363.000" y1="186.200" x2="363.000" y2="190.100" class="t"/>
+<text x="364.000" y="188.750" font-size="2.25">Stahl/Messing</text>
+<line x1="389.000" y1="186.200" x2="389.000" y2="190.100" class="t"/>
+<text x="390.000" y="188.750" font-size="2.25">–</text>
+<rect x="265.000" y="190.100" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="192.650" font-size="2.25">9</text>
+<line x1="273.000" y1="190.100" x2="273.000" y2="194.000" class="t"/>
+<text x="280.000" y="192.650" font-size="2.25" text-anchor="end">4</text>
+<line x1="281.000" y1="190.100" x2="281.000" y2="194.000" class="t"/>
+<text x="282.000" y="192.650" font-size="2.25">Distanzhülse + Schraube</text>
+<line x1="333.000" y1="190.100" x2="333.000" y2="194.000" class="t"/>
+<text x="334.000" y="192.650" font-size="2.25">10 / 2,5 × 18</text>
+<line x1="363.000" y1="190.100" x2="363.000" y2="194.000" class="t"/>
+<text x="364.000" y="192.650" font-size="2.25">PA / Stahl</text>
+<line x1="389.000" y1="190.100" x2="389.000" y2="194.000" class="t"/>
+<text x="390.000" y="192.650" font-size="2.25">–</text>
+<rect x="265.000" y="194.000" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="196.550" font-size="2.25">10</text>
+<line x1="273.000" y1="194.000" x2="273.000" y2="197.900" class="t"/>
+<text x="280.000" y="196.550" font-size="2.25" text-anchor="end">4</text>
+<line x1="281.000" y1="194.000" x2="281.000" y2="197.900" class="t"/>
+<text x="282.000" y="196.550" font-size="2.25">Gummifuss selbstklebend</text>
+<line x1="333.000" y1="194.000" x2="333.000" y2="197.900" class="t"/>
+<text x="334.000" y="196.550" font-size="2.25">Ø15 × 4</text>
+<line x1="363.000" y1="194.000" x2="363.000" y2="197.900" class="t"/>
+<text x="364.000" y="196.550" font-size="2.25">Gummi</text>
+<line x1="389.000" y1="194.000" x2="389.000" y2="197.900" class="t"/>
+<text x="398.000" y="196.550" font-size="2.25" text-anchor="end">6</text>
+<rect x="265.000" y="197.900" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="200.450" font-size="2.25">11</text>
+<line x1="273.000" y1="197.900" x2="273.000" y2="201.800" class="t"/>
+<text x="274.000" y="200.450" font-size="2.25">–</text>
+<line x1="281.000" y1="197.900" x2="281.000" y2="201.800" class="t"/>
+<text x="282.000" y="200.450" font-size="2.25">Holzleim</text>
+<line x1="333.000" y1="197.900" x2="333.000" y2="201.800" class="t"/>
+<text x="334.000" y="200.450" font-size="2.25">D3</text>
+<line x1="363.000" y1="197.900" x2="363.000" y2="201.800" class="t"/>
+<text x="364.000" y="200.450" font-size="2.25">PVAc</text>
+<line x1="389.000" y1="197.900" x2="389.000" y2="201.800" class="t"/>
+<text x="390.000" y="200.450" font-size="2.25">–</text>
+<rect x="265.000" y="201.800" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="204.350" font-size="2.25">12</text>
+<line x1="273.000" y1="201.800" x2="273.000" y2="205.700" class="t"/>
+<text x="280.000" y="204.350" font-size="2.25" text-anchor="end">1</text>
+<line x1="281.000" y1="201.800" x2="281.000" y2="205.700" class="t"/>
+<text x="282.000" y="204.350" font-size="2.25">Halteplatte Lautsprecher</text>
+<line x1="333.000" y1="201.800" x2="333.000" y2="205.700" class="t"/>
+<text x="334.000" y="204.350" font-size="2.25">72 × 72 × 9</text>
+<line x1="363.000" y1="201.800" x2="363.000" y2="205.700" class="t"/>
+<text x="364.000" y="204.350" font-size="2.25">Birke-MPX</text>
+<line x1="389.000" y1="201.800" x2="389.000" y2="205.700" class="t"/>
+<text x="398.000" y="204.350" font-size="2.25" text-anchor="end">11</text>
+<rect x="265.000" y="205.700" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="208.250" font-size="2.25">13</text>
+<line x1="273.000" y1="205.700" x2="273.000" y2="209.600" class="t"/>
+<text x="280.000" y="208.250" font-size="2.25" text-anchor="end">1</text>
+<line x1="281.000" y1="205.700" x2="281.000" y2="209.600" class="t"/>
+<text x="282.000" y="208.250" font-size="2.25">Moosgummi-Ring</text>
+<line x1="333.000" y1="205.700" x2="333.000" y2="209.600" class="t"/>
+<text x="334.000" y="208.250" font-size="2.25">Ø67/46 × 2</text>
+<line x1="363.000" y1="205.700" x2="363.000" y2="209.600" class="t"/>
+<text x="364.000" y="208.250" font-size="2.25">Zellkautschuk</text>
+<line x1="389.000" y1="205.700" x2="389.000" y2="209.600" class="t"/>
+<text x="398.000" y="208.250" font-size="2.25" text-anchor="end">11</text>
+<rect x="265.000" y="209.600" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="212.150" font-size="2.25">14</text>
+<line x1="273.000" y1="209.600" x2="273.000" y2="213.500" class="t"/>
+<text x="280.000" y="212.150" font-size="2.25" text-anchor="end">2</text>
+<line x1="281.000" y1="209.600" x2="281.000" y2="213.500" class="t"/>
+<text x="282.000" y="212.150" font-size="2.25">Konsole USB-C / microSD</text>
+<line x1="333.000" y1="209.600" x2="333.000" y2="213.500" class="t"/>
+<text x="334.000" y="212.150" font-size="2.25">26 × 14 × 9</text>
+<line x1="363.000" y1="209.600" x2="363.000" y2="213.500" class="t"/>
+<text x="364.000" y="212.150" font-size="2.25">Birke-MPX</text>
+<line x1="389.000" y1="209.600" x2="389.000" y2="213.500" class="t"/>
+<text x="398.000" y="212.150" font-size="2.25" text-anchor="end">11</text>
+<rect x="265.000" y="213.500" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="216.050" font-size="2.25">15</text>
+<line x1="273.000" y1="213.500" x2="273.000" y2="217.400" class="t"/>
+<text x="280.000" y="216.050" font-size="2.25" text-anchor="end">4</text>
+<line x1="281.000" y1="213.500" x2="281.000" y2="217.400" class="t"/>
+<text x="282.000" y="216.050" font-size="2.25">Spanplattenschraube Senkkopf</text>
+<line x1="333.000" y1="213.500" x2="333.000" y2="217.400" class="t"/>
+<text x="334.000" y="216.050" font-size="2.25">3 × 16</text>
+<line x1="363.000" y1="213.500" x2="363.000" y2="217.400" class="t"/>
+<text x="364.000" y="216.050" font-size="2.25">Stahl verz.</text>
+<line x1="389.000" y1="213.500" x2="389.000" y2="217.400" class="t"/>
+<text x="398.000" y="216.050" font-size="2.25" text-anchor="end">9</text>
+<rect x="265.000" y="217.400" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="219.950" font-size="2.25">16</text>
+<line x1="273.000" y1="217.400" x2="273.000" y2="221.300" class="t"/>
+<text x="280.000" y="219.950" font-size="2.25" text-anchor="end">4</text>
+<line x1="281.000" y1="217.400" x2="281.000" y2="221.300" class="t"/>
+<text x="282.000" y="219.950" font-size="2.25">Schraube Linsenkopf</text>
+<line x1="333.000" y1="217.400" x2="333.000" y2="221.300" class="t"/>
+<text x="334.000" y="219.950" font-size="2.25">2,5 × 10</text>
+<line x1="363.000" y1="217.400" x2="363.000" y2="221.300" class="t"/>
+<text x="364.000" y="219.950" font-size="2.25">Stahl verz.</text>
+<line x1="389.000" y1="217.400" x2="389.000" y2="221.300" class="t"/>
+<text x="398.000" y="219.950" font-size="2.25" text-anchor="end">10</text>
+<rect x="265.000" y="221.300" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="223.850" font-size="2.25">17</text>
+<line x1="273.000" y1="221.300" x2="273.000" y2="225.200" class="t"/>
+<text x="280.000" y="223.850" font-size="2.25" text-anchor="end">2</text>
+<line x1="281.000" y1="221.300" x2="281.000" y2="225.200" class="t"/>
+<text x="282.000" y="223.850" font-size="2.25">Spanplattenschraube Senkkopf</text>
+<line x1="333.000" y1="221.300" x2="333.000" y2="225.200" class="t"/>
+<text x="334.000" y="223.850" font-size="2.25">2,5 × 8</text>
+<line x1="363.000" y1="221.300" x2="363.000" y2="225.200" class="t"/>
+<text x="364.000" y="223.850" font-size="2.25">Stahl verz.</text>
+<line x1="389.000" y1="221.300" x2="389.000" y2="225.200" class="t"/>
+<text x="398.000" y="223.850" font-size="2.25" text-anchor="end">10</text>
+<rect x="265.000" y="225.200" width="134.000" height="3.900" class="t"/>
+<text x="266.000" y="227.750" font-size="2.25">18</text>
+<line x1="273.000" y1="225.200" x2="273.000" y2="229.100" class="t"/>
+<text x="280.000" y="227.750" font-size="2.25" text-anchor="end">3</text>
+<line x1="281.000" y1="225.200" x2="281.000" y2="229.100" class="t"/>
+<text x="282.000" y="227.750" font-size="2.25">Kabelbinder + Klebesockel</text>
+<line x1="333.000" y1="225.200" x2="333.000" y2="229.100" class="t"/>
+<text x="334.000" y="227.750" font-size="2.25">2,5 × 100</text>
+<line x1="363.000" y1="225.200" x2="363.000" y2="229.100" class="t"/>
+<text x="364.000" y="227.750" font-size="2.25">PA</text>
+<line x1="389.000" y1="225.200" x2="389.000" y2="229.100" class="t"/>
+<text x="398.000" y="227.750" font-size="2.25" text-anchor="end">10</text>
+<text x="265.000" y="232.600" font-size="2.2">Multiplex Birke BB/BB 9 mm, Ist-Dicke messen; abweichend → T in gen_gehaeuse.py (Blatt 7).</text>
+<text x="265.000" y="235.790" font-size="2.2">Kanten aussen gebrochen 0,5, wo nicht anders angegeben. Oberfläche speichelfest (EN 71-3).</text>
 </svg>

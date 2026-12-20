@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0mm" height="297.0mm" viewBox="0 0 420.0 297.0">
+<style>
+.k{stroke:#000;stroke-width:.5;fill:none;stroke-linejoin:round}
+.t{stroke:#000;stroke-width:.25;fill:none}
+.h{stroke:#000;stroke-width:.25;fill:none;stroke-dasharray:2 1}
+.c{stroke:#000;stroke-width:.18;fill:none;stroke-dasharray:6 1.2 1 1.2}
+.d{stroke:#000;stroke-width:.18;fill:none}
+.r{stroke:#b03a2e;stroke-width:.25;fill:none;stroke-dasharray:1.2 .8}
+.sec{stroke:#000;stroke-width:.5;stroke-linejoin:round}
+text{font-family:Arial,Helvetica,sans-serif;fill:#000}
+</style>
+<defs>
+<pattern id="h45" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="h135" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="hx" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="1.6" stroke="#000" stroke-width=".15"/>
+<line x1="0" y1="0" x2="1.6" y2="0" stroke="#000" stroke-width=".15"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="10" width="390.0" height="277.0" class="k" style="stroke-width:.7"/>
+<line x1="210.0" y1="10" x2="210.0" y2="5" class="k"/>
+<line x1="210.0" y1="287.0" x2="210.0" y2="292.0" class="k"/>
+<line x1="20" y1="148.5" x2="13" y2="148.5" class="k"/>
+<line x1="410.0" y1="148.5" x2="415.0" y2="148.5" class="k"/>
+<rect x="230.0" y="251.0" width="180" height="36" class="k" style="fill:#fff"/>
+<rect x="230.0" y="251.0" width="110" height="12" class="t"/>
+<text x="231.0" y="253.4" font-size="1.9" style="fill:#555">Benennung</text>
+<text x="231.5" y="261.4" font-size="4.6" font-weight="bold">Einbau der Bauteile: Rückwand und Boden</text>
+<rect x="340.0" y="251.0" width="70" height="12" class="t"/>
+<text x="341.0" y="253.4" font-size="1.9" style="fill:#555">Teil / Pos.</text>
+<text x="341.5" y="261.4" font-size="2.8">Pos. 3, 5, 14</text>
+<rect x="230.0" y="263.0" width="50" height="8" class="t"/>
+<text x="231.0" y="265.4" font-size="1.9" style="fill:#555">Werkstoff</text>
+<text x="231.5" y="269.4" font-size="2.8">Birke-Multiplex 9 mm</text>
+<rect x="280.0" y="263.0" width="30" height="8" class="t"/>
+<text x="281.0" y="265.4" font-size="1.9" style="fill:#555">Massstab</text>
+<text x="281.5" y="269.4" font-size="3.2">2:1 / 1:1</text>
+<rect x="310.0" y="263.0" width="50" height="8" class="t"/>
+<text x="311.0" y="265.4" font-size="1.9" style="fill:#555">Allgemeintoleranz</text>
+<text x="311.5" y="269.4" font-size="2.6">Blatt 7, Klasse «Holz fein»</text>
+<rect x="360.0" y="263.0" width="50" height="8" class="t"/>
+<text x="361.0" y="265.4" font-size="1.9" style="fill:#555">Masse in</text>
+<text x="361.5" y="269.4" font-size="3.2">mm</text>
+<rect x="230.0" y="271.0" width="50" height="8" class="t"/>
+<text x="231.0" y="273.4" font-size="1.9" style="fill:#555">Projekt</text>
+<text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
+<rect x="280.0" y="271.0" width="40" height="8" class="t"/>
+<text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
+<text x="281.5" y="277.4" font-size="3.0">20.12.2026</text>
+<rect x="320.0" y="271.0" width="40" height="8" class="t"/>
+<text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
+<text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
+<rect x="360.0" y="271.0" width="50" height="8" class="t"/>
+<text x="361.0" y="273.4" font-size="1.9" style="fill:#555">Zeichnungs-Nr.</text>
+<text x="361.5" y="277.4" font-size="3.2">EIN-GEH-10</text>
+<rect x="230.0" y="279.0" width="130" height="8" class="t"/>
+<text x="231.0" y="281.4" font-size="1.9" style="fill:#555">Quelle</text>
+<text x="231.5" y="285.4" font-size="2.6">hardware/gehaeuse/gen_gehaeuse.py – nicht von Hand ändern</text>
+<rect x="360.0" y="279.0" width="50" height="8" class="t"/>
+<text x="361.0" y="281.4" font-size="1.9" style="fill:#555">Blatt</text>
+<text x="361.5" y="285.4" font-size="3.4">10 / 11</text>
+<g transform="translate(390.0 256.6)"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/><circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/><line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>
+<text x="30.000" y="24.000" font-size="3.3" font-weight="bold">Schnitt G–G  2:1  (Rückwand bei x = 50, Blick von links)</text>
+<rect x="112.000" y="188.000" width="12.020" height="34.020" style="fill:url(#h45);stroke:none"/>
+<rect x="112.000" y="126.000" width="12.020" height="30.020" style="fill:url(#h45);stroke:none"/>
+<rect x="112.000" y="78.000" width="12.020" height="20.020" style="fill:url(#h45);stroke:none"/>
+<rect x="124.000" y="188.000" width="6.020" height="34.020" style="fill:url(#h45);stroke:none"/>
+<rect x="124.000" y="179.500" width="6.020" height="8.520" style="fill:url(#h45);stroke:none"/>
+<rect x="124.000" y="156.000" width="6.020" height="8.520" style="fill:url(#h45);stroke:none"/>
+<rect x="124.000" y="126.000" width="6.020" height="30.020" style="fill:url(#h45);stroke:none"/>
+<rect x="124.000" y="114.500" width="6.020" height="11.520" style="fill:url(#h45);stroke:none"/>
+<rect x="124.000" y="98.000" width="6.020" height="11.520" style="fill:url(#h45);stroke:none"/>
+<rect x="124.000" y="78.000" width="6.020" height="20.020" style="fill:url(#h45);stroke:none"/>
+<line x1="112.000" y1="222.000" x2="112.000" y2="188.000" class="k"/>
+<line x1="112.000" y1="222.000" x2="124.000" y2="222.000" class="k"/>
+<line x1="112.000" y1="188.000" x2="124.000" y2="188.000" class="k"/>
+<line x1="112.000" y1="156.000" x2="112.000" y2="126.000" class="k"/>
+<line x1="112.000" y1="156.000" x2="124.000" y2="156.000" class="k"/>
+<line x1="112.000" y1="126.000" x2="124.000" y2="126.000" class="k"/>
+<line x1="112.000" y1="98.000" x2="112.000" y2="78.000" class="k"/>
+<line x1="112.000" y1="98.000" x2="124.000" y2="98.000" class="k"/>
+<line x1="112.000" y1="78.000" x2="124.000" y2="78.000" class="k"/>
+<line x1="130.000" y1="222.000" x2="130.000" y2="188.000" class="k"/>
+<line x1="124.000" y1="222.000" x2="130.000" y2="222.000" class="k"/>
+<line x1="124.000" y1="188.000" x2="124.000" y2="179.500" class="k"/>
+<line x1="130.000" y1="188.000" x2="130.000" y2="179.500" class="k"/>
+<line x1="124.000" y1="179.500" x2="130.000" y2="179.500" class="k"/>
+<line x1="124.000" y1="164.500" x2="124.000" y2="156.000" class="k"/>
+<line x1="130.000" y1="164.500" x2="130.000" y2="156.000" class="k"/>
+<line x1="124.000" y1="164.500" x2="130.000" y2="164.500" class="k"/>
+<line x1="130.000" y1="156.000" x2="130.000" y2="126.000" class="k"/>
+<line x1="124.000" y1="126.000" x2="124.000" y2="114.500" class="k"/>
+<line x1="130.000" y1="126.000" x2="130.000" y2="114.500" class="k"/>
+<line x1="124.000" y1="114.500" x2="130.000" y2="114.500" class="k"/>
+<line x1="124.000" y1="109.500" x2="124.000" y2="98.000" class="k"/>
+<line x1="130.000" y1="109.500" x2="130.000" y2="98.000" class="k"/>
+<line x1="124.000" y1="109.500" x2="130.000" y2="109.500" class="k"/>
+<line x1="130.000" y1="98.000" x2="130.000" y2="78.000" class="k"/>
+<line x1="124.000" y1="78.000" x2="130.000" y2="78.000" class="k"/>
+<path d="M110.00 78.00Q115.50 76.50 121.00 78.00T132.00 78.00" class="t"/>
+<rect x="44.000" y="204.000" width="67.020" height="18.020" style="fill:url(#h135);stroke:none"/>
+<line x1="44.000" y1="222.000" x2="44.000" y2="204.000" class="k"/>
+<line x1="111.000" y1="222.000" x2="111.000" y2="204.000" class="k"/>
+<line x1="44.000" y1="222.000" x2="111.000" y2="222.000" class="k"/>
+<line x1="44.000" y1="204.000" x2="111.000" y2="204.000" class="k"/>
+<path d="M44.00 222.00Q44.00 220.50 44.00 222.00T44.00 222.00" class="t"/>
+<rect x="84.000" y="178.400" width="28.000" height="18.000" class="sec" style="fill:url(#h135)"/>
+<rect x="94.000" y="175.200" width="30.000" height="3.200" class="k" style="fill:#2f6b4a"/>
+<rect x="109.200" y="168.800" width="14.800" height="6.400" class="k" style="fill:#c9ccd0"/>
+<rect x="84.000" y="117.000" width="28.000" height="18.000" class="sec" style="fill:url(#h135)"/>
+<rect x="78.200" y="113.800" width="45.800" height="3.200" class="k" style="fill:#2f6b4a"/>
+<rect x="96.000" y="110.200" width="28.000" height="3.600" class="k" style="fill:#c9ccd0"/>
+<rect x="110.800" y="169.600" width="47.200" height="4.800" class="h" style="fill:none"/>
+<rect x="124.000" y="165.600" width="34.000" height="12.800" class="h" style="fill:none"/>
+<rect x="98.000" y="111.200" width="33.200" height="1.600" class="h" style="fill:none"/>
+<circle cx="128.000" cy="90.000" r="0.500" class="d" style="fill:#000"/>
+<line x1="128.000" y1="90.000" x2="150.000" y2="40.000" class="d"/>
+<line x1="150.000" y1="40.000" x2="186.250" y2="40.000" class="d"/>
+<text x="150.000" y="39.200" font-size="2.5">Rückwand Pos. 3 (geschnitten)</text>
+<circle cx="120.000" cy="109.200" r="0.500" class="d" style="fill:#000"/>
+<line x1="120.000" y1="109.200" x2="150.000" y2="50.000" class="d"/>
+<line x1="150.000" y1="50.000" x2="208.750" y2="50.000" class="d"/>
+<text x="150.000" y="49.200" font-size="2.5">microSD-Breakout, Kartenschacht am Taschengrund</text>
+<circle cx="100.000" cy="125.000" r="0.500" class="d" style="fill:#000"/>
+<line x1="100.000" y1="125.000" x2="150.000" y2="58.000" class="d"/>
+<line x1="150.000" y1="58.000" x2="200.000" y2="58.000" class="d"/>
+<text x="150.000" y="57.200" font-size="2.5">Konsole Pos. 14, an die Rückwand geleimt</text>
+<circle cx="104.000" cy="115.400" r="0.500" class="d" style="fill:#000"/>
+<line x1="104.000" y1="115.400" x2="150.000" y2="66.000" class="d"/>
+<line x1="150.000" y1="66.000" x2="196.250" y2="66.000" class="d"/>
+<text x="150.000" y="65.200" font-size="2.5">2 × Schraube 2,5 × 10 oder 2-K-Kleber</text>
+<circle cx="134.000" cy="112.000" r="0.500" class="d" style="fill:#000"/>
+<line x1="134.000" y1="112.000" x2="150.000" y2="74.000" class="d"/>
+<line x1="150.000" y1="74.000" x2="202.500" y2="74.000" class="d"/>
+<text x="150.000" y="73.200" font-size="2.5">Karte (gestrichelt) durch Schlitz 13 × 2,5</text>
+<circle cx="118.000" cy="168.800" r="0.500" class="d" style="fill:#000"/>
+<line x1="118.000" y1="168.800" x2="150.000" y2="96.000" class="d"/>
+<line x1="150.000" y1="96.000" x2="211.250" y2="96.000" class="d"/>
+<text x="150.000" y="95.200" font-size="2.5">USB-C-Breakout, Buchse stösst an den Taschengrund</text>
+<circle cx="142.000" cy="165.600" r="0.500" class="d" style="fill:#000"/>
+<line x1="142.000" y1="165.600" x2="150.000" y2="104.000" class="d"/>
+<line x1="150.000" y1="104.000" x2="207.500" y2="104.000" class="d"/>
+<text x="150.000" y="103.200" font-size="2.5">Stecker: Kragen taucht in den Schlitz 13 × 7,5</text>
+<circle cx="100.000" cy="186.400" r="0.500" class="d" style="fill:#000"/>
+<line x1="100.000" y1="186.400" x2="150.000" y2="112.000" class="d"/>
+<line x1="150.000" y1="112.000" x2="188.750" y2="112.000" class="d"/>
+<text x="150.000" y="111.200" font-size="2.5">Konsole Pos. 14 (gleiches Teil)</text>
+<circle cx="60.000" cy="214.000" r="0.500" class="d" style="fill:#000"/>
+<line x1="60.000" y1="214.000" x2="150.000" y2="130.000" class="d"/>
+<line x1="150.000" y1="130.000" x2="190.000" y2="130.000" class="d"/>
+<text x="150.000" y="129.200" font-size="2.5">Boden Pos. 5 (0,5 Luft zur Wand)</text>
+<line x1="83.200" y1="178.400" x2="76.500" y2="178.400" class="d"/>
+<line x1="83.200" y1="222.000" x2="76.500" y2="222.000" class="d"/>
+<line x1="78.000" y1="178.400" x2="78.000" y2="222.000" class="d"/>
+<polygon points="78.000,178.400 78.550,180.900 77.450,180.900" class="d" style="fill:#000"/>
+<polygon points="78.000,222.000 77.450,219.500 78.550,219.500" class="d" style="fill:#000"/>
+<text x="77.200" y="200.200" font-size="2.4" text-anchor="middle" transform="rotate(-90 77.200 200.200)">21,8</text>
+<line x1="83.200" y1="117.000" x2="69.500" y2="117.000" class="d"/>
+<line x1="83.200" y1="222.000" x2="69.500" y2="222.000" class="d"/>
+<line x1="71.000" y1="117.000" x2="71.000" y2="222.000" class="d"/>
+<polygon points="71.000,117.000 71.550,119.500 70.450,119.500" class="d" style="fill:#000"/>
+<polygon points="71.000,222.000 70.450,219.500 71.550,219.500" class="d" style="fill:#000"/>
+<text x="70.200" y="169.500" font-size="2.4" text-anchor="middle" transform="rotate(-90 70.200 169.500)">52,5</text>
+<line x1="84.000" y1="116.200" x2="84.000" y2="106.500" class="d"/>
+<line x1="112.000" y1="116.200" x2="112.000" y2="106.500" class="d"/>
+<line x1="84.000" y1="108.000" x2="112.000" y2="108.000" class="d"/>
+<polygon points="84.000,108.000 86.500,107.450 86.500,108.550" class="d" style="fill:#000"/>
+<polygon points="112.000,108.000 109.500,108.550 109.500,107.450" class="d" style="fill:#000"/>
+<text x="98.000" y="107.200" font-size="2.4" text-anchor="middle">14</text>
+<line x1="124.000" y1="77.200" x2="124.000" y2="71.500" class="d"/>
+<line x1="130.000" y1="77.200" x2="130.000" y2="71.500" class="d"/>
+<line x1="124.000" y1="73.000" x2="130.000" y2="73.000" class="d"/>
+<line x1="120.000" y1="73.000" x2="134.000" y2="73.000" class="d"/>
+<polygon points="124.000,73.000 121.500,73.550 121.500,72.450" class="d" style="fill:#000"/>
+<polygon points="130.000,73.000 132.500,72.450 132.500,73.550" class="d" style="fill:#000"/>
+<text x="134.500" y="72.200" font-size="2.4">3</text>
+<text x="48.000" y="234.000" font-size="2.3">Masse ab Unterkante Gehäuse</text>
+<text x="250.000" y="24.000" font-size="3.0" font-weight="bold">Detail H  2:1  Ein/Aus-Kippschalter</text>
+<rect x="294.000" y="84.000" width="12.020" height="8.020" style="fill:url(#h45);stroke:none"/>
+<rect x="294.000" y="44.000" width="12.020" height="8.020" style="fill:url(#h45);stroke:none"/>
+<rect x="306.000" y="84.000" width="6.020" height="8.020" style="fill:url(#h45);stroke:none"/>
+<rect x="306.000" y="74.500" width="6.020" height="9.520" style="fill:url(#h45);stroke:none"/>
+<rect x="306.000" y="52.000" width="6.020" height="9.520" style="fill:url(#h45);stroke:none"/>
+<rect x="306.000" y="44.000" width="6.020" height="8.020" style="fill:url(#h45);stroke:none"/>
+<line x1="294.000" y1="92.000" x2="294.000" y2="84.000" class="k"/>
+<line x1="294.000" y1="92.000" x2="306.000" y2="92.000" class="k"/>
+<line x1="294.000" y1="84.000" x2="306.000" y2="84.000" class="k"/>
+<line x1="294.000" y1="52.000" x2="294.000" y2="44.000" class="k"/>
+<line x1="294.000" y1="52.000" x2="306.000" y2="52.000" class="k"/>
+<line x1="294.000" y1="44.000" x2="306.000" y2="44.000" class="k"/>
+<line x1="312.000" y1="92.000" x2="312.000" y2="84.000" class="k"/>
+<line x1="306.000" y1="92.000" x2="312.000" y2="92.000" class="k"/>
+<line x1="306.000" y1="84.000" x2="306.000" y2="74.500" class="k"/>
+<line x1="312.000" y1="84.000" x2="312.000" y2="74.500" class="k"/>
+<line x1="306.000" y1="74.500" x2="312.000" y2="74.500" class="k"/>
+<line x1="306.000" y1="61.500" x2="306.000" y2="52.000" class="k"/>
+<line x1="312.000" y1="61.500" x2="312.000" y2="52.000" class="k"/>
+<line x1="306.000" y1="61.500" x2="312.000" y2="61.500" class="k"/>
+<line x1="312.000" y1="52.000" x2="312.000" y2="44.000" class="k"/>
+<line x1="306.000" y1="44.000" x2="312.000" y2="44.000" class="k"/>
+<path d="M292.00 92.00Q297.50 90.50 303.00 92.00T314.00 92.00" class="t"/>
+<path d="M292.00 44.00Q297.50 42.50 303.00 44.00T314.00 44.00" class="t"/>
+<rect x="270.000" y="55.000" width="36.000" height="26.000" class="k" style="fill:#e4e4e4"/>
+<rect x="306.000" y="62.000" width="18.000" height="12.000" class="t" style="fill:#c9ccd0"/>
+<rect x="314.000" y="58.400" width="5.000" height="19.200" class="t" style="fill:#a9adb2"/>
+<rect x="312.000" y="56.000" width="2.000" height="24.000" class="t" style="fill:#d0d0d0"/>
+<polygon points="324.000,70.800 346.000,62.000 346.000,56.400 324.000,65.200" class="t" style="fill:#c9ccd0"/>
+<text x="262.000" y="50.000" font-size="2.3">Ø16 × 6 von innen, Körper darin</text>
+<text x="320.000" y="86.000" font-size="2.3">Sicherungsscheibe + Mutter M6</text>
+<line x1="270.000" y1="76.000" x2="264.000" y2="76.000" class="t"/>
+<line x1="270.000" y1="68.000" x2="264.000" y2="68.000" class="t"/>
+<line x1="270.000" y1="60.000" x2="264.000" y2="60.000" class="t"/>
+<text x="254.000" y="86.000" font-size="2.3">Litzen zu J2</text>
+<text x="250.000" y="112.000" font-size="3.0" font-weight="bold">Detail J  2:1  Platinenbolzen</text>
+<rect x="262.000" y="171.800" width="13.520" height="3.220" style="fill:url(#h135);stroke:none"/>
+<rect x="262.000" y="157.000" width="13.520" height="14.820" style="fill:url(#h135);stroke:none"/>
+<rect x="275.500" y="171.800" width="3.120" height="3.220" style="fill:url(#h135);stroke:none"/>
+<rect x="275.500" y="157.000" width="3.120" height="14.820" style="fill:url(#h135);stroke:none"/>
+<rect x="285.400" y="171.800" width="3.120" height="3.220" style="fill:url(#h135);stroke:none"/>
+<rect x="285.400" y="157.000" width="3.120" height="14.820" style="fill:url(#h135);stroke:none"/>
+<rect x="288.500" y="171.800" width="13.520" height="3.220" style="fill:url(#h135);stroke:none"/>
+<rect x="288.500" y="157.000" width="13.520" height="14.820" style="fill:url(#h135);stroke:none"/>
+<line x1="262.000" y1="175.000" x2="262.000" y2="171.800" class="k"/>
+<line x1="262.000" y1="175.000" x2="275.500" y2="175.000" class="k"/>
+<line x1="262.000" y1="171.800" x2="262.000" y2="157.000" class="k"/>
+<line x1="262.000" y1="157.000" x2="275.500" y2="157.000" class="k"/>
+<line x1="278.600" y1="175.000" x2="278.600" y2="171.800" class="k"/>
+<line x1="275.500" y1="175.000" x2="278.600" y2="175.000" class="k"/>
+<line x1="278.600" y1="171.800" x2="278.600" y2="157.000" class="k"/>
+<line x1="275.500" y1="157.000" x2="278.600" y2="157.000" class="k"/>
+<line x1="285.400" y1="175.000" x2="285.400" y2="171.800" class="k"/>
+<line x1="285.400" y1="175.000" x2="288.500" y2="175.000" class="k"/>
+<line x1="285.400" y1="171.800" x2="285.400" y2="157.000" class="k"/>
+<line x1="285.400" y1="157.000" x2="288.500" y2="157.000" class="k"/>
+<line x1="302.000" y1="175.000" x2="302.000" y2="171.800" class="k"/>
+<line x1="288.500" y1="175.000" x2="302.000" y2="175.000" class="k"/>
+<line x1="302.000" y1="171.800" x2="302.000" y2="157.000" class="k"/>
+<line x1="288.500" y1="157.000" x2="302.000" y2="157.000" class="k"/>
+<polygon points="275.600,175.000 288.400,175.000 285.000,171.600 285.000,143.000 279.000,143.000 279.000,171.600" class="t" style="fill:#c9ccd0"/>
+<rect x="276.500" y="137.000" width="11.000" height="20.000" class="k" style="fill:#d6b65a"/>
+<rect x="264.000" y="133.800" width="36.000" height="3.200" class="k" style="fill:#2f6b4a"/>
+<rect x="279.000" y="125.800" width="6.000" height="8.000" class="t" style="fill:#c9ccd0"/>
+<rect x="276.500" y="127.800" width="11.000" height="6.000" class="t" style="fill:#b0b0b0"/>
+<text x="290.000" y="149.000" font-size="2.3">Bolzen M3 × 10</text>
+<text x="302.000" y="133.000" font-size="2.3">Platine</text>
+<text x="290.000" y="124.000" font-size="2.3">M3 × 6</text>
+<text x="290.000" y="181.000" font-size="2.3">Senkschraube M3 × 12 von unten</text>
+<text x="250.000" y="190.000" font-size="3.0" font-weight="bold">Akkuhalter 1:1 (Schnitt quer zur Zelle)</text>
+<rect x="262.000" y="229.000" width="80.020" height="9.020" style="fill:url(#h135);stroke:none"/>
+<line x1="262.000" y1="238.000" x2="262.000" y2="229.000" class="k"/>
+<line x1="342.000" y1="238.000" x2="342.000" y2="229.000" class="k"/>
+<line x1="262.000" y1="238.000" x2="342.000" y2="238.000" class="k"/>
+<line x1="262.000" y1="229.000" x2="342.000" y2="229.000" class="k"/>
+<path d="M262.00 238.00Q262.00 234.25 262.00 233.50T262.00 229.00" class="t"/>
+<path d="M342.00 238.00Q342.00 234.25 342.00 233.50T342.00 229.00" class="t"/>
+<polygon points="287.000,229.000 317.000,229.000 317.000,211.000 315.500,211.000 315.500,227.500 288.500,227.500 288.500,211.000 287.000,211.000" class="t" style="fill:#2a2a2a"/>
+<circle cx="302.000" cy="214.500" r="13.000" class="t" style="fill:#7fb7c0"/>
+<polygon points="291.800,227.500 296.200,227.500 295.200,228.700 295.200,235.500 292.800,235.500 292.800,228.700" class="t" style="fill:#c9ccd0"/>
+<polygon points="307.800,227.500 312.200,227.500 311.200,228.700 311.200,235.500 308.800,235.500 308.800,228.700" class="t" style="fill:#c9ccd0"/>
+<circle cx="302.000" cy="214.500" r="14.300" class="h"/>
+<text x="319.000" y="207.000" font-size="2.3">Kabelbinder um Halter und Zelle</text>
+<text x="319.000" y="226.000" font-size="2.3">2 × Schraube 2,5 × 8 (6,5 im Holz)</text>
+<text x="319.000" y="217.000" font-size="2.3">Zelle 26650</text>
+</svg>

@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0mm" height="297.0mm" viewBox="0 0 420.0 297.0">
+<style>
+.k{stroke:#000;stroke-width:.5;fill:none;stroke-linejoin:round}
+.t{stroke:#000;stroke-width:.25;fill:none}
+.h{stroke:#000;stroke-width:.25;fill:none;stroke-dasharray:2 1}
+.c{stroke:#000;stroke-width:.18;fill:none;stroke-dasharray:6 1.2 1 1.2}
+.d{stroke:#000;stroke-width:.18;fill:none}
+.r{stroke:#b03a2e;stroke-width:.25;fill:none;stroke-dasharray:1.2 .8}
+.sec{stroke:#000;stroke-width:.5;stroke-linejoin:round}
+text{font-family:Arial,Helvetica,sans-serif;fill:#000}
+</style>
+<defs>
+<pattern id="h45" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="h135" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="hx" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="1.6" stroke="#000" stroke-width=".15"/>
+<line x1="0" y1="0" x2="1.6" y2="0" stroke="#000" stroke-width=".15"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="10" width="390.0" height="277.0" class="k" style="stroke-width:.7"/>
+<line x1="210.0" y1="10" x2="210.0" y2="5" class="k"/>
+<line x1="210.0" y1="287.0" x2="210.0" y2="292.0" class="k"/>
+<line x1="20" y1="148.5" x2="13" y2="148.5" class="k"/>
+<line x1="410.0" y1="148.5" x2="415.0" y2="148.5" class="k"/>
+<rect x="230.0" y="251.0" width="180" height="36" class="k" style="fill:#fff"/>
+<rect x="230.0" y="251.0" width="110" height="12" class="t"/>
+<text x="231.0" y="253.4" font-size="1.9" style="fill:#555">Benennung</text>
+<text x="231.5" y="261.4" font-size="4.6" font-weight="bold">Hilfsteile und Befestigungsliste</text>
+<rect x="340.0" y="251.0" width="70" height="12" class="t"/>
+<text x="341.0" y="253.4" font-size="1.9" style="fill:#555">Teil / Pos.</text>
+<text x="341.5" y="261.4" font-size="2.8">Pos. 12–14</text>
+<rect x="230.0" y="263.0" width="50" height="8" class="t"/>
+<text x="231.0" y="265.4" font-size="1.9" style="fill:#555">Werkstoff</text>
+<text x="231.5" y="269.4" font-size="2.8">Birke-Multiplex 9 mm</text>
+<rect x="280.0" y="263.0" width="30" height="8" class="t"/>
+<text x="281.0" y="265.4" font-size="1.9" style="fill:#555">Massstab</text>
+<text x="281.5" y="269.4" font-size="3.2">1:1</text>
+<rect x="310.0" y="263.0" width="50" height="8" class="t"/>
+<text x="311.0" y="265.4" font-size="1.9" style="fill:#555">Allgemeintoleranz</text>
+<text x="311.5" y="269.4" font-size="2.6">Blatt 7, Klasse «Holz fein»</text>
+<rect x="360.0" y="263.0" width="50" height="8" class="t"/>
+<text x="361.0" y="265.4" font-size="1.9" style="fill:#555">Masse in</text>
+<text x="361.5" y="269.4" font-size="3.2">mm</text>
+<rect x="230.0" y="271.0" width="50" height="8" class="t"/>
+<text x="231.0" y="273.4" font-size="1.9" style="fill:#555">Projekt</text>
+<text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
+<rect x="280.0" y="271.0" width="40" height="8" class="t"/>
+<text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
+<text x="281.5" y="277.4" font-size="3.0">20.12.2026</text>
+<rect x="320.0" y="271.0" width="40" height="8" class="t"/>
+<text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
+<text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
+<rect x="360.0" y="271.0" width="50" height="8" class="t"/>
+<text x="361.0" y="273.4" font-size="1.9" style="fill:#555">Zeichnungs-Nr.</text>
+<text x="361.5" y="277.4" font-size="3.2">EIN-GEH-11</text>
+<rect x="230.0" y="279.0" width="130" height="8" class="t"/>
+<text x="231.0" y="281.4" font-size="1.9" style="fill:#555">Quelle</text>
+<text x="231.5" y="285.4" font-size="2.6">hardware/gehaeuse/gen_gehaeuse.py – nicht von Hand ändern</text>
+<rect x="360.0" y="279.0" width="50" height="8" class="t"/>
+<text x="361.0" y="281.4" font-size="1.9" style="fill:#555">Blatt</text>
+<text x="361.5" y="285.4" font-size="3.4">11 / 11</text>
+<g transform="translate(390.0 256.6)"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/><circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/><line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>
+<text x="30.000" y="24.000" font-size="3.3" font-weight="bold">Pos. 12  Halteplatte Lautsprecher, 1 ×, Multiplex 9</text>
+<rect x="45.000" y="40.000" width="72.000" height="72.000" class="k"/>
+<circle cx="81.000" cy="76.000" r="23.000" class="k"/>
+<line x1="56.500" y1="76.000" x2="105.500" y2="76.000" class="c"/>
+<line x1="81.000" y1="51.500" x2="81.000" y2="100.500" class="c"/>
+<circle cx="50.000" cy="45.000" r="1.750" class="k"/>
+<circle cx="50.000" cy="45.000" r="3.500" class="t"/>
+<circle cx="50.000" cy="107.000" r="1.750" class="k"/>
+<circle cx="50.000" cy="107.000" r="3.500" class="t"/>
+<circle cx="112.000" cy="45.000" r="1.750" class="k"/>
+<circle cx="112.000" cy="45.000" r="3.500" class="t"/>
+<circle cx="112.000" cy="107.000" r="1.750" class="k"/>
+<circle cx="112.000" cy="107.000" r="3.500" class="t"/>
+<line x1="45.000" y1="112.800" x2="45.000" y2="122.500" class="d"/>
+<line x1="117.000" y1="112.800" x2="117.000" y2="122.500" class="d"/>
+<line x1="45.000" y1="121.000" x2="117.000" y2="121.000" class="d"/>
+<polygon points="45.000,121.000 47.500,120.450 47.500,121.550" class="d" style="fill:#000"/>
+<polygon points="117.000,121.000 114.500,121.550 114.500,120.450" class="d" style="fill:#000"/>
+<text x="81.000" y="120.200" font-size="2.8" text-anchor="middle">72 ±0,5</text>
+<line x1="44.200" y1="40.000" x2="34.500" y2="40.000" class="d"/>
+<line x1="44.200" y1="112.000" x2="34.500" y2="112.000" class="d"/>
+<line x1="36.000" y1="40.000" x2="36.000" y2="112.000" class="d"/>
+<polygon points="36.000,40.000 36.550,42.500 35.450,42.500" class="d" style="fill:#000"/>
+<polygon points="36.000,112.000 35.450,109.500 36.550,109.500" class="d" style="fill:#000"/>
+<text x="35.200" y="76.000" font-size="2.8" text-anchor="middle" transform="rotate(-90 35.200 76.000)">72 ±0,5</text>
+<line x1="50.000" y1="107.800" x2="50.000" y2="117.500" class="d"/>
+<line x1="112.000" y1="107.800" x2="112.000" y2="117.500" class="d"/>
+<line x1="50.000" y1="116.000" x2="112.000" y2="116.000" class="d"/>
+<polygon points="50.000,116.000 52.500,115.450 52.500,116.550" class="d" style="fill:#000"/>
+<polygon points="112.000,116.000 109.500,116.550 109.500,115.450" class="d" style="fill:#000"/>
+<text x="81.000" y="115.200" font-size="2.4" text-anchor="middle">62</text>
+<line x1="112.800" y1="45.000" x2="123.500" y2="45.000" class="d"/>
+<line x1="112.800" y1="107.000" x2="123.500" y2="107.000" class="d"/>
+<line x1="122.000" y1="45.000" x2="122.000" y2="107.000" class="d"/>
+<polygon points="122.000,45.000 122.550,47.500 121.450,47.500" class="d" style="fill:#000"/>
+<polygon points="122.000,107.000 121.450,104.500 122.550,104.500" class="d" style="fill:#000"/>
+<text x="121.200" y="76.000" font-size="2.4" text-anchor="middle" transform="rotate(-90 121.200 76.000)">62</text>
+<polygon points="97.100,59.900 98.302,57.991 99.009,58.698" class="d" style="fill:#000"/>
+<line x1="97.100" y1="59.900" x2="121.000" y2="36.000" class="d"/>
+<line x1="121.000" y1="36.000" x2="157.192" y2="36.000" class="d"/>
+<text x="121.000" y="35.200" font-size="2.4">Ø46 durch (Forstner/Lochsäge)</text>
+<polygon points="113.200,43.800 115.451,43.653 115.294,44.640" class="d" style="fill:#000"/>
+<line x1="113.200" y1="43.800" x2="127.000" y2="46.000" class="d"/>
+<line x1="127.000" y1="46.000" x2="164.440" y2="46.000" class="d"/>
+<text x="127.000" y="45.200" font-size="2.4">4 × Ø3,5 durch, Senkung 90° Ø7</text>
+<text x="131.000" y="60.000" font-size="2.4">Senkungen auf der Seite, die NICHT an</text>
+<text x="131.000" y="63.480" font-size="2.4">der Front liegt. Kanten gebrochen.</text>
+<text x="131.000" y="66.960" font-size="2.4">Unterkante liegt 1 mm über dem Akkuhalter:</text>
+<text x="131.000" y="70.440" font-size="2.4">nicht grösser machen.</text>
+<text x="131.000" y="73.920" font-size="2.4">Bohrbild = Vorbohrungen der Front (Blatt 2):</text>
+<text x="131.000" y="77.400" font-size="2.4">Platte auf die Front legen, durchbohren</text>
+<text x="131.000" y="80.880" font-size="2.4">mit Ø2 und 6 tief (Tiefenstopp).</text>
+<text x="30.000" y="135.000" font-size="3.3" font-weight="bold">Pos. 13  Moosgummi-Ring, 1 ×, 2 mm</text>
+<circle cx="70.000" cy="170.000" r="33.500" class="k" style="fill:#d8d8d8"/>
+<circle cx="70.000" cy="170.000" r="23.000" class="k" style="fill:#fff"/>
+<line x1="35.000" y1="170.000" x2="105.000" y2="170.000" class="c"/>
+<line x1="70.000" y1="135.000" x2="70.000" y2="205.000" class="c"/>
+<line x1="36.500" y1="170.800" x2="36.500" y2="213.000" class="d"/>
+<line x1="103.500" y1="170.800" x2="103.500" y2="213.000" class="d"/>
+<line x1="36.500" y1="211.500" x2="103.500" y2="211.500" class="d"/>
+<polygon points="36.500,211.500 39.000,210.950 39.000,212.050" class="d" style="fill:#000"/>
+<polygon points="103.500,211.500 101.000,212.050 101.000,210.950" class="d" style="fill:#000"/>
+<text x="70.000" y="210.700" font-size="2.6" text-anchor="middle">Ø67 −0,5</text>
+<line x1="47.000" y1="170.800" x2="47.000" y2="175.500" class="d"/>
+<line x1="93.000" y1="170.800" x2="93.000" y2="175.500" class="d"/>
+<line x1="47.000" y1="174.000" x2="93.000" y2="174.000" class="d"/>
+<polygon points="47.000,174.000 49.500,173.450 49.500,174.550" class="d" style="fill:#000"/>
+<polygon points="93.000,174.000 90.500,174.550 90.500,173.450" class="d" style="fill:#000"/>
+<text x="70.000" y="173.200" font-size="2.4" text-anchor="middle">Ø46 +1</text>
+<text x="110.000" y="150.000" font-size="2.4">Selbstklebend, auf die Halteplatte kleben</text>
+<text x="110.000" y="153.480" font-size="2.4">(nicht auf LED-Ring/Lautsprecher).</text>
+<text x="110.000" y="156.960" font-size="2.4">Mit Zirkelschneider oder Cutter ausschneiden.</text>
+<text x="110.000" y="160.440" font-size="2.4">Drückt LED-Ring und Lautsprecherrand in die</text>
+<text x="110.000" y="163.920" font-size="2.4">Tasche und dichtet den Lautsprecher ab</text>
+<text x="110.000" y="167.400" font-size="2.4">(sonst klappert/scheppert es bei Bass).</text>
+<text x="225.000" y="24.000" font-size="3.3" font-weight="bold">Pos. 14  Konsole für USB-C und microSD, 2 ×, Multiplex 9</text>
+<rect x="260.000" y="50.000" width="26.000" height="14.000" class="k"/>
+<line x1="260.000" y1="64.800" x2="260.000" y2="73.500" class="d"/>
+<line x1="286.000" y1="64.800" x2="286.000" y2="73.500" class="d"/>
+<line x1="260.000" y1="72.000" x2="286.000" y2="72.000" class="d"/>
+<polygon points="260.000,72.000 262.500,71.450 262.500,72.550" class="d" style="fill:#000"/>
+<polygon points="286.000,72.000 283.500,72.550 283.500,71.450" class="d" style="fill:#000"/>
+<text x="273.000" y="71.200" font-size="2.6" text-anchor="middle">26 ±0,5</text>
+<line x1="259.200" y1="50.000" x2="251.500" y2="50.000" class="d"/>
+<line x1="259.200" y1="64.000" x2="251.500" y2="64.000" class="d"/>
+<line x1="253.000" y1="50.000" x2="253.000" y2="64.000" class="d"/>
+<polygon points="253.000,50.000 253.550,52.500 252.450,52.500" class="d" style="fill:#000"/>
+<polygon points="253.000,64.000 252.450,61.500 253.550,61.500" class="d" style="fill:#000"/>
+<text x="252.200" y="57.000" font-size="2.6" text-anchor="middle" transform="rotate(-90 252.200 57.000)">14 ±0,3</text>
+<text x="273.000" y="48.000" font-size="2.2" text-anchor="middle" font-style="italic">Leimfläche an Rückwand</text>
+<line x1="260.000" y1="49.400" x2="286.000" y2="49.400" class="k"/>
+<rect x="302.000" y="50.000" width="14.000" height="9.000" class="sec" style="fill:url(#h135)"/>
+<line x1="316.800" y1="50.000" x2="323.500" y2="50.000" class="d"/>
+<line x1="316.800" y1="59.000" x2="323.500" y2="59.000" class="d"/>
+<line x1="322.000" y1="50.000" x2="322.000" y2="59.000" class="d"/>
+<polygon points="322.000,50.000 322.550,52.500 321.450,52.500" class="d" style="fill:#000"/>
+<polygon points="322.000,59.000 321.450,56.500 322.550,56.500" class="d" style="fill:#000"/>
+<text x="321.200" y="54.500" font-size="2.4" text-anchor="middle" transform="rotate(-90 321.200 54.500)">9</text>
+<text x="302.000" y="48.000" font-size="2.2" font-style="italic">Seitenansicht</text>
+<text x="225.000" y="82.000" font-size="2.4">Kanten gerade und rechtwinklig (Leimfläche!).</text>
+<text x="225.000" y="85.480" font-size="2.4">Oberkante USB-Konsole 21,8 mm, microSD-Konsole 52,5 mm über</text>
+<text x="225.000" y="88.960" font-size="2.4">Unterkante Gehäuse (Blatt 10): Breakout auflegen, Buchse in die Tasche</text>
+<text x="225.000" y="92.440" font-size="2.4">schieben, bis sie am Taschengrund anliegt, Konsole von unten anlegen,</text>
+<text x="225.000" y="95.920" font-size="2.4">Lage anzeichnen, dann leimen (Zwinge durch die offene Bodenseite).</text>
+<text x="225.000" y="99.400" font-size="2.4">Bohrungen für den Breakout nach Bauteil anzeichnen (Ø1,8 × 6).</text>
+<text x="225.000" y="128.500" font-size="3.2" font-weight="bold">Befestigungsliste</text>
+<rect x="225.000" y="130.000" width="185.000" height="4.300" class="t" style="fill:#eee"/>
+<text x="226.000" y="132.950" font-size="2.2" font-weight="bold">Bauteil</text>
+<line x1="255.000" y1="130.000" x2="255.000" y2="134.300" class="t"/>
+<text x="256.000" y="132.950" font-size="2.2" font-weight="bold">Ort</text>
+<line x1="277.000" y1="130.000" x2="277.000" y2="134.300" class="t"/>
+<text x="278.000" y="132.950" font-size="2.2" font-weight="bold">Befestigung</text>
+<line x1="339.000" y1="130.000" x2="339.000" y2="134.300" class="t"/>
+<text x="340.000" y="132.950" font-size="2.2" font-weight="bold">Schrauben</text>
+<line x1="365.000" y1="130.000" x2="365.000" y2="134.300" class="t"/>
+<text x="366.000" y="132.950" font-size="2.2" font-weight="bold">Hinweis</text>
+<rect x="225.000" y="134.300" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="137.250" font-size="2.2">Lautsprecher 50 mm</text>
+<line x1="255.000" y1="134.300" x2="255.000" y2="138.600" class="t"/>
+<text x="256.000" y="137.250" font-size="2.2">Front innen</text>
+<line x1="277.000" y1="134.300" x2="277.000" y2="138.600" class="t"/>
+<text x="278.000" y="137.250" font-size="2.2">Tasche Ø67 × 4,5, Moosgummi, Halteplatte</text>
+<line x1="339.000" y1="134.300" x2="339.000" y2="138.600" class="t"/>
+<text x="340.000" y="137.250" font-size="2.2">4 × 3 × 16</text>
+<line x1="365.000" y1="134.300" x2="365.000" y2="138.600" class="t"/>
+<text x="366.000" y="137.250" font-size="2.2">kein Heisskleber nötig</text>
+<rect x="225.000" y="138.600" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="141.550" font-size="2.2">LED-Ring 24 LED</text>
+<line x1="255.000" y1="138.600" x2="255.000" y2="142.900" class="t"/>
+<text x="256.000" y="141.550" font-size="2.2">Front innen</text>
+<line x1="277.000" y1="138.600" x2="277.000" y2="142.900" class="t"/>
+<text x="278.000" y="141.550" font-size="2.2">liegt mit Lautsprecher in der Tasche</text>
+<line x1="339.000" y1="138.600" x2="339.000" y2="142.900" class="t"/>
+<text x="340.000" y="141.550" font-size="2.2">–</text>
+<line x1="365.000" y1="138.600" x2="365.000" y2="142.900" class="t"/>
+<text x="366.000" y="141.550" font-size="2.2">LEDs zur Front, Kabel durchs Mittelloch</text>
+<rect x="225.000" y="142.900" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="145.850" font-size="2.2">Arcade-Taster (3)</text>
+<line x1="255.000" y1="142.900" x2="255.000" y2="147.200" class="t"/>
+<text x="256.000" y="145.850" font-size="2.2">Deckel</text>
+<line x1="277.000" y1="142.900" x2="277.000" y2="147.200" class="t"/>
+<text x="278.000" y="145.850" font-size="2.2">Ø24 durch, Mutter in Ansenkung Ø34 × 3</text>
+<line x1="339.000" y1="142.900" x2="339.000" y2="147.200" class="t"/>
+<text x="340.000" y="145.850" font-size="2.2">Mutter</text>
+<line x1="365.000" y1="142.900" x2="365.000" y2="147.200" class="t"/>
+<text x="366.000" y="145.850" font-size="2.2">Mikroschalter vor dem Einbau aufklipsen</text>
+<rect x="225.000" y="147.200" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="150.150" font-size="2.2">Drehgeber EC11</text>
+<line x1="255.000" y1="147.200" x2="255.000" y2="151.500" class="t"/>
+<text x="256.000" y="150.150" font-size="2.2">Deckel</text>
+<line x1="277.000" y1="147.200" x2="277.000" y2="151.500" class="t"/>
+<text x="278.000" y="150.150" font-size="2.2">Körper in Ø20 × 6, Mutter M7 aussen</text>
+<line x1="339.000" y1="147.200" x2="339.000" y2="151.500" class="t"/>
+<text x="340.000" y="150.150" font-size="2.2">Mutter</text>
+<line x1="365.000" y1="147.200" x2="365.000" y2="151.500" class="t"/>
+<text x="366.000" y="150.150" font-size="2.2">Verdrehnase abkneifen</text>
+<rect x="225.000" y="151.500" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="154.450" font-size="2.2">Drehknopf Ø30</text>
+<line x1="255.000" y1="151.500" x2="255.000" y2="155.800" class="t"/>
+<text x="256.000" y="154.450" font-size="2.2">Achse</text>
+<line x1="277.000" y1="151.500" x2="277.000" y2="155.800" class="t"/>
+<text x="278.000" y="154.450" font-size="2.2">Madenschraube auf die D-Fläche</text>
+<line x1="339.000" y1="151.500" x2="339.000" y2="155.800" class="t"/>
+<text x="340.000" y="154.450" font-size="2.2">Madenschr.</text>
+<line x1="365.000" y1="151.500" x2="365.000" y2="155.800" class="t"/>
+<text x="366.000" y="154.450" font-size="2.2">darf nicht abziehbar sein (EN 71-1)</text>
+<rect x="225.000" y="155.800" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="158.750" font-size="2.2">PN5180</text>
+<line x1="255.000" y1="155.800" x2="255.000" y2="160.100" class="t"/>
+<text x="256.000" y="158.750" font-size="2.2">Deckel innen</text>
+<line x1="277.000" y1="155.800" x2="277.000" y2="160.100" class="t"/>
+<text x="278.000" y="158.750" font-size="2.2">Distanzhülse 10, Schraube durch Modul</text>
+<line x1="339.000" y1="155.800" x2="339.000" y2="160.100" class="t"/>
+<text x="340.000" y="158.750" font-size="2.2">4 × 2,5 × 18</text>
+<line x1="365.000" y1="155.800" x2="365.000" y2="160.100" class="t"/>
+<text x="366.000" y="158.750" font-size="2.2">Vorbohrung Ø1,8 × 7</text>
+<rect x="225.000" y="160.100" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="163.050" font-size="2.2">Klinkenbuchse</text>
+<line x1="255.000" y1="160.100" x2="255.000" y2="164.400" class="t"/>
+<text x="256.000" y="163.050" font-size="2.2">Front</text>
+<line x1="277.000" y1="160.100" x2="277.000" y2="164.400" class="t"/>
+<text x="278.000" y="163.050" font-size="2.2">Ø6,2 durch, Ø14 × 5 innen, Mutter aussen</text>
+<line x1="339.000" y1="160.100" x2="339.000" y2="164.400" class="t"/>
+<text x="340.000" y="163.050" font-size="2.2">Mutter M6</text>
+<line x1="365.000" y1="160.100" x2="365.000" y2="164.400" class="t"/>
+<text x="366.000" y="163.050" font-size="2.2">Schaltkontakt prüfen</text>
+<rect x="225.000" y="164.400" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="167.350" font-size="2.2">USB-C-Breakout</text>
+<line x1="255.000" y1="164.400" x2="255.000" y2="168.700" class="t"/>
+<text x="256.000" y="167.350" font-size="2.2">Rückwand</text>
+<line x1="277.000" y1="164.400" x2="277.000" y2="168.700" class="t"/>
+<text x="278.000" y="167.350" font-size="2.2">Konsole Pos. 14, Buchse am Taschengrund</text>
+<line x1="339.000" y1="164.400" x2="339.000" y2="168.700" class="t"/>
+<text x="340.000" y="167.350" font-size="2.2">2 × 2,5 × 10</text>
+<line x1="365.000" y1="164.400" x2="365.000" y2="168.700" class="t"/>
+<text x="366.000" y="167.350" font-size="2.2">oder 2-K-Epoxid</text>
+<rect x="225.000" y="168.700" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="171.650" font-size="2.2">microSD-Breakout</text>
+<line x1="255.000" y1="168.700" x2="255.000" y2="173.000" class="t"/>
+<text x="256.000" y="171.650" font-size="2.2">Rückwand</text>
+<line x1="277.000" y1="168.700" x2="277.000" y2="173.000" class="t"/>
+<text x="278.000" y="171.650" font-size="2.2">Konsole Pos. 14, Schacht am Taschengrund</text>
+<line x1="339.000" y1="168.700" x2="339.000" y2="173.000" class="t"/>
+<text x="340.000" y="171.650" font-size="2.2">2 × 2,5 × 10</text>
+<line x1="365.000" y1="168.700" x2="365.000" y2="173.000" class="t"/>
+<text x="366.000" y="171.650" font-size="2.2">Adafruit #4682</text>
+<rect x="225.000" y="173.000" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="175.950" font-size="2.2">Kippschalter</text>
+<line x1="255.000" y1="173.000" x2="255.000" y2="177.300" class="t"/>
+<text x="256.000" y="175.950" font-size="2.2">Rückwand</text>
+<line x1="277.000" y1="173.000" x2="277.000" y2="177.300" class="t"/>
+<text x="278.000" y="175.950" font-size="2.2">Ø6,5 durch, Ø16 × 6 innen, Mutter aussen</text>
+<line x1="339.000" y1="173.000" x2="339.000" y2="177.300" class="t"/>
+<text x="340.000" y="175.950" font-size="2.2">Mutter M6</text>
+<line x1="365.000" y1="173.000" x2="365.000" y2="177.300" class="t"/>
+<text x="366.000" y="175.950" font-size="2.2">Sicherungsscheibe</text>
+<rect x="225.000" y="177.300" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="180.250" font-size="2.2">Trägerplatine</text>
+<line x1="255.000" y1="177.300" x2="255.000" y2="181.600" class="t"/>
+<text x="256.000" y="180.250" font-size="2.2">Boden</text>
+<line x1="277.000" y1="177.300" x2="277.000" y2="181.600" class="t"/>
+<text x="278.000" y="180.250" font-size="2.2">4 Bolzen M3 × 10</text>
+<line x1="339.000" y1="177.300" x2="339.000" y2="181.600" class="t"/>
+<text x="340.000" y="180.250" font-size="2.2">M3 × 12 / M3 × 6</text>
+<line x1="365.000" y1="177.300" x2="365.000" y2="181.600" class="t"/>
+<text x="366.000" y="180.250" font-size="2.2">vor dem Einsetzen des Bodens</text>
+<rect x="225.000" y="181.600" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="184.550" font-size="2.2">Akkuhalter 26650</text>
+<line x1="255.000" y1="181.600" x2="255.000" y2="185.900" class="t"/>
+<text x="256.000" y="184.550" font-size="2.2">Boden</text>
+<line x1="277.000" y1="181.600" x2="277.000" y2="185.900" class="t"/>
+<text x="278.000" y="184.550" font-size="2.2">2 Schrauben + Kabelbinder</text>
+<line x1="339.000" y1="181.600" x2="339.000" y2="185.900" class="t"/>
+<text x="340.000" y="184.550" font-size="2.2">2 × 2,5 × 8</text>
+<line x1="365.000" y1="181.600" x2="365.000" y2="185.900" class="t"/>
+<text x="366.000" y="184.550" font-size="2.2">Sicherung direkt am Plus</text>
+<rect x="225.000" y="185.900" width="185.000" height="4.300" class="t"/>
+<text x="226.000" y="188.850" font-size="2.2">Kabel</text>
+<line x1="255.000" y1="185.900" x2="255.000" y2="190.200" class="t"/>
+<text x="256.000" y="188.850" font-size="2.2">innen</text>
+<line x1="277.000" y1="185.900" x2="277.000" y2="190.200" class="t"/>
+<text x="278.000" y="188.850" font-size="2.2">Kabelbinder auf Klebesockel</text>
+<line x1="339.000" y1="185.900" x2="339.000" y2="190.200" class="t"/>
+<text x="340.000" y="188.850" font-size="2.2">–</text>
+<line x1="365.000" y1="185.900" x2="365.000" y2="190.200" class="t"/>
+<text x="366.000" y="188.850" font-size="2.2">Abstand zum PN5180 halten</text>
+<text x="225.000" y="204.600" font-size="2.3">Einbaureihenfolge: Deckelteile (Taster, Drehgeber, PN5180) und Front</text>
+<text x="225.000" y="207.935" font-size="2.3">(Lautsprecher, LED-Ring, Klinke) von der offenen Bodenseite her; dann Rückwand,</text>
+<text x="225.000" y="211.270" font-size="2.3">Platine auf dem Boden vorverdrahten, Stecker anschliessen, Boden einschrauben.</text>
+</svg>

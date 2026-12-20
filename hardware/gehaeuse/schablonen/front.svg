@@ -127,6 +127,13 @@
 <path d="M122.254 100.289H126.254M124.254 98.289V102.289" stroke="#000" stroke-width="0.15"/>
 <circle cx="126.248" cy="92.851" r="2.5" fill="none" stroke="#000" stroke-width="0.25"/>
 <path d="M124.248 92.851H128.248M126.248 90.851V94.851" stroke="#000" stroke-width="0.15"/>
+<circle cx="97" cy="89" r="33.5" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="63.5" y="126" font-size="2.4" fill="#c0392b">Tasche LED-Ring Ø67, 4,5 tief</text>
+<circle cx="66" cy="120" r="1" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="65" y="124.5" font-size="2.4" fill="#c0392b">Vorbohrung Halteplatte Ø2, 6 tief</text>
+<circle cx="66" cy="58" r="1" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<circle cx="128" cy="120" r="1" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<circle cx="128" cy="58" r="1" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
 <circle cx="42" cy="112" r="3.1" fill="none" stroke="#000" stroke-width="0.25"/>
 <path d="M40 112H44M42 110V114" stroke="#000" stroke-width="0.15"/>
 <text x="46.6" y="113" font-size="2.6">Klinke 3,5 mm Ø6,2 <tspan fill="#555">(x 30 / y 45)</tspan></text>

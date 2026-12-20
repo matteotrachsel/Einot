@@ -15,7 +15,10 @@ translate(explode*[0,0,1]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,1,0,-85
     translate([140,140]) circle(d=7);
   }
   translate([0,0,-2]) linear_extrude(2.01) translate([85,103]) circle(d=70);
-  translate([0,0,-9.01]) linear_extrude(5.01) translate([140,140]) circle(d=15);
+  translate([0,0,-9.01]) linear_extrude(3.01) translate([40,33]) circle(d=34);
+  translate([0,0,-9.01]) linear_extrude(3.01) translate([85,33]) circle(d=34);
+  translate([0,0,-9.01]) linear_extrude(3.01) translate([130,33]) circle(d=34);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([140,140]) circle(d=20);
   translate([0,0,-9.01]) linear_extrude(7.01) translate([46.5,77]) circle(d=1.8);
   translate([0,0,-9.01]) linear_extrude(7.01) translate([46.5,129]) circle(d=1.8);
   translate([0,0,-9.01]) linear_extrude(7.01) translate([123.5,77]) circle(d=1.8);
@@ -90,6 +93,11 @@ translate(explode*[0,-1,0]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,0,-1,-
   }
   translate([-0.01,-0.01,-9.01]) cube([9.01,131.02,4.51]);
   translate([161,-0.01,-9.01]) cube([9.01,131.02,4.51]);
+  translate([0,0,-9.01]) linear_extrude(4.51) translate([85,68]) circle(d=67);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([54,37]) circle(d=2);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([54,99]) circle(d=2);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([116,37]) circle(d=2);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([116,99]) circle(d=2);
   translate([0,0,-9.01]) linear_extrude(5.01) translate([30,45]) circle(d=14);
 }
 // Rückwand 170 x 131 x 9
@@ -169,8 +177,12 @@ if (innenleben) {
   translate(explode*[0,0,-1]) color("#1c3f7a") translate([33,12,20.6]) cylinder(d=8,h=12);  // Elko 470 µF (C1)
   translate(explode*[0,0,-1]) color("#1a1a1a") translate([-50,-74,9]) cube([80,30,22]);  // Akkuhalter 26650
   translate(explode*[0,0,-1]) color("#2f8f9d") translate([-42.5,-59,24]) rotate([0,90,0]) cylinder(d=26,h=65);  // LiFePO4-Zelle 26650
-  translate(explode*[0,1,0]) color("#2453a6") translate([43,73,17]) cube([14,3,16]);  // USB-C-Buchse (Breakout)
-  translate(explode*[0,1,0]) color("#2b2b2b") translate([41,73,44]) cube([18,3,22]);  // microSD-Breakout
+  translate(explode*[0,1,0]) color("#d8b07a") translate([37,62,12.8]) cube([26,14,9]);  // Konsole (Breakout)
+  translate(explode*[0,1,0]) color("#2453a6") translate([43,67,21.8]) cube([14,15,1.6]);  // USB-C-Buchse (Breakout)
+  translate(explode*[0,1,0]) color("#c9ccd0") translate([45.5,74.6,23.4]) cube([9,7.4,3.2]);  // USB-C-Buchse (Breakout)
+  translate(explode*[0,1,0]) color("#d8b07a") translate([37,62,43.5]) cube([26,14,9]);  // Konsole (Breakout)
+  translate(explode*[0,1,0]) color("#1f3f7a") translate([37.3,59.1,52.5]) cube([25.4,22.9,1.6]);  // microSD-Breakout
+  translate(explode*[0,1,0]) color("#c9ccd0") translate([43,68,54.1]) cube([14,14,1.8]);  // microSD-Breakout
   translate(explode*[0,1,0]) color("#9aa0a6") translate([-40,61,100]) rotate([-90,0,0]) cylinder(d=13,h=18);  // Kippschalter Ein/Aus
   translate(explode*[0,1,0]) color("#c9ccd0") translate([-40,85,100]) rotate([-90,0,0]) cylinder(d=3,h=12);  // Kippschalter Ein/Aus
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([-66,45,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
@@ -179,34 +191,39 @@ if (innenleben) {
   translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,-50,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
   translate(explode*[0,-1,0]) color("#c9ccd0") translate([-55,-87.5,45]) rotate([-90,0,0]) cylinder(d=9,h=2.5);  // Klinkenbuchse 3,5 mm (J8)
   translate(explode*[0,-1,0]) color("#2b2b2b") translate([-55,-80,45]) rotate([-90,0,0]) cylinder(d=11,h=16);  // Klinkenbuchse 3,5 mm (J8)
-  translate(explode*[0,-1,0]) color("#3b3b3b") translate([0,-76,68]) rotate([-90,0,0]) cylinder(d=50,h=3);  // Lautsprecher 50 mm
-  translate(explode*[0,-1,0]) color("#555555") translate([0,-76,68]) rotate([-90,0,0]) cylinder(d=40,h=1.2);  // Lautsprecher 50 mm
-  translate(explode*[0,-1,0]) color("#2a2a2a") translate([0,-73,68]) rotate([-90,0,0]) cylinder(d=32,h=25);  // Lautsprecher 50 mm
-  translate(explode*[0,-1,0]) color("#1d1d1d") translate([0,-76,68]) rotate([-90,0,0]) difference() { cylinder(d=65.6,h=1.6); translate([0,0,-0.1]) cylinder(d=52.3,h=1.8); }  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([26.748,-76,69.351]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([24.754,-76,76.789]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([20.904,-76,83.458]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([15.458,-76,88.904]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([8.789,-76,92.754]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([1.351,-76,94.748]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-6.351,-76,94.748]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-13.789,-76,92.754]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-20.458,-76,88.904]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-25.904,-76,83.458]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-29.754,-76,76.789]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-31.748,-76,69.351]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-31.748,-76,61.649]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-29.754,-76,54.211]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-25.904,-76,47.542]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-20.458,-76,42.096]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-13.789,-76,38.246]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-6.351,-76,36.252]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([1.351,-76,36.252]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([8.789,-76,38.246]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([15.458,-76,42.096]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([20.904,-76,47.542]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([24.754,-76,54.211]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
-  translate(explode*[0,-1,0]) color("#ffd9a0") translate([26.748,-76,61.649]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#3b3b3b") translate([0,-80.5,68]) rotate([-90,0,0]) cylinder(d=50,h=3);  // Lautsprecher 50 mm
+  translate(explode*[0,-1,0]) color("#555555") translate([0,-80.5,68]) rotate([-90,0,0]) cylinder(d=40,h=1.2);  // Lautsprecher 50 mm
+  translate(explode*[0,-1,0]) color("#2a2a2a") translate([0,-77.5,68]) rotate([-90,0,0]) cylinder(d=32,h=25);  // Lautsprecher 50 mm
+  translate(explode*[0,-1,0]) color("#1d1d1d") translate([0,-78.9,68]) rotate([-90,0,0]) difference() { cylinder(d=65.6,h=1.6); translate([0,0,-0.1]) cylinder(d=52.3,h=1.8); }  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([26.748,-80.5,69.351]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([24.754,-80.5,76.789]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([20.904,-80.5,83.458]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([15.458,-80.5,88.904]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([8.789,-80.5,92.754]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([1.351,-80.5,94.748]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-6.351,-80.5,94.748]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-13.789,-80.5,92.754]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-20.458,-80.5,88.904]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-25.904,-80.5,83.458]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-29.754,-80.5,76.789]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-31.748,-80.5,69.351]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-31.748,-80.5,61.649]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-29.754,-80.5,54.211]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-25.904,-80.5,47.542]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-20.458,-80.5,42.096]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-13.789,-80.5,38.246]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([-6.351,-80.5,36.252]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([1.351,-80.5,36.252]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([8.789,-80.5,38.246]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([15.458,-80.5,42.096]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([20.904,-80.5,47.542]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([24.754,-80.5,54.211]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#ffd9a0") translate([26.748,-80.5,61.649]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
+  translate(explode*[0,-1,0]) color("#333333") translate([0,-77.3,68]) rotate([-90,0,0]) difference() { cylinder(d=67,h=1.3); translate([0,0,-0.1]) cylinder(d=46,h=1.5); }  // Moosgummi-Ring
+  translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,91]) cube([72,9,13]);  // Halteplatte Lautsprecher
+  translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,32]) cube([72,9,13]);  // Halteplatte Lautsprecher
+  translate(explode*[0,-1,0]) color("#d8b07a") translate([23,-76,45]) cube([13,9,46]);  // Halteplatte Lautsprecher
+  translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,45]) cube([13,9,46]);  // Halteplatte Lautsprecher
   translate(explode*[0,0,1]) color("#f2b705") translate([-45,-52,140]) cylinder(d=22,h=6);  // Arcade-Taster 24 mm (Zurück)
   translate(explode*[0,0,1]) color("#e9e9e9") translate([-45,-52,140]) cylinder(d=30,h=2.5);  // Arcade-Taster 24 mm (Zurück)
   translate(explode*[0,0,1]) color("#d9d9d9") translate([-45,-52,109]) cylinder(d=24,h=22);  // Arcade-Taster 24 mm (Zurück)

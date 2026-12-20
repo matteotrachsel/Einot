@@ -421,7 +421,7 @@ def wall_section(sh, p, x0, ys_out, s, letter, cut_v):
 
 # ---------------------------------------------------------------- Blaetter
 def sheet_overview(panels, total):
-    sh = Sheet(1, "zusammenbau", "Gehäuse Musikbox – Zusammenbau", "1:2", "Baugruppe, Pos. 1–11")
+    sh = Sheet(1, "zusammenbau", "Gehäuse Musikbox – Zusammenbau", "1:2", "Baugruppe, Pos. 1–18")
     s = 0.5
     # Vorderansicht
     ox, oy = 50.0, 128.0
@@ -582,14 +582,20 @@ def sheet_overview(panels, total):
         ["9", "4", "Distanzhülse + Schraube", "10 / 2,5 × 18", "PA / Stahl", "–"],
         ["10", "4", "Gummifuss selbstklebend", "Ø15 × 4", "Gummi", "6"],
         ["11", "–", "Holzleim", "D3", "PVAc", "–"],
+        ["12", "1", "Halteplatte Lautsprecher", f"{n(G.HP)} × {n(G.HP)} × 9", "Birke-MPX", "11"],
+        ["13", "1", "Moosgummi-Ring", f"Ø{n(G.FOAM[0])}/{n(G.FOAM[1])} × {n(G.FOAM[2])}", "Zellkautschuk", "11"],
+        ["14", "2", "Konsole USB-C / microSD", f"{n(G.KONSOLE[0])} × {n(G.KONSOLE[1])} × 9", "Birke-MPX", "11"],
+        ["15", "4", "Spanplattenschraube Senkkopf", "3 × 16", "Stahl verz.", "9"],
+        ["16", "4", "Schraube Linsenkopf", "2,5 × 10", "Stahl verz.", "10"],
+        ["17", "2", "Spanplattenschraube Senkkopf", "2,5 × 8", "Stahl verz.", "10"],
+        ["18", "3", "Kabelbinder + Klebesockel", "2,5 × 100", "PA", "10"],
     ]
-    yb = sh.table(265, 166, [8, 8, 52, 30, 26, 10], ["Pos", "Stk", "Benennung", "Abmessung", "Werkstoff", "Bl."],
-                  st, size=2.35, rh=4.3, title="Stückliste")
-    sh.lines(265, yb + 4.5, [
-        "Multiplex: Birke BB/BB, 9 mm. Ist-Dicke vor dem Zuschnitt messen (typ. 8,8–9,2):",
-        "abweichend → T in gen_gehaeuse.py setzen und neu erzeugen (Blatt 7, Tabelle Ist-Dicke).",
-        "Kanten: aussen gebrochen 0,5, wo nicht anders angegeben. Oberfläche: speichelfest (EN 71-3).",
-    ], 2.3)
+    yb = sh.table(265, 155, [8, 8, 52, 30, 26, 10], ["Pos", "Stk", "Benennung", "Abmessung", "Werkstoff", "Bl."],
+                  st, size=2.25, rh=3.9, title="Stückliste (Elektronik-Kaufteile: hardware/stueckliste-box.md)")
+    sh.lines(265, yb + 3.5, [
+        "Multiplex Birke BB/BB 9 mm, Ist-Dicke messen; abweichend → T in gen_gehaeuse.py (Blatt 7).",
+        "Kanten aussen gebrochen 0,5, wo nicht anders angegeben. Oberfläche speichelfest (EN 71-3).",
+    ], 2.2)
     return sh
 
 
@@ -755,7 +761,7 @@ def sheet_top(p, total):
         "Mulde mit Forstner Ø70 (oder Oberfräse mit Zirkel), Tiefenanschlag 2 mm.",
         "Erst Mulde, dann Durchgangsbohrungen. Opferbrett unterlegen.",
         "Vorbohrungen PN5180 (4×) nur von innen, Lage am Modul prüfen.",
-        "Ansenkung Drehgeber von innen koaxial (erst Ø7 durch, dann Ø15 von innen).",
+        "Ansenkung Drehgeber Ø20 × 6 und Taster Ø34 × 3 von innen koaxial (erst durch).",
         f"Kante oben R{n(R_DECKEL)} erst nach dem Aufleimen fräsen/schleifen.",
     ], 2.4)
     return sh
@@ -946,9 +952,9 @@ def sheet_assembly(total):
         "übrige Kanten 0,5 brechen. Schleifen K120 → K180. Öl/Lack nach EN 71-3,",
         "Leimfläche und Tascheninnenseiten nicht nötig.",
         "",
-        "**11  Funktionsprobe (P10)",
-        "Taster, Drehgeber, Buchse, Schalter, USB-C, Lautsprecher einsetzen;",
-        "Platine auf Bolzen, Boden einschrauben. Box steht kippelfrei auf den Füssen.",
+        "**11  Bauteile einbauen (Blatt 9–11), Funktionsprobe (P10)",
+        "Hilfsteile Pos. 12–14 fertigen, Konsolen einleimen. Bauteile nach Befestigungsliste",
+        "einsetzen, Platine auf Bolzen, Boden einschrauben. Box steht kippelfrei.",
     ]
     sh.lines(30, 30, col1, 2.7, lh=4.25)
     sh.lines(225, 30, col2, 2.7, lh=4.25)
@@ -977,10 +983,485 @@ def sheet_assembly(total):
     return sh
 
 
+# ---------------------------------------------------------------- Einbau der Bauteile (Blatt 9-11)
+GREY, DARK, BLUE, METAL, FOAMC, WOOD2 = "#e4e4e4", "#3a3a3a", "#9fb8e0", "#c9ccd0", "#555555", "#f1dcb4"
+
+
+def cell_section(sh, M, ybr, zbr, solid, pat="h45"):
+    """Schnittflaeche aus Rasterzellen: solid(y, z) fuer Zellmitten. Fuellt Zellen, zieht nur Aussenkanten."""
+    ybr, zbr = sorted(set(ybr)), sorted(set(zbr))
+    ny, nz = len(ybr) - 1, len(zbr) - 1
+    S = [[solid((ybr[i] + ybr[i + 1]) / 2, (zbr[j] + zbr[j + 1]) / 2) for j in range(nz)] for i in range(ny)]
+    for i in range(ny):
+        for j in range(nz):
+            if S[i][j]:
+                a, b = M(ybr[i], zbr[j + 1])
+                c, d = M(ybr[i + 1], zbr[j])
+                sh.add(f'<rect x="{min(a, c):.3f}" y="{min(b, d):.3f}" width="{abs(c - a) + 0.02:.3f}" '
+                       f'height="{abs(d - b) + 0.02:.3f}" style="fill:url(#{pat});stroke:none"/>')
+    for i in range(ny):
+        for j in range(nz):
+            if not S[i][j]:
+                continue
+            if i == 0 or not S[i - 1][j]:
+                sh.line(*M(ybr[i], zbr[j]), *M(ybr[i], zbr[j + 1]), "k")
+            if i == ny - 1 or not S[i + 1][j]:
+                sh.line(*M(ybr[i + 1], zbr[j]), *M(ybr[i + 1], zbr[j + 1]), "k")
+            if j == 0 or not S[i][j - 1]:
+                sh.line(*M(ybr[i], zbr[j]), *M(ybr[i + 1], zbr[j]), "k")
+            if j == nz - 1 or not S[i][j + 1]:
+                sh.line(*M(ybr[i], zbr[j + 1]), *M(ybr[i + 1], zbr[j + 1]), "k")
+
+
+def mapper(ox, oy, y0, z0, s):
+    return lambda y, z: (ox + (y - y0) * s, oy - (z - z0) * s)
+
+
+def prect(sh, M, y0, z0, y1, z1, fill, c="k"):
+    a, b = M(min(y0, y1), max(z0, z1))
+    c2, d = M(max(y0, y1), min(z0, z1))
+    sh.rect(a, b, c2 - a, d - b, c, fill=fill)
+
+
+def ppoly(sh, M, pts, fill, c="k"):
+    sh.poly([M(y, z) for y, z in pts], c, fill=fill)
+
+
+def brk(sh, M, y0, y1, z, vertical=False):
+    """Bruchlinie (Freihand) quer zum Teil."""
+    if vertical:
+        a, b = M(z, y0)
+        c, d = M(z, y1)
+    else:
+        a, b = M(y0, z)
+        c, d = M(y1, z)
+    mx, my = (a + c) / 2, (b + d) / 2
+    sh.path(f"M{a:.2f} {b:.2f}Q{(a + mx) / 2:.2f} {(b + my) / 2 - 1.5:.2f} {mx:.2f} {my:.2f}"
+            f"T{c:.2f} {d:.2f}", "t")
+
+
+def label(sh, M, y, z, tx, ty, txt, anchor="start", size=2.5):
+    x, yy = M(y, z)
+    sh.circle(x, yy, 0.5, "d", fill="#000")
+    sh.line(x, yy, tx, ty, "d")
+    w = len(txt) * size * 0.5
+    x2 = tx + w if anchor == "start" else tx - w
+    sh.line(tx, ty, x2, ty, "d")
+    sh.text(min(tx, x2), ty - 0.8, txt, size)
+
+
+def labels(sh, M, items, tx, y_min=0.0, dy=5.5, size=2.4):
+    """Beschriftungen rechts neben einem Schnitt: nach Hoehe sortiert, ohne Ueberlappung."""
+    pts = sorted(((M(y, z), txt) for y, z, txt in items), key=lambda t: t[0][1])
+    last = y_min - dy
+    for (x, yy), txt in pts:
+        ty = max(yy, last + dy)
+        last = ty
+        label(sh, lambda a, b: (a, b), x, yy, tx, ty, txt, size=size)
+
+
+def screw_cs(sh, M, y_head, z, length, d, direction=1, head_d=None, hidden=False):
+    """Senkkopfschraube entlang y: Kopf bei y_head, Spitze in Richtung direction."""
+    head_d = head_d or 2 * d
+    c = "h" if hidden else "t"
+    hd = (head_d - d) / 2
+    y1 = y_head + direction * hd
+    y2 = y_head + direction * length
+    pts = [(y_head, z - head_d / 2), (y1, z - d / 2), (y2 - direction * d / 2, z - d / 2), (y2, z),
+           (y2 - direction * d / 2, z + d / 2), (y1, z + d / 2), (y_head, z + head_d / 2)]
+    sh.poly([M(a, b) for a, b in pts], c, fill=None if hidden else METAL)
+
+
+def sheet_mount_front(panels, total):
+    sh = Sheet(9, "einbau-front", "Einbau der Bauteile: Front und Deckel", "2:1 / 1:1", "Pos. 1, 2, 12, 13")
+    # ---- Schnitt D-D: Front bei x = 0, 2:1. y nach rechts (innen), z nach oben
+    s = 2.0
+    y0, z0 = -88.0, 26.0
+    M = mapper(36, 214, y0, z0, s)
+    sh.text(30, 24, "Schnitt D–D  2:1  (Front bei x = 0, Blick von links)", 3.3, bold=True)
+    zc = G.SPK_Z
+    pr = G.SPK_POCKET[0] / 2
+    py = -YI - G.SPK_POCKET[1]
+    grid_z = [zc + k * 6.5 * math.sqrt(3) for k in (-1, 0, 1)]
+    holes = [(zz - 2, zz + 2) for zz in grid_z]
+    zbr = [28, 108, zc - pr, zc + pr] + [h for hh in holes for h in hh]
+    ybr = [-D / 2, -YI, py]
+
+    def front_solid(y, z):
+        if any(a < z < b for a, b in holes):
+            return False
+        if y > py and abs(z - zc) < pr:
+            return False
+        return True
+    cell_section(sh, M, ybr, zbr, front_solid)
+    brk(sh, M, -D / 2 - 1, -YI + 1, 28)
+    brk(sh, M, -D / 2 - 1, -YI + 1, 108)
+    # LED-Ring (LEDs zur Front) und Lautsprecher
+    for sg in (1, -1):
+        r0, r1 = G.RING_ID / 2, G.RING_OD / 2
+        prect(sh, M, py + 1.6, zc + sg * r0, py + 3.2, zc + sg * r1, DARK)
+        prect(sh, M, py, zc + sg * (G.RING_LED_R - 2.5), py + 1.6, zc + sg * (G.RING_LED_R + 2.5), "#ffd9a0", "t")
+        prect(sh, M, py + 3.2, zc + sg * 23, -YI, zc + sg * pr, FOAMC, "t")
+        prect(sh, M, -YI, zc + sg * G.HP_HOLE / 2, -YI + T, zc + sg * G.HP / 2, "none", "k")
+        a, b = M(-YI, zc + sg * G.HP / 2)
+        c, d = M(-YI + T, zc + sg * G.HP_HOLE / 2)
+        sh.rect(a, min(b, d), c - a, abs(d - b), "sec", fill="url(#h135)")
+        screw_cs(sh, M, -YI + T, zc + sg * G.HP_SCREW, 16, 3, -1, 6, hidden=True)
+    spk = [(py, 25), (py + 3, 25), (py + 3, 22), (py + 18, 16), (py + 28, 16)]
+    pts = spk + [(y, -z) for y, z in reversed(spk)]
+    ppoly(sh, M, [(y, zc + z) for y, z in pts], GREY)
+    sh.line(*M(py + 3, zc + 22), *M(py + 3, zc - 22), "t")
+    sh.path("M{:.2f} {:.2f}Q{:.2f} {:.2f} {:.2f} {:.2f}".format(*M(py + 2, zc + 20), *M(py + 12, zc), *M(py + 2, zc - 20)), "t")
+    # Akkuhalter (Oberkante) unten
+    prect(sh, M, -74, 26, -44, 31, "#2a2a2a", "t")
+    brk(sh, M, -75, -43, 26)
+    # Beschriftung
+    labels(sh, M, [
+        (-D / 2 + 2, 92, "Front Pos. 2 (geschnitten)"),
+        (py + 0.8, zc + pr - 1.5, f"Tasche Ø{n(G.SPOT_D * 0 + G.SPK_POCKET[0])} × {n(G.SPK_POCKET[1])} von innen"),
+        (py + 0.8, zc + G.RING_LED_R, "LED-Ring 24 × WS2812, LEDs zur Front"),
+        (-YI - 0.6, zc + 24, f"Moosgummi-Ring Pos. 13 ({n(G.FOAM[2])} mm, leicht gepresst)"),
+        (-YI + 4.5, zc + 33, f"Halteplatte Pos. 12 ({n(G.HP)} × {n(G.HP)} × {n(T)})"),
+        (-YI + 1, zc - G.HP_SCREW, "4 × Spanplattenschraube 3 × 16 (bei x = ±31)"),
+        (py + 20, zc + 5, "Lautsprecher 50 mm, Rand liegt in der Tasche"),
+        (-D / 2 + 2, grid_z[1], "Gitter Ø4 (Schall geht nach vorne)"),
+        (-60, 29, "Akkuhalter: 1 mm Luft zur Halteplatte"),
+    ], 150, y_min=40)
+    # Masse
+    a = M(-YI, zc + G.HP / 2)
+    b = M(-YI + T, zc + G.HP / 2)
+    sh.dim_h(a[0], a[1], b[0], b[1], a[1] - 6, n(T), 2.4)
+    p1, p2 = M(-D / 2, zc - pr), M(py, zc - pr)
+    p3 = M(-YI, zc - pr)
+    sh.dim_h(p2[0], p2[1], p3[0], p3[1], M(0, 30)[1] + 0, n(G.SPK_POCKET[1]), 2.4)
+    q1, q2 = M(-YI + T, zc + G.HP / 2), M(-YI + T, zc - G.HP / 2)
+    sh.dim_v(q1[1], q1[0], q2[1], q2[0], q1[0] + 10, n(G.HP), 2.4)
+    q3, q4 = M(-YI + T, zc + G.HP_HOLE / 2), M(-YI + T, zc - G.HP_HOLE / 2)
+    sh.dim_v(q3[1], q3[0], q4[1], q4[0], q1[0] + 4, f"Ø{n(G.HP_HOLE)}", 2.4)
+    r1_, r2_ = M(-D / 2, zc + pr), M(-D / 2, zc - pr)
+    sh.dim_v(r1_[1], r1_[0], r2_[1], r2_[0], r1_[0] - 6, f"Ø{n(G.SPK_POCKET[0])}", 2.4)
+
+    # ---- Schnitt E-E: Deckel bei x = 0 durch den Play-Taster, 1:1
+    s2 = 1.0
+    M2 = mapper(240, 100, -88, 100, s2)
+    sh.text(232, 30, "Schnitt E–E  1:1  (Deckel bei x = 0, Blick von links)", 3.3, bold=True)
+    by_ = G.BTN_Y
+    br, nr, nd = G.BTN_D / 2, G.BTN_NUT[0] / 2, G.BTN_NUT[1]
+    mu0, mu1 = G.SPOT[1] - G.SPOT_D / 2, G.SPOT[1] + G.SPOT_D / 2
+    zi = G.Z_TOP_IN
+
+    def top_solid(y, z):
+        if z > zi:     # Deckel
+            if abs(y - by_) < br:
+                return False
+            if abs(y - by_) < nr and z < zi + nd:
+                return False
+            if mu0 < y < mu1 and z > H - G.SPOT_DEPTH:
+                return False
+            return True
+        return y < -YI   # Front
+    cell_section(sh, M2, [-D / 2, -YI, by_ - nr, by_ - br, by_ + br, by_ + nr, mu0, mu1, 60],
+                 [128, zi, zi + nd, H - G.SPOT_DEPTH, H], top_solid)
+    brk(sh, M2, zi - 1, H + 1, 60, vertical=True)
+    brk(sh, M2, -D / 2 - 1, -YI + 1, 128)
+    # Taster
+    prect(sh, M2, by_ - 15, H, by_ + 15, H + 2.5, "#f4f4f4")
+    prect(sh, M2, by_ - 11, H + 2.5, by_ + 11, H + 6, "#7fc79a")
+    prect(sh, M2, by_ - br + 0.3, zi - 9, by_ + br - 0.3, H, GREY, "t")
+    prect(sh, M2, by_ - 15, zi - 2, by_ + 15, zi + nd, "#bdbdbd")
+    prect(sh, M2, by_ - 10, zi - 25, by_ + 10, zi - 9, "#2b2b2b", "t")
+    # PN5180 auf Distanzhuelsen (Huelsen/Schrauben bei x = ±38,5: hinter der Schnittebene)
+    pz0 = zi - 10 - 1.6
+    prect(sh, M2, G.SPOT[1] - G.PN5180[1] / 2, pz0, G.SPOT[1] + G.PN5180[1] / 2, pz0 + 1.6, BLUE)
+    for yy in (G.SPOT[1] - G.PN5180[1] / 2 + 4, G.SPOT[1] + G.PN5180[1] / 2 - 4):
+        prect(sh, M2, yy - 2.5, pz0 + 1.6, yy + 2.5, zi, "none", "h")
+        a, b = M2(yy, pz0 - 1.5)
+        c, d = M2(yy, pz0 + 1.6 + 10 + G.PN_SCREW[1] - 0.6)
+        sh.line(a, b, c, d, "h")
+        prect(sh, M2, yy - 2.2, pz0 - 1.7, yy + 2.2, pz0, "none", "h")
+    # Figur (Beispiel) gestrichelt
+    prect(sh, M2, G.SPOT[1] - 22.5, H - G.SPOT_DEPTH, G.SPOT[1] + 22.5, H + 4, "none", "h")
+    ee = [
+        (by_ + 13, H + 1.2, "Arcade-Taster 24 mm, Kragen aussen"),
+        (by_ + 14, zi + 1, f"Mutter in Ansenkung Ø{n(G.BTN_NUT[0])} × {n(G.BTN_NUT[1])}: 6 mm Holz"),
+        (by_ + 6, zi - 18, "Mikroschalter (Litzen zu J6)"),
+        (G.SPOT[1] + 15, H + 3, f"Mulde Ø{n(G.SPOT_D)} × {n(G.SPOT_DEPTH)}, Figur gestrichelt"),
+        (G.SPOT[1] + G.PN5180[1] / 2 - 4, pz0 + 6, "Distanzhülse 10 + Schraube 2,5 × 18 (x = ±38,5)"),
+        (30, pz0 + 0.8, "PN5180 (Leser), Antenne nach oben, 9 mm unter der Figur"),
+    ]
+    for i, (yy, zz, txt) in enumerate(sorted(ee, key=lambda t: M2(t[0], t[1])[0])):
+        label(sh, M2, yy, zz, 238 + (i % 2) * 70, 112 + (i // 2) * 6, txt, size=2.3)
+    sh.dim_v(*[M2(G.SPOT[1] + 20, zi)[1], M2(G.SPOT[1] + 20, zi)[0], M2(G.SPOT[1] + 20, pz0 + 1.6)[1],
+               M2(G.SPOT[1] + 20, pz0 + 1.6)[0]], M2(G.SPOT[1] + 20, 0)[0], "10", 2.4)
+
+    # ---- Detail F: Drehgeber, 2:1 (Schnitt bei y = 55, Blick von vorne)
+    s3 = 2.0
+    kx = G.KNOB[0]
+    M3 = mapper(244, 247, kx - 18, 118, s3)
+    sh.text(236, 150, "Detail F  2:1  Drehgeber EC11", 3.0, bold=True)
+    kp, kd = G.KNOB_POCKET[0] / 2, G.KNOB_POCKET[1]
+
+    def knob_solid(x, z):
+        if abs(x - kx) < 3.5:
+            return False
+        if abs(x - kx) < kp and z < zi + kd:
+            return False
+        return True
+    cell_section(sh, M3, [kx - 16, kx - kp, kx - 3.5, kx + 3.5, kx + kp, kx + 16], [zi, zi + kd, H], knob_solid)
+    brk(sh, M3, zi - 1, H + 1, kx - 16, vertical=True)
+    brk(sh, M3, zi - 1, H + 1, kx + 16, vertical=True)
+    prect(sh, M3, kx - 6, zi + kd - 7, kx + 6, zi + kd, GREY)          # Koerper
+    prect(sh, M3, kx - 3.5, zi + kd, kx + 3.5, H + 2, METAL, "t")        # Gewindebuchse
+    prect(sh, M3, kx - 4.8, H, kx + 4.8, H + 2, "#a9adb2", "t")          # Mutter
+    prect(sh, M3, kx - 3, H + 2, kx + 3, H + 16, METAL, "t")             # Achse
+    ppoly(sh, M3, [(kx - 15, H + 2.5), (kx + 15, H + 2.5), (kx + 14, H + 17), (kx - 14, H + 17)], "#8a6a50")
+    prect(sh, M3, kx - 6, H + 2.5, kx + 6, H + 6, "#fff", "h")
+    for xx in (kx - 4, kx, kx + 4):
+        a, b = M3(xx, zi + kd - 7)
+        sh.line(a, b, a, b + 6, "t")
+    sh.text(*M3(kx - 17, H + 19), "Knopf Ø30 mit Madenschraube", 2.3)
+    sh.text(*M3(kx + 18, zi + kd - 1), "Körper in Ø20 × 6", 2.3)
+    sh.text(*M3(kx + 18, zi - 3), "Restholz 3: Buchse M7", 2.3)
+    sh.text(*M3(kx + 18, zi - 6), "+ Mutter reichen durch", 2.3)
+
+    # ---- Detail K: Klinkenbuchse, 2:1 (Schnitt bei x = -55, Blick von links)
+    s4 = 2.0
+    jz = G.JACK[1]
+    M4 = mapper(345, 196, -92, jz - 12, s4)
+    sh.text(330, 150, "Detail K  2:1  Kopfhörerbuchse", 3.0, bold=True)
+
+    def jack_solid(y, z):
+        if abs(z - jz) < 3.1:
+            return False
+        if abs(z - jz) < 7 and y > -YI - 5:
+            return False
+        return True
+    cell_section(sh, M4, [-D / 2, -YI - 5, -YI], [jz - 11, jz - 7, jz - 3.1, jz + 3.1, jz + 7, jz + 11], jack_solid)
+    brk(sh, M4, -D / 2 - 1, -YI + 1, jz - 11)
+    brk(sh, M4, -D / 2 - 1, -YI + 1, jz + 11)
+    prect(sh, M4, -YI - 5, jz - 5.5, -YI + 11, jz + 5.5, GREY)
+    prect(sh, M4, -D / 2 - 2.5, jz - 3, -YI - 5, jz + 3, METAL, "t")
+    prect(sh, M4, -D / 2 - 2.2, jz - 4.5, -D / 2, jz + 4.5, "#a9adb2", "t")
+    sh.text(*M4(-YI + 1, jz + 7.5), "Buchse (Schaltkontakt)", 2.3)
+    sh.text(*M4(-YI + 1, jz - 9.5), "Ø14 × 5 von innen", 2.3)
+    sh.text(*M4(-D / 2 - 3, jz - 9), "Mutter M6", 2.3, "end")
+    sh.lines(362, 204, ["Restholz 4: M6-Gewinde", "+ Mutter reichen durch."], 2.3)
+    return sh
+
+
+def sheet_mount_back(panels, total):
+    sh = Sheet(10, "einbau-rueck", "Einbau der Bauteile: Rückwand und Boden", "2:1 / 1:1", "Pos. 3, 5, 14")
+    # ---- Schnitt G-G bei x = 50 (Rueckwand, USB-C und microSD), 2:1, Blick von links: y nach links = innen
+    s = 2.0
+    M = mapper(40, 222, 40, 0, s)        # y = 40 links, y wachsend nach rechts (aussen)
+    sh.text(30, 24, "Schnitt G–G  2:1  (Rückwand bei x = 50, Blick von links)", 3.3, bold=True)
+    yb = D / 2 - 3.0
+    us, sd = (G.USB[1] - 3.75, G.USB[1] + 3.75), (G.SD[1] - 1.25, G.SD[1] + 1.25)
+    up, sp = (G.USB[1] - 8, G.USB[1] + 8), (G.SD[1] - 7, G.SD[1] + 7)
+
+    def back_solid(y, z):
+        if us[0] < z < us[1] or sd[0] < z < sd[1]:
+            return False
+        if y < yb and (up[0] < z < up[1] or sp[0] < z < sp[1]):
+            return False
+        return True
+    cell_section(sh, M, [YI, yb, D / 2], [0, 72] + list(us) + list(sd) + list(up) + list(sp), back_solid)
+    brk(sh, M, YI - 1, D / 2 + 1, 72)
+    # Boden
+    cell_section(sh, M, [42, YI - BODEN_LUFT], [0, T], lambda y, z: True, "h135")
+    brk(sh, M, 42, 42, 0)
+    for top, sock, name, lenb in ((G.USB_BOARD_TOP, (7.4, 3.2), "USB-C", 15), (G.SD_BOARD_TOP, (14, 1.8), "microSD", 22.9)):
+        zk = top - 1.6
+        a, b = M(YI - G.KONSOLE[1], zk)
+        c, d = M(YI, zk - T)
+        sh.rect(a, b, c - a, d - b, "sec", fill="url(#h135)")
+        prect(sh, M, yb - lenb, zk, yb, top, "#2f6b4a")
+        prect(sh, M, yb - sock[0], top, yb, top + sock[1], METAL)
+    # Stecker und Karte gestrichelt
+    prect(sh, M, yb - 6.6, G.USB[1] - 1.2, D / 2 + 14, G.USB[1] + 1.2, "none", "h")
+    prect(sh, M, yb, G.USB[1] - 3.2, D / 2 + 14, G.USB[1] + 3.2, "none", "h")
+    prect(sh, M, yb - 13, G.SD[1] - 0.4, D / 2 + 0.6, G.SD[1] + 0.4, "none", "h")
+    lx = 150
+    label(sh, M, D / 2 - 1, 66, lx, 40, "Rückwand Pos. 3 (geschnitten)")
+    label(sh, M, yb - 2, G.SD[1] + 1.4, lx, 50, "microSD-Breakout, Kartenschacht am Taschengrund")
+    label(sh, M, YI - 6, G.SD_BOARD_TOP - 1.6 - 4, lx, 58, "Konsole Pos. 14, an die Rückwand geleimt")
+    label(sh, M, yb - 10, G.SD_BOARD_TOP - 0.8, lx, 66, "2 × Schraube 2,5 × 10 oder 2-K-Kleber")
+    label(sh, M, D / 2 + 2, G.SD[1], lx, 74, "Karte (gestrichelt) durch Schlitz 13 × 2,5")
+    label(sh, M, yb - 3, G.USB[1] + 1.6, lx, 96, "USB-C-Breakout, Buchse stösst an den Taschengrund")
+    label(sh, M, D / 2 + 6, G.USB[1] + 3.2, lx, 104, "Stecker: Kragen taucht in den Schlitz 13 × 7,5")
+    label(sh, M, YI - 6, G.USB_BOARD_TOP - 1.6 - 4, lx, 112, "Konsole Pos. 14 (gleiches Teil)")
+    label(sh, M, 50, 4, lx, 130, f"Boden Pos. 5 ({n(BODEN_LUFT)} Luft zur Wand)")
+    # Masse
+    a1, a2 = M(yb, G.USB_BOARD_TOP), M(yb, G.USB_BOARD_TOP - 1.6 - T)
+    zk_u = G.USB_BOARD_TOP - 1.6
+    p, q = M(YI - G.KONSOLE[1], zk_u), M(YI - G.KONSOLE[1], 0)
+    sh.dim_v(p[1], p[0], q[1], q[0], p[0] - 6, n(zk_u), 2.4)
+    zk_s = G.SD_BOARD_TOP - 1.6
+    p, q = M(YI - G.KONSOLE[1], zk_s), M(YI - G.KONSOLE[1], 0)
+    sh.dim_v(p[1], p[0], q[1], q[0], p[0] - 13, n(zk_s), 2.4)
+    p, q = M(YI - G.KONSOLE[1], zk_s), M(YI, zk_s)
+    sh.dim_h(p[0], p[1], q[0], q[1], p[1] - 9, n(G.KONSOLE[1]), 2.4)
+    p, q = M(yb, 72), M(D / 2, 72)
+    sh.dim_h(p[0], p[1], q[0], q[1], p[1] - 5, "3", 2.4)
+    sh.text(*M(44, -6), "Masse ab Unterkante Gehäuse", 2.3)
+
+    # ---- Detail H: Kippschalter 2:1 (bei x = -40)
+    sz = G.SWITCH[1]
+    M2 = mapper(258, 92, 58, sz - 12, 2.0)
+    sh.text(250, 24, "Detail H  2:1  Ein/Aus-Kippschalter", 3.0, bold=True)
+
+    def sw_solid(y, z):
+        if abs(z - sz) < 3.25:
+            return False
+        if abs(z - sz) < 8 and y < D / 2 - 3:
+            return False
+        return True
+    cell_section(sh, M2, [YI, D / 2 - 3, D / 2], [sz - 12, sz - 8, sz - 3.25, sz + 3.25, sz + 8, sz + 12], sw_solid)
+    brk(sh, M2, YI - 1, D / 2 + 1, sz - 12)
+    brk(sh, M2, YI - 1, D / 2 + 1, sz + 12)
+    prect(sh, M2, D / 2 - 3 - 18, sz - 6.5, D / 2 - 3, sz + 6.5, GREY)
+    prect(sh, M2, D / 2 - 3, sz - 3, D / 2 + 6, sz + 3, METAL, "t")
+    prect(sh, M2, D / 2 + 1, sz - 4.8, D / 2 + 3.5, sz + 4.8, "#a9adb2", "t")
+    prect(sh, M2, D / 2, sz - 6, D / 2 + 1, sz + 6, "#d0d0d0", "t")
+    ppoly(sh, M2, [(D / 2 + 6, sz - 1.4), (D / 2 + 17, sz + 3), (D / 2 + 17, sz + 5.8), (D / 2 + 6, sz + 1.4)], METAL, "t")
+    sh.text(*M2(60, sz + 9), "Ø16 × 6 von innen, Körper darin", 2.3)
+    sh.text(*M2(D / 2 + 4, sz - 9), "Sicherungsscheibe + Mutter M6", 2.3)
+    for xx in (-4, 0, 4):
+        a, b = M2(D / 2 - 21, sz + xx)
+        sh.line(a, b, a - 6, b, "t")
+    sh.text(*M2(56, sz - 9), "Litzen zu J2", 2.3)
+
+    # ---- Detail J: Platinenbolzen 2:1 und Akkuhalter 1:1
+    M3 = mapper(262, 175, -10, 0, 2.0)
+    sh.text(250, 112, "Detail J  2:1  Platinenbolzen", 3.0, bold=True)
+    cell_section(sh, M3, [-10, -3.25, -1.7, 1.7, 3.25, 10], [0, 1.6, T],
+                 lambda x, z: not (abs(x) < 1.7 or (abs(x) < 3.25 - (z / 1.6) * 1.55 and z < 1.6)), "h135")
+    ppoly(sh, M3, [(-3.2, 0), (3.2, 0), (1.5, 1.7), (1.5, T + 7), (-1.5, T + 7), (-1.5, 1.7)], METAL, "t")
+    prect(sh, M3, -2.75, T, 2.75, T + 10, "#d6b65a")
+    prect(sh, M3, -9, T + 10, 9, T + 11.6, "#2f6b4a")
+    prect(sh, M3, -1.5, T + 11.6, 1.5, T + 15.6, METAL, "t")
+    prect(sh, M3, -2.75, T + 11.6, 2.75, T + 14.6, "#b0b0b0", "t")
+    sh.text(*M3(4, T + 4), "Bolzen M3 × 10", 2.3)
+    sh.text(*M3(10, T + 12), "Platine", 2.3)
+    sh.text(*M3(4, T + 16.5), "M3 × 6", 2.3)
+    sh.text(*M3(4, -3), "Senkschraube M3 × 12 von unten", 2.3)
+    # Akkuhalter
+    M4 = mapper(262, 238, -40, 0, 1.0)
+    sh.text(250, 190, "Akkuhalter 1:1 (Schnitt quer zur Zelle)", 3.0, bold=True)
+    cell_section(sh, M4, [-40, 40], [0, T], lambda x, z: True, "h135")
+    brk(sh, M4, 0, T, -40, vertical=True)
+    brk(sh, M4, 0, T, 40, vertical=True)
+    ppoly(sh, M4, [(-15, T), (15, T), (15, T + 18), (13.5, T + 18), (13.5, T + 1.5), (-13.5, T + 1.5),
+                   (-13.5, T + 18), (-15, T + 18)], "#2a2a2a", "t")
+    sh.circle(*M4(0, T + 1.5 + 13), 13, "t", fill="#7fb7c0")
+    screw_cs(sh, M4, T + 1.5, 0, 8, 2.5, -1, 4.5) if False else None
+    for xx in (-8, 8):
+        a, b = M4(xx, T + 1.5)
+        c, d = M4(xx, T + 1.5 - 8)
+        sh.poly([(a - 2.2, b), (a + 2.2, b), (a + 1.2, b + 1.2), (c + 1.2, d), (c - 1.2, d), (a - 1.2, b + 1.2)], "t", fill=METAL)
+    cx, cy = M4(0, T + 14.5)
+    sh.circle(cx, cy, 14.3, "h")
+    sh.text(*M4(17, T + 22), "Kabelbinder um Halter und Zelle", 2.3)
+    sh.text(*M4(17, T + 3), "2 × Schraube 2,5 × 8 (6,5 im Holz)", 2.3)
+    sh.text(*M4(17, T + 12), "Zelle 26650", 2.3)
+    return sh
+
+
+def sheet_helpers(total):
+    sh = Sheet(11, "hilfsteile", "Hilfsteile und Befestigungsliste", "1:1", "Pos. 12–14")
+    # Pos 12 Halteplatte
+    hp, hh, hs = G.HP, G.HP_HOLE, G.HP_SCREW
+    x0, y0 = 45.0, 40.0
+    sh.text(30, 24, f"Pos. 12  Halteplatte Lautsprecher, 1 ×, Multiplex {n(T)}", 3.3, bold=True)
+    sh.rect(x0, y0, hp, hp, "k")
+    cx, cy = x0 + hp / 2, y0 + hp / 2
+    sh.circle(cx, cy, hh / 2, "k")
+    sh.centermark(cx, cy, hh / 2)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            sh.circle(cx + sx * hs, cy + sy * hs, 1.75, "k")
+            sh.circle(cx + sx * hs, cy + sy * hs, 3.5, "t")
+    sh.dim_h(x0, y0 + hp, x0 + hp, y0 + hp, y0 + hp + 9, f"{n(hp)} ±0,5")
+    sh.dim_v(y0, x0, y0 + hp, x0, x0 - 9, f"{n(hp)} ±0,5")
+    sh.dim_h(cx - hs, cy + hs, cx + hs, cy + hs, y0 + hp + 4, f"{n(2 * hs)}", 2.4)
+    sh.dim_v(cy - hs, cx + hs, cy + hs, cx + hs, x0 + hp + 5, f"{n(2 * hs)}", 2.4)
+    sh.leader(cx + hh / 2 * 0.7, cy - hh / 2 * 0.7, x0 + hp + 4, y0 - 4, f"Ø{n(hh)} durch (Forstner/Lochsäge)", 2.4)
+    sh.leader(cx + hs + 1.2, cy - hs - 1.2, x0 + hp + 10, y0 + 6, "4 × Ø3,5 durch, Senkung 90° Ø7", 2.4)
+    sh.lines(x0 + hp + 14, y0 + 20, [
+        "Senkungen auf der Seite, die NICHT an",
+        "der Front liegt. Kanten gebrochen.",
+        "Unterkante liegt 1 mm über dem Akkuhalter:",
+        "nicht grösser machen.",
+        "Bohrbild = Vorbohrungen der Front (Blatt 2):",
+        "Platte auf die Front legen, durchbohren",
+        "mit Ø2 und 6 tief (Tiefenstopp).",
+    ], 2.4)
+    # Pos 13 Moosgummi-Ring
+    rx, ry = 70.0, 170.0
+    sh.text(30, 135, f"Pos. 13  Moosgummi-Ring, 1 ×, {n(G.FOAM[2])} mm", 3.3, bold=True)
+    sh.circle(rx, ry, G.FOAM[0] / 2, "k", fill="#d8d8d8")
+    sh.circle(rx, ry, G.FOAM[1] / 2, "k", fill="#fff")
+    sh.centermark(rx, ry, G.FOAM[0] / 2)
+    sh.dim_h(rx - G.FOAM[0] / 2, ry, rx + G.FOAM[0] / 2, ry, ry + G.FOAM[0] / 2 + 8, f"Ø{n(G.FOAM[0])} −0,5", 2.6)
+    sh.dim_h(rx - G.FOAM[1] / 2, ry, rx + G.FOAM[1] / 2, ry, ry + 4, f"Ø{n(G.FOAM[1])} +1", 2.4)
+    sh.lines(rx + 40, ry - 20, [
+        "Selbstklebend, auf die Halteplatte kleben",
+        "(nicht auf LED-Ring/Lautsprecher).",
+        "Mit Zirkelschneider oder Cutter ausschneiden.",
+        "Drückt LED-Ring und Lautsprecherrand in die",
+        "Tasche und dichtet den Lautsprecher ab",
+        "(sonst klappert/scheppert es bei Bass).",
+    ], 2.4)
+    # Pos 14 Konsole
+    kx, ky = 260.0, 50.0
+    kw, kd = G.KONSOLE
+    sh.text(225, 24, f"Pos. 14  Konsole für USB-C und microSD, 2 ×, Multiplex {n(T)}", 3.3, bold=True)
+    sh.rect(kx, ky, kw, kd, "k")
+    sh.dim_h(kx, ky + kd, kx + kw, ky + kd, ky + kd + 8, f"{n(kw)} ±0,5", 2.6)
+    sh.dim_v(ky, kx, ky + kd, kx, kx - 7, f"{n(kd)} ±0,3", 2.6)
+    sh.text(kx + kw / 2, ky - 2, "Leimfläche an Rückwand", 2.2, "middle", italic=True)
+    sh.line(kx, ky - 0.6, kx + kw, ky - 0.6, "k")
+    sh.rect(kx + kw + 16, ky, kd, T, "sec", fill="url(#h135)")
+    sh.dim_v(ky, kx + kw + 16 + kd, ky + T, kx + kw + 16 + kd, kx + kw + 16 + kd + 6, f"{n(T)}", 2.4)
+    sh.text(kx + kw + 16, ky - 2, "Seitenansicht", 2.2, italic=True)
+    sh.lines(225, ky + kd + 18, [
+        "Kanten gerade und rechtwinklig (Leimfläche!).",
+        f"Oberkante USB-Konsole {n(G.USB_BOARD_TOP - 1.6)} mm, microSD-Konsole {n(G.SD_BOARD_TOP - 1.6)} mm über",
+        "Unterkante Gehäuse (Blatt 10): Breakout auflegen, Buchse in die Tasche",
+        "schieben, bis sie am Taschengrund anliegt, Konsole von unten anlegen,",
+        "Lage anzeichnen, dann leimen (Zwinge durch die offene Bodenseite).",
+        "Bohrungen für den Breakout nach Bauteil anzeichnen (Ø1,8 × 6).",
+    ], 2.4)
+    # Befestigungsliste
+    rows = [
+        ["Lautsprecher 50 mm", "Front innen", "Tasche Ø67 × 4,5, Moosgummi, Halteplatte", "4 × 3 × 16", "kein Heisskleber nötig"],
+        ["LED-Ring 24 LED", "Front innen", "liegt mit Lautsprecher in der Tasche", "–", "LEDs zur Front, Kabel durchs Mittelloch"],
+        ["Arcade-Taster (3)", "Deckel", "Ø24 durch, Mutter in Ansenkung Ø34 × 3", "Mutter", "Mikroschalter vor dem Einbau aufklipsen"],
+        ["Drehgeber EC11", "Deckel", "Körper in Ø20 × 6, Mutter M7 aussen", "Mutter", "Verdrehnase abkneifen"],
+        ["Drehknopf Ø30", "Achse", "Madenschraube auf die D-Fläche", "Madenschr.", "darf nicht abziehbar sein (EN 71-1)"],
+        ["PN5180", "Deckel innen", "Distanzhülse 10, Schraube durch Modul", "4 × 2,5 × 18", "Vorbohrung Ø1,8 × 7"],
+        ["Klinkenbuchse", "Front", "Ø6,2 durch, Ø14 × 5 innen, Mutter aussen", "Mutter M6", "Schaltkontakt prüfen"],
+        ["USB-C-Breakout", "Rückwand", "Konsole Pos. 14, Buchse am Taschengrund", "2 × 2,5 × 10", "oder 2-K-Epoxid"],
+        ["microSD-Breakout", "Rückwand", "Konsole Pos. 14, Schacht am Taschengrund", "2 × 2,5 × 10", "Adafruit #4682"],
+        ["Kippschalter", "Rückwand", "Ø6,5 durch, Ø16 × 6 innen, Mutter aussen", "Mutter M6", "Sicherungsscheibe"],
+        ["Trägerplatine", "Boden", "4 Bolzen M3 × 10", "M3 × 12 / M3 × 6", "vor dem Einsetzen des Bodens"],
+        ["Akkuhalter 26650", "Boden", "2 Schrauben + Kabelbinder", "2 × 2,5 × 8", "Sicherung direkt am Plus"],
+        ["Kabel", "innen", "Kabelbinder auf Klebesockel", "–", "Abstand zum PN5180 halten"],
+    ]
+    sh.table(225, 130, [30, 22, 62, 26, 45], ["Bauteil", "Ort", "Befestigung", "Schrauben", "Hinweis"], rows,
+             size=2.2, rh=4.3, title="Befestigungsliste")
+    sh.lines(225, 196 + 4.3 * 2, [
+        "Einbaureihenfolge: Deckelteile (Taster, Drehgeber, PN5180) und Front",
+        "(Lautsprecher, LED-Ring, Klinke) von der offenen Bodenseite her; dann Rückwand,",
+        "Platine auf dem Boden vorverdrahten, Stecker anschliessen, Boden einschrauben.",
+    ], 2.3)
+    return sh
+
+
 # ---------------------------------------------------------------- Ausgabe
 def main():
     panels = {p.key: p for p in G.build_panels()}
-    total = 8
+    total = 11
     sheets = [
         sheet_overview(panels, total),
         sheet_wall(panels["front"], 2, 2, total),
@@ -990,6 +1471,9 @@ def main():
         sheet_bottom(panels["boden"], total),
         sheet_tolerances(panels, total),
         sheet_assembly(total),
+        sheet_mount_front(panels, total),
+        sheet_mount_back(panels, total),
+        sheet_helpers(total),
     ]
     os.makedirs(OUT, exist_ok=True)
     pages = []
