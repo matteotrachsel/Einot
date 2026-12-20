@@ -55,6 +55,23 @@ RING_OD, RING_ID, RING_LED_R = 65.6, 52.3, 29.5   # WS2812-Ring 24 LEDs (Adafrui
 PN5180 = (85.0, 60.0)             # Leiterplatte PN5180-Modul (am Modul nachmessen)
 JACK = (-55.0, 45.0)              # Kopfhoererbuchse 3,5 mm auf der Front (x, z): links, ueber dem Akkuhalter, nahe J8
 
+# Befestigung der Bauteile (Blatt 9-11 der Fertigungszeichnung)
+# Lautsprecher + LED-Ring liegen in einer Tasche innen in der Front, darueber Moosgummi-Ring und eine Halteplatte
+# aus Multiplex, die mit 4 Schrauben an die Front geschraubt wird.
+SPK_POCKET = (67.0, 4.5)          # Tasche Ø, Tiefe: LED-Ring (1,6 + LEDs 1,6) und Lautsprecherrand (3) liegen 1,3/1,5 tiefer
+                                  # als die Innenflaeche; der Moosgummi (2) wird darauf um ca. 0,5 zusammengedrueckt
+FOAM = (67.0, 46.0, 2.0)          # Moosgummi-Ring aussen, innen, Dicke
+HP = 72.0                         # Halteplatte HP x HP x T, Mittelloch Ø46, Unterkante ueber dem Akkuhalter
+HP_HOLE = 46.0
+HP_SCREW = 31.0                   # Schrauben 3 x 16 bei (±31, ±31) um die Lautsprechermitte
+SCREW_PILOT = (2.0, 6.0)          # Vorbohrung fuer Spanplattenschrauben 3 x 16 in 9-mm-Platten (Ø, Tiefe)
+BTN_NUT = (34.0, 3.0)             # Ansenkung innen fuer die Muttern der Arcade-Taster
+KONSOLE = (26.0, 14.0)            # Konsole fuer USB-C- und microSD-Breakout: Breite (x), Tiefe (y), Hoehe = T.
+                                  # Die Buchsen sitzen an der Platinenkante (Stecker/Karte parallel zur Platine), darum
+                                  # liegen beide Breakouts waagrecht auf je einer Konsole, die innen an die Rueckwand
+                                  # geleimt wird; die Buchsenoeffnung stoesst an den Grund der Tasche.
+KNOB_POCKET = (20.0, 6.0)         # Ansenkung innen fuer den Drehgeberkoerper (12 x 13, Diagonale 17,7)
+
 # Gummifuesse Ø15 unter dem Boden (x, y): frei von den Bodenschrauben und den Senkungen der Platinenbolzen
 FEET = ((-66.0, 45.0), (66.0, 45.0), (-66.0, -50.0), (66.0, -50.0))
 
@@ -62,6 +79,8 @@ FEET = ((-66.0, 45.0), (66.0, 45.0), (-66.0, -50.0), (66.0, -50.0))
 USB = (50.0, 25.0)
 SD = (50.0, 55.0)
 SWITCH = (-40.0, 100.0)
+USB_BOARD_TOP = USB[1] - 1.6      # Oberseite USB-Breakout: Buchse 3,2 hoch, mittig auf dem Schlitz
+SD_BOARD_TOP = SD[1] - 0.9        # Oberseite microSD-Breakout: Kartenmitte ca. 0,9 ueber der Platine
 
 
 # ---------------------------------------------------------------- Platten
@@ -140,9 +159,11 @@ def build_panels():
     top.hole([SPOT[0], SPOT[1], H], SPOT_D, "Mulde Figur Ø70, 2 tief (Forstner)", ("aussen", SPOT_DEPTH))
     for dx, name in ((-BTN_DX, "Zurück"), (0.0, "Play"), (BTN_DX, "Vor")):
         top.hole([dx, BTN_Y, H], BTN_D, f"Taster {name} Ø24")
+    for dx in (-BTN_DX, 0.0, BTN_DX):
+        top.hole([dx, BTN_Y, H], BTN_NUT[0], f"Ansenkung Mutter Ø{BTN_NUT[0]:g}, {BTN_NUT[1]:g} tief", ("innen", BTN_NUT[1]))
     top.hole([KNOB[0], KNOB[1], H], 7.0, "Drehgeber Ø7")
-    top.hole([KNOB[0], KNOB[1], H], 15.0, "Ansenkung innen Ø15, 5 tief",
-             ("innen", 5.0))
+    top.hole([KNOB[0], KNOB[1], H], KNOB_POCKET[0], f"Ansenkung innen Ø{KNOB_POCKET[0]:g}, {KNOB_POCKET[1]:g} tief",
+             ("innen", KNOB_POCKET[1]))
     # PN5180 auf Distanzhuelsen: Spanplattenschraube 2,5 x 18 durch Modul und Huelse in den Deckel
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -163,6 +184,13 @@ def build_panels():
     for i in range(24):
         a = math.radians(i * 15 + 7.5)
         front.hole([RING_LED_R * math.cos(a), -D / 2, SPK_Z + RING_LED_R * math.sin(a)], 5.0, "LED Ø5")
+
+    # Tasche fuer LED-Ring + Lautsprecher und Vorbohrungen fuer die Halteplatte
+    front.hole([0, -D / 2, SPK_Z], SPK_POCKET[0], "Tasche LED-Ring Ø67, 4,5 tief", ("innen", SPK_POCKET[1]))
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            front.hole([sx * HP_SCREW, -D / 2, SPK_Z + sz * HP_SCREW], SCREW_PILOT[0],
+                       "Vorbohrung Halteplatte Ø2, 6 tief", ("innen", SCREW_PILOT[1]))
 
     # Front links, ueber dem Akkuhalter: Kopfhoererbuchse. Innen angesenkt, damit das M6-Gewinde der Buchse durchreicht.
     front.hole([JACK[0], -D / 2, JACK[1]], 6.2, "Klinke 3,5 mm Ø6,2")
@@ -268,8 +296,15 @@ def build_parts():
     # Akkuhalter 4 mm weiter vorne (y -74 ... -44): 4,5 mm Luft zur Vorderkante der Platine (y = -39,5)
     P.append(box("Akkuhalter 26650", "boden", "#1a1a1a", [-10, -59, T + 11], [80, 30, 22]))
     P.append(cyl("LiFePO4-Zelle 26650", "boden", "#2f8f9d", [-42.5, -59, T + 15], "x", 26, 65))
-    P.append(box("USB-C-Buchse (Breakout)", "rueck", "#2453a6", [USB[0], YI - 1.5, USB[1]], [14, 3, 16]))
-    P.append(box("microSD-Breakout", "rueck", "#2b2b2b", [SD[0], YI - 1.5, SD[1]], [18, 3, 22]))
+    # USB-C- und microSD-Breakout waagrecht auf je einer Konsole, Buchse vorne am Grund der Tasche
+    yb = D / 2 - 3.0                 # Grund der Taschen (Restwand 3)
+    for top, name, col, size, sock in ((USB_BOARD_TOP, "USB-C-Buchse (Breakout)", "#2453a6", (14, 15), (9, 7.4, 3.2)),
+                                       (SD_BOARD_TOP, "microSD-Breakout", "#1f3f7a", (25.4, 22.9), (14, 14, 1.8))):
+        zk = top - 1.6               # Oberkante Konsole = Unterseite Breakout
+        P.append(box("Konsole (Breakout)", "rueck", "#d8b07a", [USB[0], YI - KONSOLE[1] / 2, zk - T / 2],
+                     [KONSOLE[0], KONSOLE[1], T]))
+        P.append(box(name, "rueck", col, [USB[0], yb - size[1] / 2, top - 0.8], [size[0], size[1], 1.6]))
+        P.append(box(name, "rueck", "#c9ccd0", [USB[0], yb - sock[1] / 2, top + sock[2] / 2], list(sock)))
     P.append(cyl("Kippschalter Ein/Aus", "rueck", "#9aa0a6", [SWITCH[0], YI + 3, SWITCH[1]], "y", 13, -18))
     P.append(cyl("Kippschalter Ein/Aus", "rueck", "#c9ccd0", [SWITCH[0], D / 2, SWITCH[1]], "y", 3, 12))
     for fx, fy in FEET:
@@ -280,15 +315,22 @@ def build_parts():
     # Kopfhoererbuchse (Mutter aussen), Kabel zu J8 auf der Platine
     P.append(cyl("Klinkenbuchse 3,5 mm (J8)", "front", "#c9ccd0", [JACK[0], -D / 2, JACK[1]], "y", 9, -2.5))
     P.append(cyl("Klinkenbuchse 3,5 mm (J8)", "front", "#2b2b2b", [JACK[0], yf - 4.0, JACK[1]], "y", 11, 16))
-    P.append(cyl("Lautsprecher 50 mm", "front", "#3b3b3b", [0, yf, SPK_Z], "y", SPK_FRAME, 3))
-    P.append(cyl("Lautsprecher 50 mm", "front", "#555555", [0, yf, SPK_Z], "y", 40, 1.2))
-    P.append(cyl("Lautsprecher 50 mm", "front", "#2a2a2a", [0, yf + 3, SPK_Z], "y", 32, 25))
-    P.append(cyl("LED-Ring 24 x WS2812", "front", "#1d1d1d", [0, yf, SPK_Z], "y", RING_OD, 1.6, RING_ID))
+    yp = yf - SPK_POCKET[1]          # Grund der Lautsprechertasche
+    P.append(cyl("Lautsprecher 50 mm", "front", "#3b3b3b", [0, yp, SPK_Z], "y", SPK_FRAME, 3))
+    P.append(cyl("Lautsprecher 50 mm", "front", "#555555", [0, yp, SPK_Z], "y", 40, 1.2))
+    P.append(cyl("Lautsprecher 50 mm", "front", "#2a2a2a", [0, yp + 3, SPK_Z], "y", 32, 25))
+    P.append(cyl("LED-Ring 24 x WS2812", "front", "#1d1d1d", [0, yp + 1.6, SPK_Z], "y", RING_OD, 1.6, RING_ID))
     for i in range(24):
         a = math.radians(i * 15 + 7.5)
         P.append(box("LED-Ring 24 x WS2812", "front", "#ffd9a0",
-                     [RING_LED_R * math.cos(a), yf + 0.8, SPK_Z + RING_LED_R * math.sin(a)], [5, 1.6, 5],
+                     [RING_LED_R * math.cos(a), yp + 0.8, SPK_Z + RING_LED_R * math.sin(a)], [5, 1.6, 5],
                      glow=True))
+    P.append(cyl("Moosgummi-Ring", "front", "#333333", [0, yp + 3.2, SPK_Z], "y", FOAM[0], yf - yp - 3.2, FOAM[1]))
+    # Halteplatte liegt aussen auf der Innenflaeche der Front auf (Rahmen um das Mittelloch, als 4 Stuecke gezeichnet)
+    a, b = HP / 2, HP_HOLE / 2
+    for cx, cz, sx, sz in ((0, a - (a - b) / 2, HP, a - b), (0, -(a - (a - b) / 2), HP, a - b),
+                           (a - (a - b) / 2, 0, a - b, 2 * b), (-(a - (a - b) / 2), 0, a - b, 2 * b)):
+        P.append(box("Halteplatte Lautsprecher", "front", "#d8b07a", [cx, yf + T / 2, SPK_Z + cz], [sx, T, sz]))
 
     # Deckel: Taster, Drehgeber, RFID-Leser
     colors = {"Zurück": "#f2b705", "Play": "#2e9e5b", "Vor": "#2f7fd6"}

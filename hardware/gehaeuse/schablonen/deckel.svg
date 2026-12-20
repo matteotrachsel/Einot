@@ -14,11 +14,15 @@
 <circle cx="142" cy="163" r="12" fill="none" stroke="#000" stroke-width="0.25"/>
 <path d="M140 163H144M142 161V165" stroke="#000" stroke-width="0.15"/>
 <text x="130" y="179" font-size="2.6">Taster Vor Ø24 <tspan x="130" dy="3.2" fill="#555">(x 130 / y 33)</tspan></text>
+<circle cx="52" cy="163" r="17" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="35" y="183.5" font-size="2.4" fill="#c0392b">Ansenkung Mutter Ø34, 3 tief</text>
+<circle cx="97" cy="163" r="17" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<circle cx="142" cy="163" r="17" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
 <circle cx="152" cy="56" r="3.5" fill="none" stroke="#000" stroke-width="0.25"/>
 <path d="M150 56H154M152 54V58" stroke="#000" stroke-width="0.15"/>
 <text x="157" y="57" font-size="2.6">Drehgeber Ø7 <tspan fill="#555">(x 140 / y 140)</tspan></text>
-<circle cx="152" cy="56" r="7.5" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
-<text x="144.5" y="67" font-size="2.4" fill="#c0392b">Ansenkung innen Ø15, 5 tief</text>
+<circle cx="152" cy="56" r="10" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<text x="142" y="69.5" font-size="2.4" fill="#c0392b">Ansenkung innen Ø20, 6 tief</text>
 <circle cx="58.5" cy="119" r="0.9" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
 <text x="57.6" y="123.4" font-size="2.4" fill="#c0392b">Vorbohrung PN5180 Ø1,8, 7 tief</text>
 <circle cx="58.5" cy="67" r="0.9" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>

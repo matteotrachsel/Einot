@@ -20,7 +20,7 @@ python hardware/gehaeuse/gen_zeichnung.py
 | `zuschnitt.csv` | Zuschnittliste |
 | `schablonen/*.svg` | Bohrschablonen 1:1, Ansicht von aussen. In 100 % drucken, Balken = 50 mm nachmessen |
 | `viewer_template.html` | Vorlage der 3D-Ansicht (von Hand änderbar) |
-| `zeichnungen/fertigungszeichnung-gehaeuse.pdf` | **Fertigungszeichnung**, 8 Blätter A3 quer: Zusammenbau mit Stückliste und Eckdetail, Front, Rückwand, Seiten + Eckleisten, Deckel, Boden (je mit Bearbeitungstabelle und Toleranzen), Toleranzen/Passungen/Prüfplan, Fertigungs- und Montageablauf |
+| `zeichnungen/fertigungszeichnung-gehaeuse.pdf` | **Fertigungszeichnung**, 11 Blätter A3 quer: Zusammenbau mit Stückliste und Eckdetail, Front, Rückwand, Seiten + Eckleisten, Deckel, Boden (je mit Bearbeitungstabelle und Toleranzen), Toleranzen/Passungen/Prüfplan, Fertigungs- und Montageablauf, Einbau der Bauteile (Schnitte Front/Deckel und Rückwand/Boden), Hilfsteile mit Befestigungsliste |
 | `zeichnungen/*.svg`, `fertigungszeichnung.html` | dieselben Blätter einzeln bzw. zum Drucken aus dem Browser (A3 quer, 100 %) – das PDF wird daraus erzeugt |
 
 Die komplette Einkaufsliste für die ganze Box steht in [`../stueckliste-box.md`](../stueckliste-box.md).
@@ -29,8 +29,8 @@ Die komplette Einkaufsliste für die ganze Box steht in [`../stueckliste-box.md`
 
 | Seite | Was |
 |---|---|
-| Deckel | Mulde Ø70 x 2 mm für die Figur, darunter der PN5180 auf 10-mm-Abstandshaltern. Drei Arcade-Taster 24 mm (Zurück, Play, Vor), Drehgeber für die Lautstärke |
-| Front | Lautsprecher 50 mm hinter einem Lochgitter (Ø4, Raster 6,5 mm), darum der LED-Ring hinter 24 Lichtlöchern Ø5; links über dem Akkuhalter die Kopfhörerbuchse 3,5 mm (Ø6,2, innen Ø14 x 5 angesenkt), Kabel zu J8 auf der Platine |
+| Deckel | Mulde Ø70 x 2 mm für die Figur, darunter der PN5180 auf 10-mm-Abstandshaltern. Drei Arcade-Taster 24 mm (Zurück, Play, Vor), Drehgeber für die Lautstärke (Körper in Ansenkung Ø20 x 6), Tastermuttern in Ansenkungen Ø34 x 3 |
+| Front | Lautsprecher 50 mm und LED-Ring in einer Tasche Ø67 x 4,5 hinter einem Lochgitter (Ø4, Raster 6,5 mm), darum der LED-Ring hinter 24 Lichtlöchern Ø5; links über dem Akkuhalter die Kopfhörerbuchse 3,5 mm (Ø6,2, innen Ø14 x 5 angesenkt), Kabel zu J8 auf der Platine |
 | Rückwand | USB-C zum Laden, microSD-Schlitz (optional), Ein/Aus-Kippschalter |
 | Boden | eingelegt mit 0,5 mm Luft je Seite, 4 Schrauben in die Eckleisten. Darauf Trägerplatine 139,5 x 99,5 mm (Bolzen M3 x 10, mit Lader, Schutzplatine und DAC; 4 mm Luft zu den hinteren Eckleisten) und der Akku 4 mm hinter der Front |
 | Ecken | Front und Rückwand haben innen an beiden senkrechten Kanten einen Falz 9 x 4,5; die Seiten (161 lang) stecken darin. Dazu 4 Buche-Leisten 12 x 12 mit Fase 1 x 45 in den Ecken: steifen aus und halten die Bodenschrauben |
@@ -44,6 +44,13 @@ eingelegten Boden als Anschlag einleimen. Details auf Blatt 7 und 8. Weicht die 
 USB-C-Stecker und microSD-Karte reichen nicht durch 9 mm bis in die Buchse. An diesen Stellen wird das
 Holz von innen auf 3–4 mm ausgenommen (Forstnerbohrer bzw. Oberfräse). In den Schablonen sind diese
 Taschen rot gestrichelt.
+
+**Befestigung der Bauteile** (Blatt 9–11): Lautsprecher und LED-Ring liegen zusammen in einer Tasche Ø67 × 4,5
+innen in der Front und werden von einer Halteplatte (72 × 72, Multiplex) über einen Moosgummi-Ring angedrückt,
+4 Schrauben 3 × 16, kein Heisskleber. Taster, Drehgeber, Klinke und Kippschalter sitzen mit ihrer Mutter in
+Ansenkungen von innen (Ø34 × 3, Ø20 × 6, Ø14 × 5, Ø16 × 6), damit die Gewinde durchreichen. USB-C- und
+microSD-Breakout liegen waagrecht auf je einer geleimten Konsole 26 × 14 × 9, die Buchse stösst an den Grund der
+Tasche in der Rückwand.
 
 **Funkmodule:** Beide ESP32-Antennen sitzen hinter Holz, nicht hinter Metall. Der Akkuhalter liegt
 vorne unter dem Lautsprecher, weit weg vom PN5180.

@@ -10,9 +10,9 @@ Bestell-Links: konkrete AliExpress-Angebote sind Beispiele vom 1.12.2026 (Angebo
 | Trägerplatine | 54 |
 | Peripherie | 62 |
 | Strom | 17 |
-| Gehäuse | 57 |
+| Gehäuse | 55 |
 | Figuren | 10 |
-| **Total** | **264** |
+| **Total** | **261** |
 
 ## Module
 
@@ -108,15 +108,18 @@ Bestell-Links: konkrete AliExpress-Angebote sind Beispiele vom 1.12.2026 (Angebo
 | 68 | 1 | Holzleim | wasserfest (D3) | Baumarkt | 6.00 |  |  |
 | 69 | 1 | Hartwachsoel | speichelfest nach EN 71-3 | Baumarkt (z. B. Osmo 3032) | 15.00 | Kleinmenge reicht |  |
 | 70 | 1 | Schleifpapier | Koernung 120, 180, 240 | Baumarkt | 4.00 |  |  |
-| 71 | 1 | Heisskleber oder Montagekleber |  | Baumarkt | 3.00 | Lautsprecher, LED-Ring, USB-C, microSD |  |
-| 72 | 1 | Opal-Acryl 3 mm (optional) | Ring Ø66/Ø52 oder Streifen | Laserzuschnitt / Bastelbedarf | 4.00 | streut das LED-Licht hinter den Lichtloechern |  |
+| 71 | 4 | Spanplattenschraube 3 x 16 | Senkkopf, Torx | Sortiment | 0.20 | Halteplatte Lautsprecher; hardware/gehaeuse Blatt 9-11 |  |
+| 72 | 2 | Spanplattenschraube 2,5 x 8 | Senkkopf | Sortiment | 0.10 | Akkuhalter auf den Boden |  |
+| 73 | 4 | Holzschraube 2,5 x 10 | Linsenkopf | Sortiment | 0.20 | USB-C- und microSD-Breakout auf die Konsolen |  |
+| 74 | 1 | Moosgummi 2 mm, selbstklebend | EPDM oder Zellkautschuk, ca. 100 x 100 mm | Baumarkt / Bastelbedarf | 3.00 | Ring Ø67/Ø46: dichtet den Lautsprecher, drückt LED-Ring an |  |
+| 75 | 3 | Kabelbinder 2,5 x 100 + Klebesockel |  | Sortiment | 0.90 | Akkuzelle im Halter sichern, Kabel bündeln |  |
 
 ## Figuren
 
 | Pos | Menge | Bauteil | Spezifikation | Bezug (Beispiel) | ca. CHF | Hinweis / Ref | Links |
 |---:|---:|---|---|---|---:|---|---|
-| 73 | 10 | NFC-Tag ICODE SLIX/SLIX2 | ISO 15693, Sticker oder Scheibe Ø25 mm | AliExpress / Zipnfc | 10.00 | kein NTAG/MIFARE: der PN5180 liest hier ISO 15693 | [Suche](https://www.aliexpress.com/w/wholesale-icode-slix2-nfc-tag.html) |
-| 74 | 10 | Spielfigur | Holz oder Kunststoff, Standfuss <= Ø65 mm | nach Wahl | 0.00 | Tag unter den Fuss kleben; vorhandene Tonies funktionieren auch |  |
+| 76 | 10 | NFC-Tag ICODE SLIX/SLIX2 | ISO 15693, Sticker oder Scheibe Ø25 mm | AliExpress / Zipnfc | 10.00 | kein NTAG/MIFARE: der PN5180 liest hier ISO 15693 | [Suche](https://www.aliexpress.com/w/wholesale-icode-slix2-nfc-tag.html) |
+| 77 | 10 | Spielfigur | Holz oder Kunststoff, Standfuss <= Ø65 mm | nach Wahl | 0.00 | Tag unter den Fuss kleben; vorhandene Tonies funktionieren auch |  |
 
 ## Werkzeug (nicht in der Summe)
 
