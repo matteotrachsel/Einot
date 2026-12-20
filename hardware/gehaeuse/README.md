@@ -7,7 +7,11 @@ Würfel 170 x 170 x 140 mm aus 9-mm-Birke-Multiplex. Alle Masse und Bohrungen st
 & "C:/Program Files/KiCad/10.0/bin/python.exe" hardware/gehaeuse/gen_gehaeuse.py
 ```
 
-(jedes Python 3 geht, nur Standardbibliothek)
+(jedes Python 3 geht, nur Standardbibliothek). Danach die Fertigungszeichnungen:
+
+```powershell
+python hardware/gehaeuse/gen_zeichnung.py
+```
 
 | Datei | Inhalt |
 |---|---|
@@ -16,6 +20,8 @@ Würfel 170 x 170 x 140 mm aus 9-mm-Birke-Multiplex. Alle Masse und Bohrungen st
 | `zuschnitt.csv` | Zuschnittliste |
 | `schablonen/*.svg` | Bohrschablonen 1:1, Ansicht von aussen. In 100 % drucken, Balken = 50 mm nachmessen |
 | `viewer_template.html` | Vorlage der 3D-Ansicht (von Hand änderbar) |
+| `zeichnungen/fertigungszeichnung-gehaeuse.pdf` | **Fertigungszeichnung**, 8 Blätter A3 quer: Zusammenbau mit Stückliste und Eckdetail, Front, Rückwand, Seiten + Eckleisten, Deckel, Boden (je mit Bearbeitungstabelle und Toleranzen), Toleranzen/Passungen/Prüfplan, Fertigungs- und Montageablauf |
+| `zeichnungen/*.svg`, `fertigungszeichnung.html` | dieselben Blätter einzeln bzw. zum Drucken aus dem Browser (A3 quer, 100 %) – das PDF wird daraus erzeugt |
 
 Die komplette Einkaufsliste für die ganze Box steht in [`../stueckliste-box.md`](../stueckliste-box.md).
 
@@ -26,8 +32,13 @@ Die komplette Einkaufsliste für die ganze Box steht in [`../stueckliste-box.md`
 | Deckel | Mulde Ø70 x 2 mm für die Figur, darunter der PN5180 auf 10-mm-Abstandshaltern. Drei Arcade-Taster 24 mm (Zurück, Play, Vor), Drehgeber für die Lautstärke |
 | Front | Lautsprecher 50 mm hinter einem Lochgitter (Ø4, Raster 6,5 mm), darum der LED-Ring hinter 24 Lichtlöchern Ø5; links über dem Akkuhalter die Kopfhörerbuchse 3,5 mm (Ø6,2, innen Ø14 x 5 angesenkt), Kabel zu J8 auf der Platine |
 | Rückwand | USB-C zum Laden, microSD-Schlitz (optional), Ein/Aus-Kippschalter |
-| Boden | eingelegt, 4 Schrauben in die Eckleisten. Darauf Trägerplatine 139,5 x 99,5 mm (Bolzen M3 x 10, mit Lader, Schutzplatine und DAC; 4 mm Luft zu den hinteren Eckleisten) und der Akku 4 mm hinter der Front |
-| Ecken | 4 Leisten 12 x 12 mm verleimt: steifen die Stumpfstösse aus und halten die Bodenschrauben |
+| Boden | eingelegt mit 0,5 mm Luft je Seite, 4 Schrauben in die Eckleisten. Darauf Trägerplatine 139,5 x 99,5 mm (Bolzen M3 x 10, mit Lader, Schutzplatine und DAC; 4 mm Luft zu den hinteren Eckleisten) und der Akku 4 mm hinter der Front |
+| Ecken | Front und Rückwand haben innen an beiden senkrechten Kanten einen Falz 9 x 4,5; die Seiten (161 lang) stecken darin. Dazu 4 Buche-Leisten 12 x 12 mit Fase 1 x 45 in den Ecken: steifen aus und halten die Bodenschrauben |
+
+**Passgenau bauen:** Wände im selben Anschlag auf Höhe schneiden, Falzbreite auf die gemessene Dicke der Seiten
+einstellen, Deckel und Boden erst nach dem Verleimen des Rahmens nach Ist-Mass zuschneiden, Eckleisten mit dem
+eingelegten Boden als Anschlag einleimen. Details auf Blatt 7 und 8. Weicht die Plattendicke mehr als 0,1 mm von
+9,0 ab: `T` in `gen_gehaeuse.py` setzen und beide Skripte neu laufen lassen.
 
 **Warum Absenkungen innen:** Drehgeber (EC11) und Kippschalter haben zu kurze Gewinde für 9 mm Holz,
 USB-C-Stecker und microSD-Karte reichen nicht durch 9 mm bis in die Buchse. An diesen Stellen wird das

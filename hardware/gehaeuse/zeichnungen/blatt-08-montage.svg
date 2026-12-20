@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0mm" height="297.0mm" viewBox="0 0 420.0 297.0">
+<style>
+.k{stroke:#000;stroke-width:.5;fill:none;stroke-linejoin:round}
+.t{stroke:#000;stroke-width:.25;fill:none}
+.h{stroke:#000;stroke-width:.25;fill:none;stroke-dasharray:2 1}
+.c{stroke:#000;stroke-width:.18;fill:none;stroke-dasharray:6 1.2 1 1.2}
+.d{stroke:#000;stroke-width:.18;fill:none}
+.r{stroke:#b03a2e;stroke-width:.25;fill:none;stroke-dasharray:1.2 .8}
+.sec{stroke:#000;stroke-width:.5;stroke-linejoin:round}
+text{font-family:Arial,Helvetica,sans-serif;fill:#000}
+</style>
+<defs>
+<pattern id="h45" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="h135" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+<line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern>
+<pattern id="hx" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="1.6" stroke="#000" stroke-width=".15"/>
+<line x1="0" y1="0" x2="1.6" y2="0" stroke="#000" stroke-width=".15"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="10" width="390.0" height="277.0" class="k" style="stroke-width:.7"/>
+<line x1="210.0" y1="10" x2="210.0" y2="5" class="k"/>
+<line x1="210.0" y1="287.0" x2="210.0" y2="292.0" class="k"/>
+<line x1="20" y1="148.5" x2="13" y2="148.5" class="k"/>
+<line x1="410.0" y1="148.5" x2="415.0" y2="148.5" class="k"/>
+<rect x="230.0" y="251.0" width="180" height="36" class="k" style="fill:#fff"/>
+<rect x="230.0" y="251.0" width="110" height="12" class="t"/>
+<text x="231.0" y="253.4" font-size="1.9" style="fill:#555">Benennung</text>
+<text x="231.5" y="261.4" font-size="4.6" font-weight="bold">Fertigungs- und Montageablauf</text>
+<rect x="340.0" y="251.0" width="70" height="12" class="t"/>
+<text x="341.0" y="253.4" font-size="1.9" style="fill:#555">Teil / Pos.</text>
+<text x="341.5" y="261.4" font-size="2.8">Baugruppe</text>
+<rect x="230.0" y="263.0" width="50" height="8" class="t"/>
+<text x="231.0" y="265.4" font-size="1.9" style="fill:#555">Werkstoff</text>
+<text x="231.5" y="269.4" font-size="2.8">siehe Stückliste</text>
+<rect x="280.0" y="263.0" width="30" height="8" class="t"/>
+<text x="281.0" y="265.4" font-size="1.9" style="fill:#555">Massstab</text>
+<text x="281.5" y="269.4" font-size="3.2">–</text>
+<rect x="310.0" y="263.0" width="50" height="8" class="t"/>
+<text x="311.0" y="265.4" font-size="1.9" style="fill:#555">Allgemeintoleranz</text>
+<text x="311.5" y="269.4" font-size="2.6">Blatt 7, Klasse «Holz fein»</text>
+<rect x="360.0" y="263.0" width="50" height="8" class="t"/>
+<text x="361.0" y="265.4" font-size="1.9" style="fill:#555">Masse in</text>
+<text x="361.5" y="269.4" font-size="3.2">mm</text>
+<rect x="230.0" y="271.0" width="50" height="8" class="t"/>
+<text x="231.0" y="273.4" font-size="1.9" style="fill:#555">Projekt</text>
+<text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
+<rect x="280.0" y="271.0" width="40" height="8" class="t"/>
+<text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
+<text x="281.5" y="277.4" font-size="3.0">19.12.2026</text>
+<rect x="320.0" y="271.0" width="40" height="8" class="t"/>
+<text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
+<text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
+<rect x="360.0" y="271.0" width="50" height="8" class="t"/>
+<text x="361.0" y="273.4" font-size="1.9" style="fill:#555">Zeichnungs-Nr.</text>
+<text x="361.5" y="277.4" font-size="3.2">EIN-GEH-08</text>
+<rect x="230.0" y="279.0" width="130" height="8" class="t"/>
+<text x="231.0" y="281.4" font-size="1.9" style="fill:#555">Quelle</text>
+<text x="231.5" y="285.4" font-size="2.6">hardware/gehaeuse/gen_gehaeuse.py – nicht von Hand ändern</text>
+<rect x="360.0" y="279.0" width="50" height="8" class="t"/>
+<text x="361.0" y="281.4" font-size="1.9" style="fill:#555">Blatt</text>
+<text x="361.5" y="285.4" font-size="3.4">8 / 8</text>
+<g transform="translate(390.0 256.6)"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/><circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/><line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>
+<text x="30.000" y="30.000" font-size="2.7" font-weight="bold">1  Material prüfen</text>
+<text x="30.000" y="34.250" font-size="2.7">Platte 9 mm an 4 Stellen messen (P1). Weicht der Mittelwert mehr als 0,1 mm</text>
+<text x="30.000" y="38.500" font-size="2.7">von 9,0 ab: T in gen_gehaeuse.py setzen, beide Skripte neu laufen lassen,</text>
+<text x="30.000" y="42.750" font-size="2.7">Zeichnungen und Schablonen neu drucken.</text>
+<text x="30.000" y="51.250" font-size="2.7" font-weight="bold">2  Zuschnitt (Blatt 2–4)</text>
+<text x="30.000" y="55.500" font-size="2.7">Erst Streifen in Wandhöhe 131 reissen, daraus Front, Rückwand, beide Seiten</text>
+<text x="30.000" y="59.750" font-size="2.7">im selben Längsanschlag (P2). Dann Front/Rückwand auf 170, Seiten auf 161.</text>
+<text x="30.000" y="64.000" font-size="2.7">Deckel und Boden noch NICHT zuschneiden (nur grob mit 5 mm Zugabe).</text>
+<text x="30.000" y="68.250" font-size="2.7">Eckleisten 4 × 122 mit Längenanschlag; Fase 1 × 45° an einer Kante hobeln.</text>
+<text x="30.000" y="72.500" font-size="2.7">Faserrichtung: Wände umlaufend waagrecht (Holzbild läuft um die Ecke).</text>
+<text x="30.000" y="81.000" font-size="2.7" font-weight="bold">3  Falze (Blatt 2, 3)</text>
+<text x="30.000" y="85.250" font-size="2.7">Falzbreite = Ist-Dicke der Seiten, Tiefe = halbe Dicke. Probeschnitt im</text>
+<text x="30.000" y="89.500" font-size="2.7">Reststück, Seite einstecken (P3), erst dann alle 4 Falze.</text>
+<text x="30.000" y="98.000" font-size="2.7" font-weight="bold">4  Bohren Front und Rückwand</text>
+<text x="30.000" y="102.250" font-size="2.7">Schablone (schablonen/*.svg, 100 % gedruckt, 50-mm-Balken prüfen) mit</text>
+<text x="30.000" y="106.500" font-size="2.7">Bezugskante A unten, B links auflegen, körnen. Bohrständer, Opferbrett.</text>
+<text x="30.000" y="110.750" font-size="2.7">Durchgangsbohrungen von aussen, dann Taschen von innen koaxial.</text>
+<text x="30.000" y="119.250" font-size="2.7" font-weight="bold">5  Rahmen verleimen</text>
+<text x="30.000" y="123.500" font-size="2.7">Trockenprobe (P4). Leim dünn in die Falze, Seiten einstecken, mit 2</text>
+<text x="30.000" y="127.750" font-size="2.7">Spanngurten spannen. Diagonalen innen vergleichen (P5), auf ebener</text>
+<text x="30.000" y="132.000" font-size="2.7">Platte (P6). Leimwulst innen sofort mit feuchtem Lappen entfernen.</text>
+<text x="30.000" y="136.250" font-size="2.7">Aushärten mindestens 1 h, belasten erst nach 24 h.</text>
+<text x="225.000" y="30.000" font-size="2.7" font-weight="bold">6  Eckleisten einleimen (Boden als Anschlag)</text>
+<text x="225.000" y="34.250" font-size="2.7">Bodenrohling auf Ist-Innenmass − 1 schneiden (P7), mit Klebeband umwickeln</text>
+<text x="225.000" y="38.500" font-size="2.7">(Leimschutz) und in den Rahmen auf die Werkbank legen. Rahmen steht mit der</text>
+<text x="225.000" y="42.750" font-size="2.7">Unterkante auf der Bank. Eckleisten mit Leim auf zwei Flächen in die Ecken</text>
+<text x="225.000" y="47.000" font-size="2.7">stellen: unten auf dem Boden, oben bündig (P8). Mit Zwingen andrücken.</text>
+<text x="225.000" y="55.500" font-size="2.7" font-weight="bold">7  Boden fertigen (Blatt 6)</text>
+<text x="225.000" y="59.750" font-size="2.7">Boden mittig einlegen, Bohrungen Ø4 durch, Eckleisten durch die Bohrung</text>
+<text x="225.000" y="64.000" font-size="2.7">Ø2,5 × 20 vorbohren. Senkungen aussen. Bolzenlöcher M3 nach Schablone.</text>
+<text x="225.000" y="72.500" font-size="2.7" font-weight="bold">8  Deckel fertigen (Blatt 5)</text>
+<text x="225.000" y="76.750" font-size="2.7">Ist-Aussenmass des Rahmens messen (P7), Deckel auf dieses Mass 0/−0,2</text>
+<text x="225.000" y="81.000" font-size="2.7">schneiden. Mulde, Bohrungen, Ansenkung, Vorbohrungen nach Schablone.</text>
+<text x="225.000" y="89.500" font-size="2.7" font-weight="bold">9  Deckel aufleimen</text>
+<text x="225.000" y="93.750" font-size="2.7">Rahmen kopfüber auf den Deckel (Unterseite oben) stellen, gegen einen</text>
+<text x="225.000" y="98.000" font-size="2.7">Anschlagwinkel (zwei Leisten 90° auf einer Platte) schieben: zwei Seiten</text>
+<text x="225.000" y="102.250" font-size="2.7">liegen damit sicher bündig. Leim auf Wandkanten und Leistenköpfe, Gewichte</text>
+<text x="225.000" y="106.500" font-size="2.7">oder Zwingen. Nach dem Aushärten bündig schleifen (P9).</text>
+<text x="225.000" y="115.000" font-size="2.7" font-weight="bold">10  Kanten und Oberfläche</text>
+<text x="225.000" y="119.250" font-size="2.7">Deckel oben R6 (Abrundfräser mit Anlaufring), senkrechte Ecken R2,</text>
+<text x="225.000" y="123.500" font-size="2.7">übrige Kanten 0,5 brechen. Schleifen K120 → K180. Öl/Lack nach EN 71-3,</text>
+<text x="225.000" y="127.750" font-size="2.7">Leimfläche und Tascheninnenseiten nicht nötig.</text>
+<text x="225.000" y="136.250" font-size="2.7" font-weight="bold">11  Funktionsprobe (P10)</text>
+<text x="225.000" y="140.500" font-size="2.7">Taster, Drehgeber, Buchse, Schalter, USB-C, Lautsprecher einsetzen;</text>
+<text x="225.000" y="144.750" font-size="2.7">Platine auf Bolzen, Boden einschrauben. Box steht kippelfrei auf den Füssen.</text>
+<text x="30.000" y="155.000" font-size="3.2" font-weight="bold">Hilfsmittel</text>
+<rect x="60.000" y="168.000" width="70.000" height="50.000" class="t" style="fill:#f4ead8"/>
+<rect x="60.000" y="168.000" width="70.000" height="5.000" class="k" style="fill:#c99a5b"/>
+<rect x="60.000" y="173.000" width="5.000" height="45.000" class="k" style="fill:#c99a5b"/>
+<rect x="65.000" y="173.000" width="40.000" height="32.000" class="h"/>
+<text x="85.000" y="190.000" font-size="2.4" text-anchor="middle">Deckel</text>
+<text x="60.000" y="224.000" font-size="2.5" font-weight="bold">Anschlagwinkel für Schritt 9</text>
+<text x="60.000" y="228.000" font-size="2.3">Platte + 2 Leisten, mit Winkel ausgerichtet</text>
+<rect x="150.000" y="204.000" width="60.000" height="4.000" class="k" style="fill:#ddd"/>
+<rect x="154.000" y="200.000" width="52.000" height="4.000" class="sec" style="fill:url(#h135)"/>
+<rect x="154.000" y="168.000" width="6.000" height="32.000" class="sec" style="fill:url(#hx)"/>
+<rect x="200.000" y="168.000" width="6.000" height="32.000" class="sec" style="fill:url(#hx)"/>
+<rect x="150.000" y="164.000" width="4.000" height="40.000" class="sec" style="fill:url(#h45)"/>
+<rect x="206.000" y="164.000" width="4.000" height="40.000" class="sec" style="fill:url(#h45)"/>
+<text x="180.000" y="203.000" font-size="2.2" text-anchor="middle">Boden (umklebt)</text>
+<text x="180.000" y="212.000" font-size="2.2" text-anchor="middle">Werkbank</text>
+<text x="150.000" y="224.000" font-size="2.5" font-weight="bold">Boden als Anschlag für Schritt 6</text>
+<text x="150.000" y="228.000" font-size="2.3">Leisten stehen auf dem Boden → genau 9 mm Rücksprung</text>
+</svg>

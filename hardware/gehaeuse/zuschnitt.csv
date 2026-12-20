@@ -1,8 +1,8 @@
 Teil;Anzahl;Laenge mm;Breite mm;Dicke mm;Material;Hinweis
-Deckel;1;170;170;9;Birke-Multiplex;"aufgeleimt; Kanten mit 6-mm-Radius abrunden"
-Front;1;170;131;9;Birke-Multiplex;volle Breite, Seiten liegen dazwischen
-Rückwand;1;170;131;9;Birke-Multiplex;volle Breite
-Seite links;1;152;131;9;Birke-Multiplex;zwischen Front und Rueckwand
-Seite rechts;1;152;131;9;Birke-Multiplex;zwischen Front und Rueckwand
-Boden;1;152;152;9;Birke-Multiplex;"eingelegt, mit 4 Schrauben in die Eckleisten; abnehmbar fuer Wartung"
-Eckleiste;4;122;12;12;Buche/Kiefer Vierkant;"in die senkrechten Ecken leimen; Boden wird von unten hineingeschraubt"
+Deckel;1;170;170;9;Birke-Multiplex;"aufgeleimt; zuletzt auf Ist-Aussenmass des Rahmens zuschneiden; obere Kante R6"
+Front;1;170;131;9;Birke-Multiplex;volle Breite, innen Falz an beiden senkrechten Kanten
+Rückwand;1;170;131;9;Birke-Multiplex;volle Breite, innen Falz an beiden senkrechten Kanten
+Seite links;1;161;131;9;Birke-Multiplex;steckt in den Falzen von Front und Rueckwand
+Seite rechts;1;161;131;9;Birke-Multiplex;steckt in den Falzen von Front und Rueckwand
+Boden;1;151;151;9;Birke-Multiplex;"eingelegt (Ist-Innenmass minus 1 mm), 4 Schrauben in die Eckleisten; abnehmbar"
+Eckleiste;4;122;12;12;Buche Vierkant;"Fase 1 x 45 an der Eckkante; mit eingelegtem Boden als Anschlag in die Ecken leimen"

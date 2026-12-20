@@ -14,7 +14,7 @@ German (Swiss spelling: "ss", never "ß"); the user writes German or English.
 | `sim/` | PC simulation of the unmodified firmware (shims for ESP-IDF, browser panel on :8081) |
 | `test/host/test_util.cpp` | host tests for `main/util.cpp` (61 tests) |
 | `hardware/` | carrier PCB for modules: KiCad project, generators, BOM, wiring |
-| `hardware/gehaeuse/` | wooden enclosure 170x170x140, 9 mm birch plywood: `gen_gehaeuse.py` -> 3D viewer HTML, OpenSCAD, cut list, 1:1 drill templates |
+| `hardware/gehaeuse/` | wooden enclosure 170x170x140, 9 mm birch plywood, rabbeted front/back corners: `gen_gehaeuse.py` -> 3D viewer HTML, OpenSCAD, cut list, 1:1 drill templates; `gen_zeichnung.py` -> manufacturing drawings (8 A3 sheets, tolerances, assembly) |
 | `docs/` | tag file example |
 
 Build/test commands:
@@ -25,7 +25,7 @@ Build/test commands:
   mbedTLS 4 has no `mbedtls/sha256.h` (PSA fallback in `spotify_auth.cpp`), `-Werror=missing-field-initializers`.
 - Host tests: `g++ -std=c++20 -Imain test/host/test_util.cpp main/util.cpp -o /tmp/tu && /tmp/tu` (120 checks)
 - BT co-processor: `cd bt_bridge && idf.py set-target esp32 && idf.py build flash` (not yet built/tested on hardware)
-- Enclosure / full BOM: `python hardware/gehaeuse/gen_gehaeuse.py`, `python hardware/tools/gen_bom.py` (reads `stueckliste.csv`; rerun after `gen_netlist.py`)
+- Enclosure / full BOM: `python hardware/gehaeuse/gen_gehaeuse.py` then `gen_zeichnung.py` (PDF via browser print of `zeichnungen/fertigungszeichnung.html`), `python hardware/tools/gen_bom.py` (reads `stueckliste.csv`; rerun after `gen_netlist.py`)
 - Simulation: `cmake -S sim -B build-sim && cmake --build build-sim -j && ./build-sim/musikbox_sim`
   (env `MB_SIM_HTTP_PORT=8180` because 8080 is taken on the user's machine)
 

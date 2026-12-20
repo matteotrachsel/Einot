@@ -234,10 +234,14 @@ function panelMesh(p) {
     const d0 = levels[i], d1 = levels[i + 1];
     const open = p.features.filter(f => !f.pocket ||
       (f.pocket === "aussen" ? d1 <= f.depth + 1e-6 : d0 >= p.t - f.depth - 1e-6));
+    // Falz an einer Kante: Umriss dieser Schicht schmaler statt Loch
+    let x0 = 0, x1 = p.w;
+    open.filter(f => f.type === "falz").forEach(f => { if (f.edge === "links") x0 = Math.max(x0, f.w); else x1 = Math.min(x1, p.w - f.w); });
+    for (let j = open.length - 1; j >= 0; j--) if (open[j].type === "falz") open.splice(j, 1);
     const pockets = open.filter(f => f.pocket);
     const holes = open.filter(f => !(!f.pocket && pockets.some(pk => inside(f, pk))) && !(f.pocket && pockets.some(pk => pk !== f && inside(f, pk))));
     const shape = new THREE.Shape();
-    shape.moveTo(0, 0); shape.lineTo(p.w, 0); shape.lineTo(p.w, p.h); shape.lineTo(0, p.h); shape.closePath();
+    shape.moveTo(x0, 0); shape.lineTo(x1, 0); shape.lineTo(x1, p.h); shape.lineTo(x0, p.h); shape.closePath();
     holes.forEach(f => shape.holes.push(featurePath(f, THREE.Path)));
     const geo = new THREE.ExtrudeGeometry(shape, { depth: d1 - d0, bevelEnabled: false, curveSegments: 20 });
     geo.translate(0, 0, -d1);

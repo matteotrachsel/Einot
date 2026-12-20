@@ -3,6 +3,8 @@
 <text x="12.0" y="7" font-size="4.2" font-weight="bold">Musikbox – Rückwand 170 x 131 mm, Ansicht von AUSSEN</text>
 <text x="12.0" y="12" font-size="2.8">In Originalgroesse drucken (100 %, nicht anpassen). Kontrollmass: Balken unten = 50 mm.</text>
 <rect x="12.0" y="26.0" width="170" height="131" fill="none" stroke="#000" stroke-width="0.35"/>
+<rect x="12" y="26" width="9" height="131" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
+<rect x="173" y="26" width="9" height="131" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
 <rect x="35" y="124" width="24" height="16" rx="2" fill="none" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.2 0.8"/>
 <text x="35" y="143.5" font-size="2.4" fill="#c0392b">Absenkung innen 24x16, 6 tief</text>
 <rect x="40.5" y="128.25" width="13" height="7.5" rx="3" fill="none" stroke="#000" stroke-width="0.25"/>

@@ -16,6 +16,10 @@ translate(explode*[0,0,1]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,1,0,-85
   }
   translate([0,0,-2]) linear_extrude(2.01) translate([85,103]) circle(d=70);
   translate([0,0,-9.01]) linear_extrude(5.01) translate([140,140]) circle(d=15);
+  translate([0,0,-9.01]) linear_extrude(7.01) translate([46.5,77]) circle(d=1.8);
+  translate([0,0,-9.01]) linear_extrude(7.01) translate([46.5,129]) circle(d=1.8);
+  translate([0,0,-9.01]) linear_extrude(7.01) translate([123.5,77]) circle(d=1.8);
+  translate([0,0,-9.01]) linear_extrude(7.01) translate([123.5,129]) circle(d=1.8);
 }
 // Front 170 x 131 x 9
 translate(explode*[0,-1,0]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,0,-1,-85],[0,1,0,0],[0,0,0,1]]) difference() {
@@ -84,6 +88,8 @@ translate(explode*[0,-1,0]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,0,-1,-
     translate([114.248,64.149]) circle(d=5);
     translate([30,45]) circle(d=6.2);
   }
+  translate([-0.01,-0.01,-9.01]) cube([9.01,131.02,4.51]);
+  translate([161,-0.01,-9.01]) cube([9.01,131.02,4.51]);
   translate([0,0,-9.01]) linear_extrude(5.01) translate([30,45]) circle(d=14);
 }
 // Rückwand 170 x 131 x 9
@@ -94,34 +100,36 @@ translate(explode*[0,1,0]) color("BurlyWood") multmatrix([[-1,0,0,85],[0,0,1,85]
     translate([29.5,54.75]) offset(r=1) square([11,0.5]);
     translate([125,100]) circle(d=6.5);
   }
+  translate([-0.01,-0.01,-9.01]) cube([9.01,131.02,4.51]);
+  translate([161,-0.01,-9.01]) cube([9.01,131.02,4.51]);
   translate([0,0,-9.01]) linear_extrude(6.01) translate([25,19]) offset(r=2) square([20,12]);
   translate([0,0,-9.01]) linear_extrude(6.01) translate([25,50]) offset(r=2) square([20,10]);
   translate([0,0,-9.01]) linear_extrude(6.01) translate([125,100]) circle(d=16);
 }
-// Seite links 152 x 131 x 9
-translate(explode*[-1,0,0]) color("BurlyWood") multmatrix([[0,0,-1,-85],[-1,0,0,76],[0,1,0,0],[0,0,0,1]]) difference() {
+// Seite links 161 x 131 x 9
+translate(explode*[-1,0,0]) color("BurlyWood") multmatrix([[0,0,-1,-85],[-1,0,0,80.5],[0,1,0,0],[0,0,0,1]]) difference() {
   translate([0,0,-9]) linear_extrude(9) difference() {
-    square([152,131]);
+    square([161,131]);
   }
 }
-// Seite rechts 152 x 131 x 9
-translate(explode*[1,0,0]) color("BurlyWood") multmatrix([[0,0,1,85],[1,0,0,-76],[0,1,0,0],[0,0,0,1]]) difference() {
+// Seite rechts 161 x 131 x 9
+translate(explode*[1,0,0]) color("BurlyWood") multmatrix([[0,0,1,85],[1,0,0,-80.5],[0,1,0,0],[0,0,0,1]]) difference() {
   translate([0,0,-9]) linear_extrude(9) difference() {
-    square([152,131]);
+    square([161,131]);
   }
 }
-// Boden 152 x 152 x 9
-translate(explode*[0,0,-1]) color("BurlyWood") multmatrix([[1,0,0,-76],[0,-1,0,76],[0,0,-1,0],[0,0,0,1]]) difference() {
+// Boden 151 x 151 x 9
+translate(explode*[0,0,-1]) color("BurlyWood") multmatrix([[1,0,0,-75.5],[0,-1,0,75.5],[0,0,-1,0],[0,0,0,1]]) difference() {
   translate([0,0,-9]) linear_extrude(9) difference() {
-    square([152,152]);
-    translate([6,146]) circle(d=4);
-    translate([6,6]) circle(d=4);
-    translate([146,146]) circle(d=4);
-    translate([146,6]) circle(d=4);
-    translate([8,20]) circle(d=3.4);
-    translate([140,20]) circle(d=3.4);
-    translate([8,111.5]) circle(d=3.4);
-    translate([140,111.5]) circle(d=3.4);
+    square([151,151]);
+    translate([5.5,145.5]) circle(d=4);
+    translate([5.5,5.5]) circle(d=4);
+    translate([145.5,145.5]) circle(d=4);
+    translate([145.5,5.5]) circle(d=4);
+    translate([7.5,19.5]) circle(d=3.4);
+    translate([139.5,19.5]) circle(d=3.4);
+    translate([7.5,111]) circle(d=3.4);
+    translate([139.5,111]) circle(d=3.4);
   }
 }
 
@@ -165,10 +173,10 @@ if (innenleben) {
   translate(explode*[0,1,0]) color("#2b2b2b") translate([41,73,44]) cube([18,3,22]);  // microSD-Breakout
   translate(explode*[0,1,0]) color("#9aa0a6") translate([-40,61,100]) rotate([-90,0,0]) cylinder(d=13,h=18);  // Kippschalter Ein/Aus
   translate(explode*[0,1,0]) color("#c9ccd0") translate([-40,85,100]) rotate([-90,0,0]) cylinder(d=3,h=12);  // Kippschalter Ein/Aus
-  translate(explode*[0,0,-1]) color("#2b2b2b") translate([-66,-66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
-  translate(explode*[0,0,-1]) color("#2b2b2b") translate([-66,66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
-  translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,-66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
-  translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,66,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
+  translate(explode*[0,0,-1]) color("#2b2b2b") translate([-66,45,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
+  translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,45,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
+  translate(explode*[0,0,-1]) color("#2b2b2b") translate([-66,-50,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
+  translate(explode*[0,0,-1]) color("#2b2b2b") translate([66,-50,-4]) cylinder(d=15,h=4);  // Gummifuss Ø15
   translate(explode*[0,-1,0]) color("#c9ccd0") translate([-55,-87.5,45]) rotate([-90,0,0]) cylinder(d=9,h=2.5);  // Klinkenbuchse 3,5 mm (J8)
   translate(explode*[0,-1,0]) color("#2b2b2b") translate([-55,-80,45]) rotate([-90,0,0]) cylinder(d=11,h=16);  // Klinkenbuchse 3,5 mm (J8)
   translate(explode*[0,-1,0]) color("#3b3b3b") translate([0,-76,68]) rotate([-90,0,0]) cylinder(d=50,h=3);  // Lautsprecher 50 mm
