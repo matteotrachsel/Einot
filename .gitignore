@@ -28,3 +28,4 @@ sim/embed_index.cpp
 
 # lokale Claude-Code-Einstellungen
 .claude/
+hardware/gehaeuse/musikbox-komplett.step

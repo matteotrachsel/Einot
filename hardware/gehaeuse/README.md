@@ -19,6 +19,7 @@ python hardware/gehaeuse/gen_zeichnung.py
 | `musikbox-gehaeuse.scad` | OpenSCAD-Modell, Parameter `explode`, `innenleben`, `figur` |
 | `zuschnitt.csv` | Zuschnittliste |
 | `schablonen/*.svg` | Bohrschablonen 1:1, Ansicht von aussen. In 100 % drucken, Balken = 50 mm nachmessen |
+| `gen_modell3d.py` | **Komplettes CAD-Modell** als STEP: Gehäuse, Trägerplatine mit allen THT-Teilen (Lage aus dem KiCad-Board), Module, Einbauteile und alle Kabel. `pip install build123d`, dann `python gen_modell3d.py ziel.step --check`; `--check` sucht Durchdringungen und Kabel, die irgendwo anstossen. Kabelwege, Litzenfarben und die vereinfachten Modulkörper stehen nur hier. Die STEP-Datei (ca. 50 MB) ist nicht eingecheckt |
 | `viewer_template.html` | Vorlage der 3D-Ansicht (von Hand änderbar) |
 | `zeichnungen/fertigungszeichnung-gehaeuse.pdf` | **Fertigungszeichnung**, 11 Blätter A3 quer: Zusammenbau mit Stückliste und Eckdetail, Front, Rückwand, Seiten + Eckleisten, Deckel, Boden (je mit Bearbeitungstabelle und Toleranzen), Toleranzen/Passungen/Prüfplan, Fertigungs- und Montageablauf, Einbau der Bauteile (Schnitte Front/Deckel und Rückwand/Boden), Hilfsteile mit Befestigungsliste |
 | `zeichnungen/*.svg`, `fertigungszeichnung.html` | dieselben Blätter einzeln bzw. zum Drucken aus dem Browser (A3 quer, 100 %) – das PDF wird daraus erzeugt |
