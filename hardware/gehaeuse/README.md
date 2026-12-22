@@ -48,7 +48,8 @@ Taschen rot gestrichelt.
 
 **Befestigung der Bauteile** (Blatt 9–11): Lautsprecher und LED-Ring liegen zusammen in einer Tasche Ø67 × 4,5
 innen in der Front und werden von einer Halteplatte (72 × 72, Multiplex) über einen Moosgummi-Ring angedrückt,
-4 Schrauben 3 × 16, kein Heisskleber. Taster, Drehgeber, Klinke und Kippschalter sitzen mit ihrer Mutter in
+4 Schrauben 3 × 16, kein Heisskleber. Die Platte hat innen an der Unterkante eine Fase 4 × 45°, sonst stösst
+sie an die Akkuzelle. Taster, Drehgeber, Klinke und Kippschalter sitzen mit ihrer Mutter in
 Ansenkungen von innen (Ø34 × 3, Ø20 × 6, Ø14 × 5, Ø16 × 6), damit die Gewinde durchreichen. USB-C- und
 microSD-Breakout liegen waagrecht auf je einer geleimten Konsole 26 × 14 × 9, die Buchse stösst an den Grund der
 Tasche in der Rückwand.

@@ -48,7 +48,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
 <rect x="280.0" y="271.0" width="40" height="8" class="t"/>
 <text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
-<text x="281.5" y="277.4" font-size="3.0">20.12.2026</text>
+<text x="281.5" y="277.4" font-size="3.0">22.12.2026</text>
 <rect x="320.0" y="271.0" width="40" height="8" class="t"/>
 <text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
 <text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
@@ -64,17 +64,19 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <g transform="translate(390.0 256.6)"><polygon points="-9,-2.2 -3,-3.6 -3,3.6 -9,2.2" class="t"/><circle cx="5" cy="0" r="3.6" class="t"/><circle cx="5" cy="0" r="1.5" class="t"/><line x1="-11" y1="0" x2="10" y2="0" class="c"/></g>
 <text x="30.000" y="24.000" font-size="3.3" font-weight="bold">Pos. 12  Halteplatte Lautsprecher, 1 ×, Multiplex 9</text>
 <rect x="45.000" y="40.000" width="72.000" height="72.000" class="k"/>
+<line x1="45.000" y1="108.000" x2="117.000" y2="108.000" class="t"/>
+<text x="81.000" y="107.000" font-size="2.2" text-anchor="middle">Fase 4×45°</text>
 <circle cx="81.000" cy="76.000" r="23.000" class="k"/>
 <line x1="56.500" y1="76.000" x2="105.500" y2="76.000" class="c"/>
 <line x1="81.000" y1="51.500" x2="81.000" y2="100.500" class="c"/>
-<circle cx="50.000" cy="45.000" r="1.750" class="k"/>
-<circle cx="50.000" cy="45.000" r="3.500" class="t"/>
-<circle cx="50.000" cy="107.000" r="1.750" class="k"/>
-<circle cx="50.000" cy="107.000" r="3.500" class="t"/>
-<circle cx="112.000" cy="45.000" r="1.750" class="k"/>
-<circle cx="112.000" cy="45.000" r="3.500" class="t"/>
-<circle cx="112.000" cy="107.000" r="1.750" class="k"/>
-<circle cx="112.000" cy="107.000" r="3.500" class="t"/>
+<circle cx="52.000" cy="47.000" r="1.750" class="k"/>
+<circle cx="52.000" cy="47.000" r="3.500" class="t"/>
+<circle cx="52.000" cy="105.000" r="1.750" class="k"/>
+<circle cx="52.000" cy="105.000" r="3.500" class="t"/>
+<circle cx="110.000" cy="47.000" r="1.750" class="k"/>
+<circle cx="110.000" cy="47.000" r="3.500" class="t"/>
+<circle cx="110.000" cy="105.000" r="1.750" class="k"/>
+<circle cx="110.000" cy="105.000" r="3.500" class="t"/>
 <line x1="45.000" y1="112.800" x2="45.000" y2="122.500" class="d"/>
 <line x1="117.000" y1="112.800" x2="117.000" y2="122.500" class="d"/>
 <line x1="45.000" y1="121.000" x2="117.000" y2="121.000" class="d"/>
@@ -87,33 +89,34 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <polygon points="36.000,40.000 36.550,42.500 35.450,42.500" class="d" style="fill:#000"/>
 <polygon points="36.000,112.000 35.450,109.500 36.550,109.500" class="d" style="fill:#000"/>
 <text x="35.200" y="76.000" font-size="2.8" text-anchor="middle" transform="rotate(-90 35.200 76.000)">72 ±0,5</text>
-<line x1="50.000" y1="107.800" x2="50.000" y2="117.500" class="d"/>
-<line x1="112.000" y1="107.800" x2="112.000" y2="117.500" class="d"/>
-<line x1="50.000" y1="116.000" x2="112.000" y2="116.000" class="d"/>
-<polygon points="50.000,116.000 52.500,115.450 52.500,116.550" class="d" style="fill:#000"/>
-<polygon points="112.000,116.000 109.500,116.550 109.500,115.450" class="d" style="fill:#000"/>
-<text x="81.000" y="115.200" font-size="2.4" text-anchor="middle">62</text>
-<line x1="112.800" y1="45.000" x2="123.500" y2="45.000" class="d"/>
-<line x1="112.800" y1="107.000" x2="123.500" y2="107.000" class="d"/>
-<line x1="122.000" y1="45.000" x2="122.000" y2="107.000" class="d"/>
-<polygon points="122.000,45.000 122.550,47.500 121.450,47.500" class="d" style="fill:#000"/>
-<polygon points="122.000,107.000 121.450,104.500 122.550,104.500" class="d" style="fill:#000"/>
-<text x="121.200" y="76.000" font-size="2.4" text-anchor="middle" transform="rotate(-90 121.200 76.000)">62</text>
+<line x1="52.000" y1="105.800" x2="52.000" y2="117.500" class="d"/>
+<line x1="110.000" y1="105.800" x2="110.000" y2="117.500" class="d"/>
+<line x1="52.000" y1="116.000" x2="110.000" y2="116.000" class="d"/>
+<polygon points="52.000,116.000 54.500,115.450 54.500,116.550" class="d" style="fill:#000"/>
+<polygon points="110.000,116.000 107.500,116.550 107.500,115.450" class="d" style="fill:#000"/>
+<text x="81.000" y="115.200" font-size="2.4" text-anchor="middle">58</text>
+<line x1="110.800" y1="47.000" x2="123.500" y2="47.000" class="d"/>
+<line x1="110.800" y1="105.000" x2="123.500" y2="105.000" class="d"/>
+<line x1="122.000" y1="47.000" x2="122.000" y2="105.000" class="d"/>
+<polygon points="122.000,47.000 122.550,49.500 121.450,49.500" class="d" style="fill:#000"/>
+<polygon points="122.000,105.000 121.450,102.500 122.550,102.500" class="d" style="fill:#000"/>
+<text x="121.200" y="76.000" font-size="2.4" text-anchor="middle" transform="rotate(-90 121.200 76.000)">58</text>
 <polygon points="97.100,59.900 98.302,57.991 99.009,58.698" class="d" style="fill:#000"/>
 <line x1="97.100" y1="59.900" x2="121.000" y2="36.000" class="d"/>
 <line x1="121.000" y1="36.000" x2="157.192" y2="36.000" class="d"/>
 <text x="121.000" y="35.200" font-size="2.4">Ø46 durch (Forstner/Lochsäge)</text>
-<polygon points="113.200,43.800 115.451,43.653 115.294,44.640" class="d" style="fill:#000"/>
-<line x1="113.200" y1="43.800" x2="127.000" y2="46.000" class="d"/>
+<polygon points="111.200,45.800 113.406,45.328 113.393,46.328" class="d" style="fill:#000"/>
+<line x1="111.200" y1="45.800" x2="127.000" y2="46.000" class="d"/>
 <line x1="127.000" y1="46.000" x2="164.440" y2="46.000" class="d"/>
 <text x="127.000" y="45.200" font-size="2.4">4 × Ø3,5 durch, Senkung 90° Ø7</text>
 <text x="131.000" y="60.000" font-size="2.4">Senkungen auf der Seite, die NICHT an</text>
 <text x="131.000" y="63.480" font-size="2.4">der Front liegt. Kanten gebrochen.</text>
-<text x="131.000" y="66.960" font-size="2.4">Unterkante liegt 1 mm über dem Akkuhalter:</text>
-<text x="131.000" y="70.440" font-size="2.4">nicht grösser machen.</text>
-<text x="131.000" y="73.920" font-size="2.4">Bohrbild = Vorbohrungen der Front (Blatt 2):</text>
-<text x="131.000" y="77.400" font-size="2.4">Platte auf die Front legen, durchbohren</text>
-<text x="131.000" y="80.880" font-size="2.4">mit Ø2 und 6 tief (Tiefenstopp).</text>
+<text x="131.000" y="66.960" font-size="2.4">Unterkante innen (Seite der Senkungen): Fase 4 × 45°</text>
+<text x="131.000" y="70.440" font-size="2.4">über die ganze Breite, sonst stösst die Zelle an.</text>
+<text x="131.000" y="73.920" font-size="2.4">Platte nicht grösser machen.</text>
+<text x="131.000" y="77.400" font-size="2.4">Bohrbild = Vorbohrungen der Front (Blatt 2):</text>
+<text x="131.000" y="80.880" font-size="2.4">Platte auf die Front legen, durchbohren</text>
+<text x="131.000" y="84.360" font-size="2.4">mit Ø2 und 6 tief (Tiefenstopp).</text>
 <text x="30.000" y="135.000" font-size="3.3" font-weight="bold">Pos. 13  Moosgummi-Ring, 1 ×, 2 mm</text>
 <circle cx="70.000" cy="170.000" r="33.500" class="k" style="fill:#d8d8d8"/>
 <circle cx="70.000" cy="170.000" r="23.000" class="k" style="fill:#fff"/>

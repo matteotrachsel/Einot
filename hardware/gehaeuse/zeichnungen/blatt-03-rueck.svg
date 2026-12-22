@@ -48,7 +48,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
 <rect x="280.0" y="271.0" width="40" height="8" class="t"/>
 <text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
-<text x="281.5" y="277.4" font-size="3.0">20.12.2026</text>
+<text x="281.5" y="277.4" font-size="3.0">22.12.2026</text>
 <rect x="320.0" y="271.0" width="40" height="8" class="t"/>
 <text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
 <text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
@@ -70,7 +70,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <rect x="73.500" y="207.250" width="13.000" height="7.500" rx="3.000" class="k"/>
 <line x1="72.000" y1="211.000" x2="88.000" y2="211.000" class="c"/>
 <line x1="80.000" y1="203.000" x2="80.000" y2="219.000" class="c"/>
-<rect x="68.000" y="174.000" width="24.000" height="14.000" rx="2.000" class="h"/>
+<rect x="66.750" y="174.000" width="26.500" height="14.000" rx="2.000" class="h"/>
 <rect x="73.500" y="179.750" width="13.000" height="2.500" rx="1.000" class="k"/>
 <line x1="72.000" y1="181.000" x2="88.000" y2="181.000" class="c"/>
 <line x1="80.000" y1="173.000" x2="80.000" y2="189.000" class="c"/>
@@ -182,7 +182,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <rect x="228.000" y="48.000" width="182.000" height="4.400" class="t"/>
 <text x="229.000" y="51.050" font-size="2.1">5</text>
 <line x1="235.000" y1="48.000" x2="235.000" y2="52.400" class="t"/>
-<text x="236.000" y="51.050" font-size="2.1">Absenkung innen 24x14</text>
+<text x="236.000" y="51.050" font-size="2.1">Absenkung innen 26,5x14</text>
 <line x1="275.000" y1="48.000" x2="275.000" y2="52.400" class="t"/>
 <text x="285.000" y="51.050" font-size="2.1" text-anchor="end">35</text>
 <line x1="286.000" y1="48.000" x2="286.000" y2="52.400" class="t"/>
@@ -190,7 +190,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <line x1="297.000" y1="48.000" x2="297.000" y2="52.400" class="t"/>
 <text x="307.000" y="51.050" font-size="2.1" text-anchor="end">135</text>
 <line x1="308.000" y1="48.000" x2="308.000" y2="52.400" class="t"/>
-<text x="309.000" y="51.050" font-size="2.1">24 × 14 R2</text>
+<text x="309.000" y="51.050" font-size="2.1">26,5 × 14 R2</text>
 <line x1="337.000" y1="48.000" x2="337.000" y2="52.400" class="t"/>
 <text x="346.000" y="51.050" font-size="2.1" text-anchor="end">6</text>
 <line x1="347.000" y1="48.000" x2="347.000" y2="52.400" class="t"/>
@@ -275,9 +275,9 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <line x1="84.596" y1="206.404" x2="88.485" y2="202.515" class="d"/>
 <circle cx="90.324" cy="200.676" r="2.600" class="t" style="fill:#fff"/>
 <text x="90.324" y="201.726" font-size="2.9" text-anchor="middle" font-weight="bold">4</text>
-<line x1="71.515" y1="172.515" x2="67.626" y2="168.626" class="d"/>
-<circle cx="65.787" cy="166.787" r="2.600" class="t" style="fill:#fff"/>
-<text x="65.787" y="167.837" font-size="2.9" text-anchor="middle" font-weight="bold">5</text>
+<line x1="70.631" y1="171.631" x2="66.742" y2="167.742" class="d"/>
+<circle cx="64.903" cy="165.903" r="2.600" class="t" style="fill:#fff"/>
+<text x="64.903" y="166.953" font-size="2.9" text-anchor="middle" font-weight="bold">5</text>
 <line x1="84.596" y1="176.404" x2="88.485" y2="172.515" class="d"/>
 <circle cx="90.324" cy="170.676" r="2.600" class="t" style="fill:#fff"/>
 <text x="90.324" y="171.726" font-size="2.9" text-anchor="middle" font-weight="bold">6</text>

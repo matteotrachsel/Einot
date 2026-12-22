@@ -63,7 +63,9 @@ SPK_POCKET = (67.0, 4.5)          # Tasche Ø, Tiefe: LED-Ring (1,6 + LEDs 1,6) 
 FOAM = (67.0, 46.0, 2.0)          # Moosgummi-Ring aussen, innen, Dicke
 HP = 72.0                         # Halteplatte HP x HP x T, Mittelloch Ø46, Unterkante ueber dem Akkuhalter
 HP_HOLE = 46.0
-HP_SCREW = 31.0                   # Schrauben 3 x 16 bei (±31, ±31) um die Lautsprechermitte
+HP_SCREW = 29.0                   # Schrauben 3 x 16 bei (±29, ±29) um die Lautsprechermitte (Koepfe frei von der Fase)
+HP_FASE = 4.0                     # Fase 4 x 45 Grad innen an der Unterkante: die Zelle (Oberkante z = 37) ragt hoeher
+                                  # als der Akkuhalter und stiesse sonst an; so bleiben rund 1 mm Luft
 SCREW_PILOT = (2.0, 6.0)          # Vorbohrung fuer Spanplattenschrauben 3 x 16 in 9-mm-Platten (Ø, Tiefe)
 BTN_NUT = (34.0, 3.0)             # Ansenkung innen fuer die Muttern der Arcade-Taster
 KONSOLE = (26.0, 14.0)            # Konsole fuer USB-C- und microSD-Breakout: Breite (x), Tiefe (y), Hoehe = T.
@@ -79,6 +81,7 @@ FEET = ((-66.0, 45.0), (66.0, 45.0), (-66.0, -50.0), (66.0, -50.0))
 USB = (50.0, 25.0)
 SD = (50.0, 55.0)
 SWITCH = (-40.0, 100.0)
+SD_POCKET = (26.5, 14.0)          # Tasche innen: microSD-Breakout ist 25,4 breit und taucht 6 mm ein
 USB_BOARD_TOP = USB[1] - 1.6      # Oberseite USB-Breakout: Buchse 3,2 hoch, mittig auf dem Schlitz
 SD_BOARD_TOP = SD[1] - 0.9        # Oberseite microSD-Breakout: Kartenmitte ca. 0,9 ueber der Platine
 
@@ -199,7 +202,8 @@ def build_panels():
     # Rueckwand: USB-C, microSD, Ein/Aus. Innen auf 3 mm abgesenkt, damit Stecker/Karte bis in die Buchse reichen.
     back.slot([USB[0], D / 2, USB[1]], 24, 16, 2, "Absenkung innen 24x16, 6 tief", ("innen", 6.0))
     back.slot([USB[0], D / 2, USB[1]], 13, 7.5, 3, "USB-C 13x7,5")
-    back.slot([SD[0], D / 2, SD[1]], 24, 14, 2, "Absenkung innen 24x14, 6 tief", ("innen", 6.0))
+    back.slot([SD[0], D / 2, SD[1]], *SD_POCKET, 2, f"Absenkung innen {SD_POCKET[0]:g}x{SD_POCKET[1]:g}, 6 tief".replace(".", ","),
+              ("innen", 6.0))
     back.slot([SD[0], D / 2, SD[1]], 13, 2.5, 1, "microSD 13x2,5 (optional)")
     back.hole([SWITCH[0], D / 2, SWITCH[1]], 6.5, "Kippschalter Ø6,5")
     back.hole([SWITCH[0], D / 2, SWITCH[1]], 16.0, "Ansenkung innen Ø16, 6 tief", ("innen", 6.0))
@@ -326,11 +330,13 @@ def build_parts():
                      [RING_LED_R * math.cos(a), yp + 0.8, SPK_Z + RING_LED_R * math.sin(a)], [5, 1.6, 5],
                      glow=True))
     P.append(cyl("Moosgummi-Ring", "front", "#333333", [0, yp + 3.2, SPK_Z], "y", FOAM[0], yf - yp - 3.2, FOAM[1]))
-    # Halteplatte liegt aussen auf der Innenflaeche der Front auf (Rahmen um das Mittelloch, als 4 Stuecke gezeichnet)
+    # Halteplatte liegt aussen auf der Innenflaeche der Front auf (Rahmen um das Mittelloch in Stuecken, Fase unten als Stufe)
     a, b = HP / 2, HP_HOLE / 2
-    for cx, cz, sx, sz in ((0, a - (a - b) / 2, HP, a - b), (0, -(a - (a - b) / 2), HP, a - b),
+    for cx, cz, sx, sz in ((0, a - (a - b) / 2, HP, a - b), (0, -(a + b + HP_FASE) / 2 + HP_FASE, HP, a - b - HP_FASE),
                            (a - (a - b) / 2, 0, a - b, 2 * b), (-(a - (a - b) / 2), 0, a - b, 2 * b)):
         P.append(box("Halteplatte Lautsprecher", "front", "#d8b07a", [cx, yf + T / 2, SPK_Z + cz], [sx, T, sz]))
+    P.append(box("Halteplatte Lautsprecher", "front", "#d8b07a", [0, yf + (T - HP_FASE) / 2, SPK_Z - a + HP_FASE / 2],
+                 [HP, T - HP_FASE, HP_FASE]))
 
     # Deckel: Taster, Drehgeber, RFID-Leser
     colors = {"Zurück": "#f2b705", "Play": "#2e9e5b", "Vor": "#2f7fd6"}

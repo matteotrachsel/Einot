@@ -437,6 +437,7 @@ def fittings():
     front.append(part("LED-Ring 24x WS2812B", ("Ringplatine", ring, PCB_BLACK), ("LEDs", Compound(led), "#ffd873")))
     front.append(part("Moosgummi-Ring", ("Ring", rod((0, YP + 3.2, zc), "y", G.FOAM[0], -YI - YP - 3.2, G.FOAM[1]), "#55585d")))
     hp = Pos(0, -YI + T / 2, zc) * Box(G.HP, T, G.HP) - rod((0, -YI - 1, zc), "y", G.HP_HOLE, T + 2)
+    hp = hp.chamfer(G.HP_FASE, None, [e for e in hp.edges().filter_by(Axis.X) if e.center().Y > -YI + T - 0.01 and e.center().Z < zc])
     front.append(part("Halteplatte 72x72", ("Platte", hp, BIRCH2)))
     front += [part("Schraube 3x16", ("Schraube", screw((sx * G.HP_SCREW, -YI + T + 0.05, zc + sz * G.HP_SCREW), (0, -1, 0), 3, 14.9, 6), STEEL)) for sx in (-1, 1) for sz in (-1, 1)]
     jx, jz = G.JACK
@@ -505,7 +506,7 @@ def fittings():
         pts = [(ty0 - o, z0), (ty1 + o, z0), (ty1 + o, T + 22.4 + o / 2), (cy + 7 + o / 2, z1 + o), (cy - 7 - o / 2, z1 + o), (ty0 - o, T + 22.4 + o / 2)]
         return Polygon(*pts, align=None)
     band = Plane.YZ * (loop(0.6) - loop(0))
-    floor.append(part("Kabelbinder am Akkuhalter", ("Band", Pos(cx - 1.25, 0, 0) * extrude(band, 2.5), "#e9e9e9")))
+    floor.append(part("Kabelbinder am Akkuhalter", ("Band", Pos(cx - 30.5, 0, 0) * extrude(band, 2.5), "#e9e9e9")))
     fx, fy, f0, f1 = FUSE
     floor.append(part("Sicherungshalter mit Sicherung 3 A", ("Gehaeuse", rod((fx, fy, f0), "z", 8, f1 - f0), "#c8372d"), ("Ring", rod((fx, fy, (f0 + f1) / 2 - 1.5), "z", 9, 3), BLACK)))
     figur = [part("Beispielfigur", ("Fuss mit NFC-Tag", Pos(sx0, sy0, H - 2) * fillet(Cylinder(22.5, 6, align=MIN).edges().group_by(Axis.Z)[-1], 2), "#e26d5a"),

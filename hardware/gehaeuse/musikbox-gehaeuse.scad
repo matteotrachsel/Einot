@@ -94,10 +94,10 @@ translate(explode*[0,-1,0]) color("BurlyWood") multmatrix([[1,0,0,-85],[0,0,-1,-
   translate([-0.01,-0.01,-9.01]) cube([9.01,131.02,4.51]);
   translate([161,-0.01,-9.01]) cube([9.01,131.02,4.51]);
   translate([0,0,-9.01]) linear_extrude(4.51) translate([85,68]) circle(d=67);
-  translate([0,0,-9.01]) linear_extrude(6.01) translate([54,37]) circle(d=2);
-  translate([0,0,-9.01]) linear_extrude(6.01) translate([54,99]) circle(d=2);
-  translate([0,0,-9.01]) linear_extrude(6.01) translate([116,37]) circle(d=2);
-  translate([0,0,-9.01]) linear_extrude(6.01) translate([116,99]) circle(d=2);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([56,39]) circle(d=2);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([56,97]) circle(d=2);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([114,39]) circle(d=2);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([114,97]) circle(d=2);
   translate([0,0,-9.01]) linear_extrude(5.01) translate([30,45]) circle(d=14);
 }
 // Rückwand 170 x 131 x 9
@@ -111,7 +111,7 @@ translate(explode*[0,1,0]) color("BurlyWood") multmatrix([[-1,0,0,85],[0,0,1,85]
   translate([-0.01,-0.01,-9.01]) cube([9.01,131.02,4.51]);
   translate([161,-0.01,-9.01]) cube([9.01,131.02,4.51]);
   translate([0,0,-9.01]) linear_extrude(6.01) translate([25,19]) offset(r=2) square([20,12]);
-  translate([0,0,-9.01]) linear_extrude(6.01) translate([25,50]) offset(r=2) square([20,10]);
+  translate([0,0,-9.01]) linear_extrude(6.01) translate([23.75,50]) offset(r=2) square([22.5,10]);
   translate([0,0,-9.01]) linear_extrude(6.01) translate([125,100]) circle(d=16);
 }
 // Seite links 161 x 131 x 9
@@ -221,9 +221,10 @@ if (innenleben) {
   translate(explode*[0,-1,0]) color("#ffd9a0") translate([26.748,-80.5,61.649]) cube([5,1.6,5]);  // LED-Ring 24 x WS2812
   translate(explode*[0,-1,0]) color("#333333") translate([0,-77.3,68]) rotate([-90,0,0]) difference() { cylinder(d=67,h=1.3); translate([0,0,-0.1]) cylinder(d=46,h=1.5); }  // Moosgummi-Ring
   translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,91]) cube([72,9,13]);  // Halteplatte Lautsprecher
-  translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,32]) cube([72,9,13]);  // Halteplatte Lautsprecher
+  translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,36]) cube([72,9,9]);  // Halteplatte Lautsprecher
   translate(explode*[0,-1,0]) color("#d8b07a") translate([23,-76,45]) cube([13,9,46]);  // Halteplatte Lautsprecher
   translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,45]) cube([13,9,46]);  // Halteplatte Lautsprecher
+  translate(explode*[0,-1,0]) color("#d8b07a") translate([-36,-76,32]) cube([72,5,4]);  // Halteplatte Lautsprecher
   translate(explode*[0,0,1]) color("#f2b705") translate([-45,-52,140]) cylinder(d=22,h=6);  // Arcade-Taster 24 mm (Zurück)
   translate(explode*[0,0,1]) color("#e9e9e9") translate([-45,-52,140]) cylinder(d=30,h=2.5);  // Arcade-Taster 24 mm (Zurück)
   translate(explode*[0,0,1]) color("#d9d9d9") translate([-45,-52,109]) cylinder(d=24,h=22);  // Arcade-Taster 24 mm (Zurück)
