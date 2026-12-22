@@ -48,7 +48,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <text x="231.5" y="277.4" font-size="3.0">Einot Musikbox</text>
 <rect x="280.0" y="271.0" width="40" height="8" class="t"/>
 <text x="281.0" y="273.4" font-size="1.9" style="fill:#555">Datum</text>
-<text x="281.5" y="277.4" font-size="3.0">20.12.2026</text>
+<text x="281.5" y="277.4" font-size="3.0">22.12.2026</text>
 <rect x="320.0" y="271.0" width="40" height="8" class="t"/>
 <text x="321.0" y="273.4" font-size="1.9" style="fill:#555">Gezeichnet</text>
 <text x="321.5" y="277.4" font-size="2.4">Claude / gen_zeichnung.py</text>
@@ -260,7 +260,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#000}
 <polygon points="291.800,227.500 296.200,227.500 295.200,228.700 295.200,235.500 292.800,235.500 292.800,228.700" class="t" style="fill:#c9ccd0"/>
 <polygon points="307.800,227.500 312.200,227.500 311.200,228.700 311.200,235.500 308.800,235.500 308.800,228.700" class="t" style="fill:#c9ccd0"/>
 <circle cx="302.000" cy="214.500" r="14.300" class="h"/>
-<text x="319.000" y="207.000" font-size="2.3">Kabelbinder um Halter und Zelle</text>
+<text x="319.000" y="207.000" font-size="2.3">Kabelbinder am Pluspol (links neben der Halteplatte)</text>
 <text x="319.000" y="226.000" font-size="2.3">2 × Schraube 2,5 × 8 (6,5 im Holz)</text>
 <text x="319.000" y="217.000" font-size="2.3">Zelle 26650</text>
 </svg>

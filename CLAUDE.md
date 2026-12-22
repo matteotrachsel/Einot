@@ -26,6 +26,8 @@ Build/test commands:
 - Host tests: `g++ -std=c++20 -Imain test/host/test_util.cpp main/util.cpp -o /tmp/tu && /tmp/tu` (120 checks)
 - BT co-processor: `cd bt_bridge && idf.py set-target esp32 && idf.py build flash` (not yet built/tested on hardware)
 - Enclosure / full BOM: `python hardware/gehaeuse/gen_gehaeuse.py` then `gen_zeichnung.py` (PDF via browser print of `zeichnungen/fertigungszeichnung.html`), `python hardware/tools/gen_bom.py` (reads `stueckliste.csv`; rerun after `gen_netlist.py`)
+- Full CAD model (enclosure, board, modules, all cables): `python hardware/gehaeuse/gen_modell3d.py out.step --check` (needs `pip install build123d`; loads KiCad
+  STEP models from GitLab into `~/.cache/einot-kicad-3d`; cable routes and wire colours live only in that script)
 - Simulation: `cmake -S sim -B build-sim && cmake --build build-sim -j && ./build-sim/musikbox_sim`
   (env `MB_SIM_HTTP_PORT=8180` because 8080 is taken on the user's machine)
 

@@ -1102,10 +1102,10 @@ def sheet_mount_front(panels, total):
         prect(sh, M, py + 1.6, zc + sg * r0, py + 3.2, zc + sg * r1, DARK)
         prect(sh, M, py, zc + sg * (G.RING_LED_R - 2.5), py + 1.6, zc + sg * (G.RING_LED_R + 2.5), "#ffd9a0", "t")
         prect(sh, M, py + 3.2, zc + sg * 23, -YI, zc + sg * pr, FOAMC, "t")
-        prect(sh, M, -YI, zc + sg * G.HP_HOLE / 2, -YI + T, zc + sg * G.HP / 2, "none", "k")
-        a, b = M(-YI, zc + sg * G.HP / 2)
-        c, d = M(-YI + T, zc + sg * G.HP_HOLE / 2)
-        sh.rect(a, min(b, d), c - a, abs(d - b), "sec", fill="url(#h135)")
+        fa = G.HP_FASE if sg < 0 else 0.0          # Fase nur unten innen (Platz fuer die Zelle)
+        prof = [(-YI, zc + sg * G.HP_HOLE / 2), (-YI + T, zc + sg * G.HP_HOLE / 2), (-YI + T, zc + sg * (G.HP / 2 - fa)),
+                (-YI + T - fa, zc + sg * G.HP / 2), (-YI, zc + sg * G.HP / 2)]
+        sh.poly([M(y, z) for y, z in prof], "sec", fill="url(#h135)")
         screw_cs(sh, M, -YI + T, zc + sg * G.HP_SCREW, 16, 3, -1, 6, hidden=True)
     spk = [(py, 25), (py + 3, 25), (py + 3, 22), (py + 18, 16), (py + 28, 16)]
     pts = spk + [(y, -z) for y, z in reversed(spk)]
@@ -1114,6 +1114,8 @@ def sheet_mount_front(panels, total):
     sh.path("M{:.2f} {:.2f}Q{:.2f} {:.2f} {:.2f} {:.2f}".format(*M(py + 2, zc + 20), *M(py + 12, zc), *M(py + 2, zc - 20)), "t")
     # Akkuhalter (Oberkante) unten
     prect(sh, M, -74, 26, -44, 31, "#2a2a2a", "t")
+    cell = [(-59 + 13 * math.sin(math.radians(i)), 24 + 13 * math.cos(math.radians(i))) for i in range(-80, 81, 8)]
+    ppoly(sh, M, cell, "#7fb7c0", "t")
     brk(sh, M, -75, -43, 26)
     # Beschriftung
     labels(sh, M, [
@@ -1122,10 +1124,11 @@ def sheet_mount_front(panels, total):
         (py + 0.8, zc + G.RING_LED_R, "LED-Ring 24 × WS2812, LEDs zur Front"),
         (-YI - 0.6, zc + 24, f"Moosgummi-Ring Pos. 13 ({n(G.FOAM[2])} mm, leicht gepresst)"),
         (-YI + 4.5, zc + 33, f"Halteplatte Pos. 12 ({n(G.HP)} × {n(G.HP)} × {n(T)})"),
-        (-YI + 1, zc - G.HP_SCREW, "4 × Spanplattenschraube 3 × 16 (bei x = ±31)"),
+        (-YI + 1, zc - G.HP_SCREW, f"4 × Spanplattenschraube 3 × 16 (bei x = ±{n(G.HP_SCREW)})"),
         (py + 20, zc + 5, "Lautsprecher 50 mm, Rand liegt in der Tasche"),
         (-D / 2 + 2, grid_z[1], "Gitter Ø4 (Schall geht nach vorne)"),
-        (-60, 29, "Akkuhalter: 1 mm Luft zur Halteplatte"),
+        (-60, 29, "Akkuhalter 26650"),
+        (-59, 34, "Zelle: rund 1 mm Luft zur Fase der Halteplatte"),
     ], 150, y_min=40)
     # Masse
     a = M(-YI, zc + G.HP / 2)
@@ -1257,7 +1260,7 @@ def sheet_mount_back(panels, total):
     sh.text(30, 24, "Schnitt G–G  2:1  (Rückwand bei x = 50, Blick von links)", 3.3, bold=True)
     yb = D / 2 - 3.0
     us, sd = (G.USB[1] - 3.75, G.USB[1] + 3.75), (G.SD[1] - 1.25, G.SD[1] + 1.25)
-    up, sp = (G.USB[1] - 8, G.USB[1] + 8), (G.SD[1] - 7, G.SD[1] + 7)
+    up, sp = (G.USB[1] - 8, G.USB[1] + 8), (G.SD[1] - G.SD_POCKET[1] / 2, G.SD[1] + G.SD_POCKET[1] / 2)
 
     def back_solid(y, z):
         if us[0] < z < us[1] or sd[0] < z < sd[1]:
@@ -1361,7 +1364,7 @@ def sheet_mount_back(panels, total):
         sh.poly([(a - 2.2, b), (a + 2.2, b), (a + 1.2, b + 1.2), (c + 1.2, d), (c - 1.2, d), (a - 1.2, b + 1.2)], "t", fill=METAL)
     cx, cy = M4(0, T + 14.5)
     sh.circle(cx, cy, 14.3, "h")
-    sh.text(*M4(17, T + 22), "Kabelbinder um Halter und Zelle", 2.3)
+    sh.text(*M4(17, T + 22), "Kabelbinder am Pluspol (links neben der Halteplatte)", 2.3)
     sh.text(*M4(17, T + 3), "2 × Schraube 2,5 × 8 (6,5 im Holz)", 2.3)
     sh.text(*M4(17, T + 12), "Zelle 26650", 2.3)
     return sh
@@ -1374,6 +1377,8 @@ def sheet_helpers(total):
     x0, y0 = 45.0, 40.0
     sh.text(30, 24, f"Pos. 12  Halteplatte Lautsprecher, 1 ×, Multiplex {n(T)}", 3.3, bold=True)
     sh.rect(x0, y0, hp, hp, "k")
+    sh.line(x0, y0 + hp - G.HP_FASE, x0 + hp, y0 + hp - G.HP_FASE, "t")
+    sh.text(x0 + hp / 2, y0 + hp - G.HP_FASE - 1, f"Fase {n(G.HP_FASE)}×45°", 2.2, "middle")
     cx, cy = x0 + hp / 2, y0 + hp / 2
     sh.circle(cx, cy, hh / 2, "k")
     sh.centermark(cx, cy, hh / 2)
@@ -1390,8 +1395,9 @@ def sheet_helpers(total):
     sh.lines(x0 + hp + 14, y0 + 20, [
         "Senkungen auf der Seite, die NICHT an",
         "der Front liegt. Kanten gebrochen.",
-        "Unterkante liegt 1 mm über dem Akkuhalter:",
-        "nicht grösser machen.",
+        f"Unterkante innen (Seite der Senkungen): Fase {n(G.HP_FASE)} × 45°",
+        "über die ganze Breite, sonst stösst die Zelle an.",
+        "Platte nicht grösser machen.",
         "Bohrbild = Vorbohrungen der Front (Blatt 2):",
         "Platte auf die Front legen, durchbohren",
         "mit Ø2 und 6 tief (Tiefenstopp).",
